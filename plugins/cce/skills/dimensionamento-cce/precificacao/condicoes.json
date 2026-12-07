@@ -1,0 +1,8 @@
+{
+  "_aviso": "EXEMPLOS PARA SIMULAR. Nada aqui é política da Fluxo nem da CCE: desconto, entrada, número de parcelas e taxa de cartão são [aberto] até Augusto e o Frank definirem. Trocar os valores aqui; o script não tem número próprio.",
+  "condicoes": [
+    {"id": "a_vista", "nome": "À vista", "entrada_pct": 1.0, "parcelas": 0, "desconto_pct": 0.0, "taxa_pct": 0.0},
+    {"id": "entrada_marcos", "nome": "Entrada + parcelas por marco", "entrada_pct": 0.3, "parcelas": 3, "desconto_pct": 0.0, "taxa_pct": 0.0},
+    {"id": "cartao", "nome": "Cartão em parcelas", "entrada_pct": 0.0, "parcelas": 6, "desconto_pct": 0.0, "taxa_pct": 0.0}
+  ]
+}

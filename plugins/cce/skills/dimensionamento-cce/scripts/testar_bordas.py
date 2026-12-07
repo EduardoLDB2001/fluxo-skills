@@ -240,3 +240,39 @@ confere("parado: decisão de avanço é levar ao revisor", "Levar ao revisor de 
 # a pasta de pesos é a única fonte: mudar o JSON muda o resultado
 cfg2 = _seg.carregar(); cfg2["penalidades"]["uma_reuniao"] = 0
 confere("pesos vêm só de seguranca.json", _seg.calcular(rota, rota["dimensionamento"]["entrada"], c.calcular(rota["dimensionamento"]["entrada"]), "atencao", 22, 19880, c.LACUNAS_TRANSCRICAO, cfg2)["pontos"] == 65)
+
+# 20. prévias da Apresentação de Protótipo e sub-skill de precificação (v0)
+import subprocess, tempfile  # noqa: E402
+tmp20 = tempfile.mkdtemp()
+rota_json = os.path.join(RAIZ, "teste-manual", "rota-certa-proposta.json")
+def previa(tipo, *arqs):
+    return subprocess.run([sys.executable, "-I", os.path.join(RAIZ, "scripts", "gerar_previas.py"), tipo, *arqs, "--saida", tmp20], capture_output=True, text=True)
+for tipo, nome in (("roteiro", "Roteiro Apresentação de Protótipo"), ("requisitos", "Requisitos")):
+    pr = previa(tipo, rota_json)
+    arq = os.path.join(tmp20, f"[{nome}] Rota Certa Auto Center.md")
+    confere(f"prévia {tipo}: gerada sem erro", pr.returncode == 0 and os.path.exists(arq), pr.stderr)
+    txt = open(arq, encoding="utf8").read() if os.path.exists(arq) else ""
+    confere(f"prévia {tipo}: marcada como prévia e sem termo de equipe nominal", "Prévia (v0" in txt and "Frank" not in txt and "Augusto" not in txt)
+rot = open(os.path.join(tmp20, "[Roteiro Apresentação de Protótipo] Rota Certa Auto Center.md"), encoding="utf8").read()
+confere("roteiro: falas literais do cliente, percurso e pedido de nova transcrição", "Eu não quero que ele baixe aplicativo" in rot and "## Percurso tela a tela" in rot and "nova transcrição" in rot and "{'objetivo'" not in rot)
+confere("roteiro: não fala de preço nem prazo para o cliente", "Não se fala de preço nem de prazo" in rot)
+req = open(os.path.join(tmp20, "[Requisitos] Rota Certa Auto Center.md"), encoding="utf8").read()
+confere("requisitos: suposições separadas e ferramentas de CCE a confirmar", "## Suposições da skill" in req and "a confirmar" in req)
+depois = copy.deepcopy(json.load(open(rota_json, encoding="utf8")))
+depois["fluxo"].append({"etapa": "Cliente avalia o serviço", "quem": "Cliente", "dados": "Nota", "validacoes": ""}); depois["dimensionamento"]["entrada"]["fluxos_comuns"] += 1
+dj = os.path.join(tmp20, "depois.json"); json.dump(depois, open(dj, "w", encoding="utf8"), ensure_ascii=False)
+pm = previa("mudancas", rota_json, dj)
+mud = open(os.path.join(tmp20, "[Registro de mudanças] Rota Certa Auto Center.md"), encoding="utf8").read() if pm.returncode == 0 else ""
+confere("mudanças: jornada nova aparece e a faixa sobe", "➕ Cliente avalia o serviço" in mud and "Variação do provável: +" in mud, pm.stderr)
+pm0 = previa("mudancas", rota_json, rota_json)
+mud0 = open(os.path.join(tmp20, "[Registro de mudanças] Rota Certa Auto Center.md"), encoding="utf8").read()
+confere("mudanças: sem diferença diz que nada mudou", "Nenhuma mudança" in mud0 and "+0 semanas" in mud0.replace(",0", "") or "0 semanas" in mud0)
+pc = subprocess.run([sys.executable, "-I", os.path.join(RAIZ, "precificacao", "condicoes_pagamento.py"), rota_json, "--margem", "0.2"], capture_output=True, text=True)
+confere("precificação: preço com margem (R$ 19.880 × 1,2) e aviso de [aberto]", "R$ 23.856" in pc.stdout and "[aberto]" in pc.stdout, pc.stderr)
+confere("precificação: sem impacto em reais, não calcula payback", "Payback: não calculado" in pc.stdout)
+cond2 = os.path.join(tmp20, "cond.json"); json.dump({"condicoes": [{"id": "x", "nome": "Teste", "entrada_pct": 0.5, "parcelas": 2, "desconto_pct": 0.1, "taxa_pct": 0.05}]}, open(cond2, "w"))
+com_valor = copy.deepcopy(json.load(open(rota_json, encoding="utf8"))); com_valor["qualificacao"]["impacto"].update({"valor_mensal_reais": 4000, "origem": "diagnóstico · Leandro"})
+cv = os.path.join(tmp20, "cv.json"); json.dump(com_valor, open(cv, "w", encoding="utf8"), ensure_ascii=False)
+pc2 = subprocess.run([sys.executable, "-I", os.path.join(RAIZ, "precificacao", "condicoes_pagamento.py"), cv, "--condicoes", cond2], capture_output=True, text=True)
+# 19.880 × 0,9 = 17.892 bruto; × 0,95 = 16.997,4 líquido; payback 19.880/4.000 = 5,0 meses
+confere("precificação: desconto e taxa vêm só do JSON e o payback usa o valor do cliente", "R$ 16.997" in pc2.stdout and "5.0 meses" in pc2.stdout, pc2.stdout + pc2.stderr)

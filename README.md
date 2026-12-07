@@ -6,7 +6,9 @@ Skills de Claude da Artefato para a Fluxo. Repositório **privado**; edições s
 
 | Plugin | Skill | O que faz |
 |---|---|---|
-| `cce` | `dimensionamento-cce` | Lê a transcrição da reunião de diagnóstico e devolve um markdown com faixa de semanas (otimista, provável, conservador), jornadas, preço provisório, perguntas ao cliente e mensagem para o revisor. Esse markdown alimenta a skill de proposta e, opcionalmente, gera um protótipo navegável. |
+| `cce` | `dimensionamento-cce` | Lê a transcrição da reunião de diagnóstico e devolve um markdown com faixa de semanas (otimista, provável, conservador), jornadas, preço provisório, perguntas ao cliente e mensagem para o revisor. Esse markdown (contrato v1) traz a ficha de qualificação, o score de segurança e a decisão de avanço, alimenta a skill de proposta e, opcionalmente, gera um protótipo navegável. Inclui prévias (roteiro e requisitos da Apresentação de Protótipo, registro de mudanças) e a sub-skill de precificação. |
+| `cce` | `preparar-diagnostico` | Antes do Diagnóstico: pesquisa pública da empresa, hipóteses de gargalo, cases, benchmarks com fonte, perguntas por critério da ficha e roteiro da reunião. |
+| `cce` | `revisar-diagnostico` | Revisa a condução do Diagnóstico ou da Apresentação de Protótipo a partir da transcrição. **Uso privado** do gerente que conduziu. |
 
 Estado: v0. Os pesos da régua são de partida e **não foram calibrados para a CCE** (ver `plugins/cce/skills/dimensionamento-cce/README.md` e `CHANGELOG.md`).
 
@@ -16,6 +18,8 @@ Estado: v0. Os pesos da régua são de partida e **não foram calibrados para a 
 .claude-plugin/marketplace.json          # catálogo (marketplace)
 plugins/cce/.claude-plugin/plugin.json   # manifesto do plugin
 plugins/cce/skills/dimensionamento-cce/  # a skill (SKILL.md na raiz da pasta)
+plugins/cce/skills/preparar-diagnostico/
+plugins/cce/skills/revisar-diagnostico/
 ```
 
 ## Instalar (Claude Code)

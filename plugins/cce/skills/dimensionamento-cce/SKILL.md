@@ -24,6 +24,8 @@ Transforma a **reunião de diagnóstico** (e, se houver, a de apresentação do 
 | `insumos-e-perguntas.md` | Quando **não** houver transcrição (o gerente explica no chat) e para o vocabulário negócio → técnico |
 | `regua-dimensionamento.md`, `regra-fronteira-e-faixa.md` | Faixa final, quando parar, desempate entre linhas, "O que cortar" |
 | `saida-proposta-md.md`, `contrato-md.md` | No fim: o contrato do JSON e do markdown de saída; `contrato-md.md` diz o que quem consome pode contar que existe |
+| `previa-apresentacao-prototipo.md`, `scripts/gerar_previas.py` | Se pedirem roteiro da Apresentação de Protótipo, requisitos técnicos ou a atualização depois da reunião (prévias v0) |
+| `precificacao/PRECIFICACAO.md`, `precificacao/condicoes_pagamento.py` | Se pedirem condições de pagamento ou payback (sub-skill, prévia; valores são exemplos) |
 | `terminologia.md` | Sempre que escrever para o usuário: termos de CCE e Fluxo (o teste de higiene barra o resto) |
 | `prototipo.md` | Quando pedirem o protótipo: branding, esquema de telas e protótipo navegável |
 | `scripts/calcular_faixa.py` | Sempre, para a conta (nunca somar de cabeça) |

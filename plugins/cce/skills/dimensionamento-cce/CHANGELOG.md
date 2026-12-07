@@ -1,5 +1,18 @@
 # Alterações
 
+## 2026-12-07.1 (qualificação, segurança do dimensionamento, contrato do markdown e prévias)
+- **Ficha de qualificação** (`qualificacao` no JSON): problema, impacto em números, prioridade e evento crítico, decisores e orçamento, cada um claro, parcial ou não discutido, com as falas literais do cliente. Aparece no markdown e vira perguntas para a próxima reunião.
+- **Score de segurança do dimensionamento** (0 a 100; pesos, faixas e margens **provisórios** em `scripts/seguranca.json`): sugere margem de prazo e de preço, indica reunião extra de diagnóstico e dá a **decisão de avanço** (protótipo, nova reunião, completar a ficha, revisor). Nunca muda a faixa da régua nem aplica a margem sozinho.
+- **Sugestão de discovery com PRO (a confirmar)** só para produto de inovação sem demanda validada; opcional, nunca imposição.
+- **Contrato do markdown v1** (`contrato-md.md`, `scripts/validar_md.py`, marca no rodapé) e convenção de nomes de arquivo.
+- `terminologia.md`: Diagnóstico, Apresentação de Protótipo, gerente comercial e demais termos de CCE e Fluxo.
+- **Higiene de confidencialidade** (`scripts/higiene.py`, termos e trechos conferidos por hash; roda nos testes).
+- Nome da reunião "aprofundamento" trocado por **Apresentação de Protótipo** em toda a skill.
+- **Prévias** (`previa-apresentacao-prototipo.md`, `scripts/gerar_previas.py`): roteiro da Apresentação de Protótipo, requisitos técnicos e registro de mudanças antes × depois.
+- **Sub-skill `precificacao/`** (prévia): condições de pagamento e payback, com valores de exemplo marcados como [aberto].
+- Revisor de protótipo estável: corrigida a corrida entre o clique e a navegação atrasada (`ds.js`).
+- Novas skills irmãs no plugin: `preparar-diagnostico` e `revisar-diagnostico`.
+
 ## 2026-12-04.2 (feedback do Eduardo sobre o design system e o protótipo, e revisão do round 2 da Rota Certa)
 - **Revisor automático de protótipo** (`scripts/revisar_prototipo.py`, roda dentro do `gerar_prototipo.py`): abre o HTML num navegador e clica em tudo, em cada perfil, no painel e no celular. Pega erro de JavaScript (o `cloneNode` de null vinha de folha em `<template>` lida errado), botão sem efeito, folha que não abre, tela sem voltar, sino sem destino, gráfico que não reage ao filtro, toggle apagado no escuro, rolagem horizontal no celular. Reprovado não se entrega; sem navegador, avisa e o chat não diz "testado".
 - Sino (alerta) leva a uma tela "Notificações" (criada por plataforma, ou a tela de Avisos do briefing). Voltar em toda tela, inclusive raízes (voltam à escolha de perfil) e folhas.
