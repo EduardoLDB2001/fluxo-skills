@@ -1,0 +1,64 @@
+# Saída: o markdown do dimensionamento
+
+O entregável é um **markdown** (`[Dimensionamento CCE] {projeto}.md`), gerado por `scripts/gerar_md.py` a partir de um JSON. Ele alimenta a skill de proposta (slides) e o protótipo. Texto mais longo que o de uma proposta final, de propósito: o revisor de CCE precisa entender o contexto do projeto sem outro documento (reunião de 01/12/2026).
+
+## O que o script decide (o modelo não escreve)
+
+| Item | Como sai |
+|---|---|
+| Faixa e venda | `calcular_faixa.py` sobre `dimensionamento.entrada` |
+| Status | Calculado: parado (critério de parada no F0) > atenção (demanda pouco detalhada, menos de duas reuniões, lacuna que mexe na venda) > pronto. O JSON só pode **piorar** |
+| Preço | Só se o status não for parado. Das **fases** (semanas centrais × custo semanal da equipe × markup), em `scripts/precificacao.json`. Sem tipo de sprint digitado |
+| Arquivo | Nome seguro (barra e dois-pontos viram "-") |
+
+## Chaves do JSON
+
+Obrigatória: `dimensionamento.entrada` (o JSON da régua, com o bloco `f0`). O resto é opcional e a seção só aparece se houver conteúdo.
+
+| Chave | Seção do markdown |
+|---|---|
+| `projeto`, `status` (opcional, só piora), `cabecalho` (`cliente_projeto`, `responsavel_comercial`, `data_envio`, `transcricoes`: lista de `{call, data}`) | Topo |
+| `problema` (`dor`, `problemas`), `visao_geral` (`tipo`, `publico`, `proposta_valor`, `principios`) | 1 |
+| `perfis.tabela` (`[perfil, o que faz, permissão]`) | 2 |
+
+Os números das seções são sequenciais e calculados pelo script (seção sem conteúdo some e não deixa buraco).
+| `dimensionamento.inventario` (`[jornada, quem, onde, regra, citação]`), `fluxo` | 3 |
+| `regras`, `modulos_criticos`, `seguranca` (`[[rótulo, texto]]`) | 4 a 6 |
+| `roadmap` (`[fase, entrega, natureza]`; só *Prioritário* entra na conta) | 7 |
+| `stack.itens`, `cronograma.sprints` (`[sprint, entregas, depende de]`; precisa fechar a venda) | 8, 9 |
+| `prototipo_briefing` (`branding`, `telas`) | 11 |
+| `f0_citacoes` (opcional: citação por critério de rejeição) | documento de rejeição |
+| `cases` (lista padrão que o gerente edita) | 12 |
+| `pontos_abertos` (nunca vazio; item em texto, ou `{texto, muda_escopo, pergunta, provisorio}`) | Pontos em aberto. Item com `muda_escopo: true` vira linha na seção de perguntas automaticamente |
+| `dimensionamento.lacunas` (`[assunto, o que não ficou claro, pergunta, o que assumimos por enquanto]`) | Perguntas para o cliente (via gerente) |
+| `duvidas_revisor` (lista), `dimensionamento.atencao` | 15: mensagem para o revisor |
+| `dimensionamento` (`criterios`, `suposicoes`, `fronteira`, `imersao`, `observacoes`, `cortes`, `precedente`) | Anexo |
+
+`call` aceita "Diagnóstico" ou "Aprofundamento" (qualquer texto é aceito).
+
+## Como preencher
+
+- **Linguagem acessível.** Quem lê as seções 1 a 11, os pontos em aberto e as perguntas é assessor comercial, não programador. Escrever o que o sistema faz para a pessoa, não como é feito. Termo técnico só na *Mensagem para o revisor* e no *Anexo*; se for indispensável no corpo, explicar entre parênteses na primeira vez. Tabela de troca:
+
+  | Evitar no corpo | Escrever |
+  |---|---|
+  | multitenancy / multiloja isolado | várias lojas no mesmo sistema, cada uma vendo só os seus dados |
+  | RN específica / RN crítica | regra própria do negócio / regra que não pode errar (ex.: cálculo de valores) |
+  | concorrência | duas pessoas mexendo no mesmo item ao mesmo tempo |
+  | PWA | site que se instala no celular como app |
+  | gateway de pagamento | serviço que processa o pagamento (Pix, cartão) |
+  | webhook, API | aviso automático entre sistemas / conexão com outro sistema |
+  | régua, F2, D3, teto | não aparecem no corpo; ficam no Anexo |
+  | isolado / instâncias | explicar o efeito para o cliente, em uma frase |
+
+  Dúvida de jargão: reescrever como o gerente explicaria ao cliente numa conversa.
+- **Todo ponto em aberto que muda escopo, prazo ou preço vira pergunta ao cliente**, em linguagem de conversa (sem termo jurídico nem de contrato), com o que assumimos por enquanto. Usar `muda_escopo: true` e `pergunta` em `pontos_abertos`; o script copia para a seção de perguntas. No máximo 5 perguntas por rodada: se passar disso, priorizar as que mais mexem no prazo.
+- **Fluxo principal completo:** toda etapa traz `dados` (o que é guardado ou pedido) e `validacoes`; vazio sai "a confirmar" com aviso no terminal.
+- **Preço:** o script compara o resultado com o padrão de preços de CCE (R$ por dia útil e faixa de contratos) e avisa se está abaixo, dentro ou acima. A comparação vem de amostra pequena e é para o revisor, não para o cliente.
+- **Sprint:** 1 semana ([declarado] 13/11; a planilha de precificação ainda usa 10 dias úteis, **[aberto]** alinhar com o Augusto). Mudar em `SEMANAS_POR_SPRINT` (`calcular_faixa.py`).
+- **Grafia:** "de CCE", "em CCE", "por CCE" (CCE sem artigo).
+- **Roadmap:** tudo que está na conta é *Prioritário*. *A confirmar* e *Futuro* nunca entram no cronograma.
+- **Pontos em aberto:** lacunas, documentos que o cliente ainda precisa mandar e toda dependência externa.
+- **Não inventar:** histórico, logs ou permissões que ninguém discutiu viram "não discutido nas reuniões".
+- **Stack:** sempre premissa a validar; a stack padrão de CCE está em definição.
+- **Cases:** a skill traz a lista padrão e o gerente tira ou coloca (**[aberto]** onde vive a lista padrão).

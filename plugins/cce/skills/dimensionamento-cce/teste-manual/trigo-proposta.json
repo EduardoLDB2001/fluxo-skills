@@ -1,0 +1,1643 @@
+{
+ "projeto": "Trigo e Cia",
+ "status": "atencao",
+ "cabecalho": {
+  "cliente_projeto": "Trigo & Cia · App de encomendas para padaria com duas lojas",
+  "responsavel_comercial": "",
+  "data_envio": "",
+  "transcricoes": [
+   {
+    "call": "diagnóstico",
+    "data": "25/11",
+    "link": "gravação da reunião"
+   }
+  ],
+  "prototipo_link": "protótipo navegável gerado do dimensionamento"
+ },
+ "problema": {
+  "dor": "Duas padarias recebem encomendas por WhatsApp e caderno, e pedidos se perdem (duas encomendas de aniversário no mês passado, com sinal já pago).",
+  "problemas": [
+   "Pedido anotado à mão chega errado ou não chega à cozinha.",
+   "A cozinha não enxerga o que está marcado para cada dia nas duas lojas.",
+   "Cliente não sabe em que pé está a encomenda e pergunta por mensagem."
+  ]
+ },
+ "visao_geral": {
+  "tipo": "Site que se instala no celular (cliente pede por link) + painel web para atendimento e cozinha.",
+  "publico": "Clientes que encomendam bolos e salgados, atendentes de cada loja, cozinha, dona e sócio.",
+  "proposta_valor": "O cliente monta a encomenda, paga o sinal por Pix e acompanha; a loja recebe tudo organizado.",
+  "principios": [
+   "Cada atendente vê só a própria loja; a cozinha vê as duas."
+  ]
+ },
+ "entidades": {
+  "centrais": "Encomenda, Produto, Pagamento do sinal, Loja.",
+  "apoio": "Cliente, Usuário da loja, Limite diário de encomendas."
+ },
+ "perfis": {
+  "tabela": [
+   [
+    "Cliente",
+    "Monta a encomenda, paga o sinal e acompanha o status.",
+    "Só o link no celular; vê só as próprias encomendas."
+   ],
+   [
+    "Atendente",
+    "Confirma as encomendas da sua loja.",
+    "Só o painel; vê só a própria loja."
+   ],
+   [
+    "Cozinha",
+    "Vê a lista do dia e marca em preparo e pronto.",
+    "Painel; vê as duas lojas."
+   ],
+   [
+    "Dona",
+    "Cadastra cardápio e limite diário e vê o relatório.",
+    "Painel; vê as duas lojas."
+   ]
+  ],
+  "matriz_permissoes": "Sem matriz por ação: as permissões são as dos 4 perfis."
+ },
+ "fluxo": [
+  {
+   "etapa": "Cliente escolhe bolo ou salgado, tamanho, sabor, recheio, data e loja de retirada.",
+   "quem": "Cliente (link no celular)",
+   "dados": "Entra: produto, tamanho, sabor, recheio, data, loja. Sai: encomenda pendente de sinal.",
+   "validacoes": "Data dentro do limite diário da loja."
+  },
+  {
+   "etapa": "Cliente paga o sinal de 50% por Pix.",
+   "quem": "Cliente / serviço de Pix",
+   "dados": "Sai: cobrança Pix. Entra: confirmação de pagamento.",
+   "validacoes": "Confirmação recebida do serviço de Pix."
+  },
+  {
+   "etapa": "Atendente confirma a encomenda.",
+   "quem": "Atendente (painel)",
+   "dados": "Entra: encomenda paga. Sai: encomenda confirmada.",
+   "validacoes": "Só encomendas da própria loja."
+  },
+  {
+   "etapa": "Cozinha vê a lista do dia e marca em preparo e pronto.",
+   "quem": "Cozinha (painel)",
+   "dados": "Entra: mudança de status. Sai: aviso automático ao cliente.",
+   "validacoes": "Vê as duas lojas."
+  },
+  {
+   "etapa": "Cliente acompanha o status e recebe aviso automático quando fica pronto.",
+   "quem": "Cliente / sistema",
+   "dados": "Sai: aviso de pronto.",
+   "validacoes": "Aviso dispara na mudança para pronto."
+  },
+  {
+   "etapa": "Dona cadastra produtos e preços, define o limite diário e exporta o relatório.",
+   "quem": "Dona (painel)",
+   "dados": "Entra: produto, preço, limite diário. Sai: relatório em planilha.",
+   "validacoes": "Limite editável por loja."
+  }
+ ],
+ "regras": [
+  [
+   "Atendente vê só a própria loja",
+   "A cozinha e a dona veem as duas lojas."
+  ],
+  [
+   "Encomenda só é confirmada com sinal pago",
+   "Nenhum pedido sem Pix confirmado."
+  ],
+  [
+   "Limite de encomendas por dia, editável",
+   "Evita aceitar mais do que a cozinha produz."
+  ]
+ ],
+ "arquitetura": [
+  [
+   "Frontend",
+   "Site que se instala no celular para o cliente e painel web para a loja."
+  ],
+  [
+   "Backend",
+   "API central com aviso automático por mudança de status."
+  ],
+  [
+   "Banco de dados",
+   "Banco central com dados separados por loja."
+  ],
+  [
+   "Autenticação",
+   "Login da equipe; cliente identificado por telefone ou e-mail (a definir)."
+  ],
+  [
+   "Integrações externas",
+   "Serviço de Pix (a definir) e aviso por WhatsApp."
+  ]
+ ],
+ "seguranca": [
+  [
+   "Tipos de dado",
+   "Dados pessoais dos clientes (nome, telefone) e encomendas. LGPD aplicável. Sem cartão armazenado."
+  ],
+  [
+   "Login e controle por perfil",
+   "4 perfis; filtro por loja no servidor."
+  ],
+  [
+   "Histórico e logs",
+   "Não discutidos na reunião."
+  ],
+  [
+   "Dados públicos",
+   "Cardápio visível sem login."
+  ]
+ ],
+ "modulos_criticos": [
+  {
+   "nome": "Sinal por Pix",
+   "detalhe": [
+    "Cobrança do sinal e confirmação de volta ao sistema."
+   ],
+   "mvp": "Cobrança e confirmação.",
+   "futuro": "Nota fiscal fica fora (a contadora emite por fora)."
+  }
+ ],
+ "roadmap": [
+  [
+   "MVP",
+   "Login, perfis e lojas",
+   "Prioritário"
+  ],
+  [
+   "MVP",
+   "Encomenda e sinal por Pix",
+   "Prioritário"
+  ],
+  [
+   "MVP",
+   "Confirmação pela atendente e lista da cozinha",
+   "Prioritário"
+  ],
+  [
+   "MVP",
+   "Acompanhamento de status e aviso automático",
+   "Prioritário"
+  ],
+  [
+   "MVP",
+   "Cadastro de cardápio e limite diário",
+   "Prioritário"
+  ],
+  [
+   "MVP",
+   "Relatório com exportação",
+   "Prioritário"
+  ],
+  [
+   "Futuro",
+   "Cupom e fidelidade",
+   "Futuro"
+  ],
+  [
+   "Futuro",
+   "Integração com caixa e estoque",
+   "Futuro"
+  ]
+ ],
+ "pontos_abertos": [
+  {
+   "texto": "Serviço de Pix ainda não escolhido.",
+   "muda_escopo": true,
+   "pergunta": "Vocês já têm conta em algum serviço que recebe Pix (banco ou maquininha) ou preferem que a gente indique?",
+   "provisorio": "Serviço de Pix mais comum"
+  },
+  {
+   "texto": "Como o cliente entra: telefone ou e-mail.",
+   "muda_escopo": true,
+   "pergunta": "O cliente prefere entrar com telefone (código por mensagem) ou com e-mail e senha?",
+   "provisorio": "Telefone"
+  },
+  {
+   "texto": "Aviso automático: WhatsApp oficial ou aviso no próprio celular.",
+   "muda_escopo": true,
+   "pergunta": "Vocês aceitam começar com aviso no próprio celular e deixar o WhatsApp oficial para depois?",
+   "provisorio": "WhatsApp oficial incluído"
+  },
+  "**Data de início:** para somar feriados e a Páscoa (28/03/2027) ao prazo; a data é desejo, sem multa."
+ ],
+ "stack": {
+  "itens": [
+   [
+    "Site instalável e painel",
+    "Next.js, template CCE."
+   ],
+   [
+    "Banco de dados",
+    "Banco central, a validar."
+   ],
+   [
+    "Hospedagem",
+    "Infra de CCE."
+   ]
+  ],
+  "nao_validado": [
+   "Toda a stack é premissa a validar na Sprint de Refino e Prototipação."
+  ]
+ },
+ "cronograma": {
+  "sprints": [
+   [
+    "Sprint 1",
+    "Imersão, refino, validação do protótipo e setup.",
+    "",
+    "imersao"
+   ],
+   [
+    "Sprint 2",
+    "Deploy inicial, login e perfis.",
+    "",
+    "desenvolvimento"
+   ],
+   [
+    "Sprint 3",
+    "Lojas, cadastro de cardápio e limite diário.",
+    "",
+    "desenvolvimento"
+   ],
+   [
+    "Sprint 4",
+    "Encomenda do cliente.",
+    "",
+    "desenvolvimento"
+   ],
+   [
+    "Sprint 5",
+    "Sinal por Pix.",
+    "",
+    "desenvolvimento"
+   ],
+   [
+    "Sprint 6",
+    "Confirmação da atendente e lista da cozinha.",
+    "",
+    "desenvolvimento"
+   ],
+   [
+    "Sprint 7",
+    "Status e aviso automático.",
+    "",
+    "desenvolvimento"
+   ],
+   [
+    "Sprint 8",
+    "Relatório e exportação.",
+    "",
+    "desenvolvimento"
+   ],
+   [
+    "Sprint 9",
+    "Testes e ajustes.",
+    "",
+    "desenvolvimento"
+   ],
+   [
+    "Sprint 10",
+    "Deploy final e entrega.",
+    "",
+    "desenvolvimento"
+   ],
+   [
+    "Sprint 11",
+    "Garantia e ajustes finais.",
+    "",
+    "desenvolvimento"
+   ],
+   [
+    "Sprint 12",
+    "Buffer de ajustes.",
+    "",
+    "desenvolvimento"
+   ]
+  ],
+  "duracao_obs": "mais as semanas off do calendário"
+ },
+ "prototipo": {
+  "recebido": true,
+  "tabela": [],
+  "declaracao": "O protótipo segue as regras combinadas na call."
+ },
+ "dependencia_externa_sem_confirmacao": false,
+ "dimensionamento": {
+  "entrada": {
+   "projeto": "Trigo e Cia",
+   "f0": {
+    "stack_exigida_fora_da_lista": false,
+    "sla_ou_sustentacao": false,
+    "infra_cliente_sem_acesso": false,
+    "multa_por_atraso": false,
+    "feature_sem_referencia_nem_doc": false,
+    "hardware": false,
+    "prazo_exigido_semanas": null
+   },
+   "demanda_pouco_detalhada": false,
+   "atipico": false,
+   "stack_fora_template": false,
+   "niveis_acesso": "2-5-grandes",
+   "multitenancy": "separado",
+   "fluxos_comuns": 4,
+   "fluxos_simples": 2,
+   "fluxos_rn_especifica": 0,
+   "features_atipicas": 0,
+   "formatos": [
+    "pwa",
+    "web"
+   ],
+   "fluxos_por_formato": {
+    "pwa": {
+     "comuns": 1,
+     "simples": 1,
+     "rn_especifica": 0,
+     "atipicas": 0
+    },
+    "web": {
+     "comuns": 3,
+     "simples": 1,
+     "rn_especifica": 0,
+     "atipicas": 0
+    },
+    "compartilhado": {
+     "comuns": 0,
+     "simples": 0,
+     "rn_especifica": 0,
+     "atipicas": 0
+    }
+   },
+   "integracoes": [
+    "bi_doc",
+    "uni_doc"
+   ],
+   "dependencia_dados": false,
+   "offline": "nao",
+   "volume_alto": false,
+   "rn_critica": false,
+   "deploy_infra_cliente": false,
+   "lojas": "nao"
+  },
+  "criterios": {
+   "F1": "Base. Uma reunião de diagnóstico.",
+   "F2": "4 perfis; atendente por loja; dados separados por loja.",
+   "F3": "4 fluxos comuns e 2 simples; Pix bi_doc e aviso uni_doc.",
+   "F4": "Base.",
+   "F5": "Painel web + site instalável.",
+   "F6": "Sem lojas de aplicativo: o cliente aceita link."
+  },
+  "atencao": [
+   "Só há uma reunião: o aprofundamento ainda não aconteceu."
+  ],
+  "lacunas": [
+   [
+    "Pix",
+    "Serviço de Pix",
+    "Vocês já têm conta em algum serviço que recebe Pix ou preferem que a gente indique?",
+    "Serviço mais comum"
+   ]
+  ],
+  "precedente": "Sem projeto anterior equivalente na base de exemplos.",
+  "cortes": [
+   [
+    "Começar com aviso no celular em vez de WhatsApp oficial",
+    "−0,5 semana na venda"
+   ]
+  ],
+  "suposicoes": [
+   "Pix classificado como integração bidirecional documentada."
+  ],
+  "fronteira": [],
+  "imersao": [
+   "Lista de produtos e fotos (Helena envia).",
+   "Limite diário por loja."
+  ]
+ },
+ "prototipo_briefing": {
+  "telas": [
+   {
+    "id": "c-inicio",
+    "titulo": "Início",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "heroi",
+      "titulo": "Trigo & Cia · encomenda #2041",
+      "valor": "Em preparo",
+      "detalhe": "Bolo de cenoura com brigadeiro · retirada sáb, 14h, Asa Sul",
+      "acoes": [
+       {
+        "rotulo": "Acompanhar",
+        "icone": "relogio",
+        "destino": "c-status"
+       },
+       {
+        "rotulo": "Ajuda",
+        "icone": "chat",
+        "mensagem": "Abrindo conversa"
+       }
+      ],
+      "imagem": {
+       "tema": "balcão de padaria com bolos e pães",
+       "busca": "bakery,counter"
+      },
+      "nota": {
+       "titulo": "Destaque da encomenda",
+       "clique": "Acompanhar leva à linha do tempo; Ajuda abre conversa com a loja.",
+       "origem": "Status vem da encomenda; muda quando a atendente confirma ou a cozinha marca como pronta.",
+       "permissao": "Só o próprio cliente.",
+       "nao_pode": "Não mostra encomendas de outras pessoas."
+      }
+     },
+     {
+      "tipo": "atalhos",
+      "itens": [
+       {
+        "rotulo": "Bolos",
+        "icone": "grade",
+        "destino": "c-cardapio"
+       },
+       {
+        "rotulo": "Salgados",
+        "icone": "pacote",
+        "destino": "c-cardapio"
+       },
+       {
+        "rotulo": "Encomendas",
+        "icone": "lista",
+        "destino": "c-status"
+       },
+       {
+        "rotulo": "Lojas",
+        "icone": "loja"
+       }
+      ]
+     },
+     {
+      "tipo": "secao",
+      "texto": "Mais pedidos"
+     },
+     {
+      "tipo": "lista",
+      "itens": [
+       {
+        "titulo": "Bolo de cenoura com brigadeiro",
+        "detalhe": "Serve 12 · prazo 2 dias",
+        "valor": "R$ 94,50",
+        "destino": "c-cardapio",
+        "imagem": {
+         "tema": "bolo de cenoura com cobertura de brigadeiro",
+         "busca": "carrot,cake"
+        }
+       },
+       {
+        "titulo": "Cento de coxinha",
+        "detalhe": "Salgados de festa",
+        "valor": "R$ 116,00",
+        "destino": "c-cardapio",
+        "imagem": {
+         "tema": "cento de coxinhas douradas",
+         "busca": "coxinha,snack"
+        }
+       }
+      ],
+      "nota": {
+       "titulo": "Mais pedidos",
+       "clique": "Abre o cardápio no item escolhido.",
+       "origem": "Histórico de encomendas do cliente (os dois itens mais repetidos).",
+       "regras": "Máximo de 3 itens."
+      }
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Mostrar ao cliente em que pé está a encomenda e levar direto ao que ele mais faz: pedir de novo e acompanhar.",
+     "regras": [
+      "Se não houver encomenda aberta, o destaque vira um convite para escolher no cardápio.",
+      "Os mais pedidos mudam conforme o histórico do próprio cliente."
+     ],
+     "dados": [
+      "Status da encomenda: registro da encomenda, atualizado pela atendente e pela cozinha.",
+      "Mais pedidos: histórico de encomendas do cliente."
+     ],
+     "permissoes": [
+      "Cada cliente vê só as próprias encomendas."
+     ],
+     "nao_pode": [
+      "Não altera nem cancela a encomenda por aqui: cancelamento é pela atendente."
+     ]
+    }
+   },
+   {
+    "id": "c-cardapio",
+    "titulo": "Cardápio",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "abas",
+      "itens": [
+       "Todos",
+       "Bolos",
+       "Salgados",
+       "Doces"
+      ],
+      "nota": {
+       "titulo": "Categorias",
+       "clique": "Filtra a grade pela categoria escolhida, sem sair da tela.",
+       "origem": "Categoria cadastrada no item."
+      }
+     },
+     {
+      "tipo": "grade",
+      "itens": [
+       {
+        "titulo": "Bolo de cenoura",
+        "detalhe": "Cobertura de brigadeiro",
+        "valor": "R$ 94,50",
+        "etiqueta": "Mais pedido",
+        "destino": "c-encomenda",
+        "imagem": {
+         "tema": "bolo de chocolate recheado com ninho",
+         "busca": "chocolate,cake"
+        },
+        "categoria": "Bolos"
+       },
+       {
+        "titulo": "Bolo de chocolate",
+        "detalhe": "Recheio de ninho",
+        "valor": "R$ 108,90",
+        "destino": "c-encomenda",
+        "imagem": {
+         "tema": "bolo de chocolate recheado com ninho",
+         "busca": "chocolate,cake"
+        },
+        "categoria": "Bolos"
+       },
+       {
+        "titulo": "Cento de coxinha",
+        "detalhe": "Frango com catupiry",
+        "valor": "R$ 116,00",
+        "destino": "c-encomenda",
+        "imagem": {
+         "tema": "cento de coxinhas douradas",
+         "busca": "coxinha,snack"
+        },
+        "categoria": "Salgados"
+       },
+       {
+        "titulo": "Torta de limão",
+        "detalhe": "8 fatias",
+        "valor": "R$ 64,90",
+        "etiqueta": "Novo",
+        "destino": "c-encomenda",
+        "imagem": {
+         "tema": "torta de limão com merengue",
+         "busca": "lemon,pie"
+        },
+        "categoria": "Doces"
+       }
+      ],
+      "nota": {
+       "titulo": "Itens do cardápio",
+       "clique": "Toque no item abre a montagem da encomenda; o botão + inicia a encomenda com o tamanho padrão.",
+       "origem": "Cadastro de cardápio (tela Cardápio e limite, perfil Dona).",
+       "regras": [
+        "Etiqueta \"Mais pedido\" é calculada pelas últimas 4 semanas.",
+        "Foto vem do cadastro; sem foto, usa imagem ilustrativa."
+       ],
+       "permissao": "Leitura para o cliente.",
+       "nao_pode": "Não mostra item inativo."
+      }
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Deixar o cliente escolher bolo ou salgado e iniciar a encomenda.",
+     "regras": [
+      "Item que atingiu o limite do dia aparece como indisponível para a data.",
+      "Preço é o cadastrado pela dona; promoção não existe nesta versão."
+     ],
+     "dados": [
+      "Itens, fotos e preços: cadastro de cardápio mantido pela dona.",
+      "Limite do dia: configuração da dona por loja."
+     ],
+     "permissoes": [
+      "Qualquer cliente logado vê o cardápio da loja escolhida."
+     ],
+     "nao_pode": [
+      "Cliente não muda preço nem tamanho padrão.",
+      "Não finaliza pagamento nesta tela."
+     ]
+    }
+   },
+   {
+    "id": "c-encomenda",
+    "titulo": "Montar encomenda",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "menu": false,
+    "pai": "c-cardapio",
+    "passo": 2,
+    "de": 3,
+    "blocos": [
+     {
+      "tipo": "formulario",
+      "campos": [
+       {
+        "rotulo": "Tamanho",
+        "tipo": "select",
+        "opcoes": [
+         "Serve 12",
+         "Serve 20",
+         "Serve 30"
+        ]
+       },
+       {
+        "rotulo": "Sabor",
+        "tipo": "select",
+        "opcoes": [
+         "Cenoura",
+         "Chocolate",
+         "Limão"
+        ]
+       },
+       {
+        "rotulo": "Recheio",
+        "tipo": "select",
+        "opcoes": [
+         "Brigadeiro",
+         "Ninho",
+         "Doce de leite"
+        ]
+       },
+       {
+        "rotulo": "Data de retirada",
+        "tipo": "data"
+       },
+       {
+        "rotulo": "Loja para retirar",
+        "tipo": "select",
+        "opcoes": [
+         "Asa Sul",
+         "Lago Norte"
+        ]
+       }
+      ],
+      "acoes": [
+       {
+        "rotulo": "Continuar para o pagamento",
+        "primaria": true,
+        "destino": "c-pagamento"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Deixar o cliente definir tamanho, sabor, recheio, data e horário de retirada em uma tela só.",
+     "regras": [
+      "A data só aceita dias com vaga, respeitando o limite diário da loja.",
+      "Prazo mínimo de 2 dias para bolos."
+     ],
+     "dados": [
+      "Opções de tamanho e sabor: cadastro do item.",
+      "Dias com vaga: limite por loja configurado pela dona."
+     ],
+     "permissoes": [
+      "Cliente logado."
+     ],
+     "nao_pode": [
+      "Não permite retirada fora do horário da loja.",
+      "Não grava a encomenda até o sinal ser pago."
+     ]
+    }
+   },
+   {
+    "id": "c-pagamento",
+    "titulo": "Pagar sinal",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "menu": false,
+    "pai": "c-cardapio",
+    "passo": 3,
+    "de": 3,
+    "blocos": [
+     {
+      "tipo": "resultado",
+      "titulo": "Resumo",
+      "linhas": [
+       [
+        "Bolo de cenoura · Serve 12",
+        "R$ 94,50"
+       ],
+       [
+        "Sinal de 50% agora",
+        "R$ 47,25"
+       ],
+       [
+        "Restante na retirada",
+        "R$ 47,25"
+       ]
+      ],
+      "nota": {
+       "titulo": "Resumo do pagamento",
+       "clique": "Somente leitura.",
+       "origem": "Itens e tamanho escolhidos na tela anterior; o sinal é metade do total.",
+       "regras": "Sinal = 50% do total, arredondado para cima em centavos."
+      }
+     },
+     {
+      "tipo": "texto",
+      "texto": "O sinal é pago por Pix. Você recebe um aviso automático quando a encomenda ficar pronta."
+     },
+     {
+      "tipo": "formulario",
+      "campos": [
+       {
+        "rotulo": "Telefone",
+        "valor": "(61) 99999-0000"
+       }
+      ],
+      "acoes": [
+       {
+        "rotulo": "Pagar R$ 47,25 com Pix",
+        "primaria": true,
+        "sheet": "conf"
+       }
+      ]
+     },
+     {
+      "tipo": "sheet",
+      "id": "conf",
+      "titulo": "Pix gerado",
+      "texto": "Copie o código ou use o QR Code. A encomenda é confirmada assim que o Pix cair.",
+      "acoes": [
+       {
+        "rotulo": "Já paguei",
+        "primaria": true,
+        "destino": "c-ok",
+        "mensagem": "Pagamento confirmado"
+       },
+       {
+        "rotulo": "Cancelar"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Confirmar a encomenda com o pagamento de metade do valor, para a loja reservar a produção.",
+     "regras": [
+      "A encomenda só vira \"Recebida\" depois que o Pix é confirmado.",
+      "O restante é pago na retirada.",
+      "O aviso de que a encomenda ficou pronta é enviado automaticamente."
+     ],
+     "dados": [
+      "Valor: soma dos itens da encomenda.",
+      "Confirmação do Pix: serviço de pagamento (a confirmar)."
+     ],
+     "permissoes": [
+      "Só o cliente dono da encomenda paga."
+     ],
+     "nao_pode": [
+      "Não permite pagar o valor total online nesta versão.",
+      "Não cancela nem reembolsa: isso é feito pela atendente."
+     ]
+    }
+   },
+   {
+    "id": "c-ok",
+    "titulo": "Encomenda enviada",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "menu": false,
+    "pai": "c-status",
+    "blocos": [
+     {
+      "tipo": "sucesso",
+      "titulo": "Encomenda enviada",
+      "texto": "A Asa Sul vai confirmar em instantes. Avisamos você a cada etapa.",
+      "acao": {
+       "rotulo": "Acompanhar encomenda",
+       "destino": "c-status"
+      }
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Confirmar que a encomenda foi registrada e dizer o que acontece em seguida.",
+     "regras": [
+      "A atendente confirma a encomenda; o cliente é avisado automaticamente."
+     ],
+     "dados": [
+      "Número da encomenda gerado no envio."
+     ],
+     "permissoes": [
+      "Só o dono da encomenda."
+     ],
+     "nao_pode": [
+      "Não permite editar a encomenda depois de enviada."
+     ]
+    }
+   },
+   {
+    "id": "c-status",
+    "titulo": "Minhas encomendas",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "timeline",
+      "titulo": "Encomenda #2041",
+      "detalhe": "Retirada sábado, 14h · Asa Sul",
+      "itens": [
+       {
+        "titulo": "Recebida",
+        "detalhe": "Sinal confirmado",
+        "hora": "Qua 10:12",
+        "estado": "feito"
+       },
+       {
+        "titulo": "Confirmada",
+        "detalhe": "Pela atendente",
+        "hora": "Qua 10:30",
+        "estado": "feito"
+       },
+       {
+        "titulo": "Em preparo",
+        "detalhe": "Na cozinha",
+        "hora": "Sex 08:00",
+        "estado": "atual"
+       },
+       {
+        "titulo": "Pronta",
+        "hora": "Sáb 13:00",
+        "estado": "pendente"
+       },
+       {
+        "titulo": "Retirada",
+        "estado": "pendente"
+       }
+      ]
+     },
+     {
+      "tipo": "tabela",
+      "colunas": [
+       "Encomenda",
+       "Itens",
+       "Status"
+      ],
+      "linhas": [
+       [
+        "#2041",
+        "Bolo de cenoura",
+        "Em preparo"
+       ],
+       [
+        "#1987",
+        "Cento de coxinha",
+        "Retirado"
+       ],
+       [
+        "#1950",
+        "Torta de limão",
+        "Cancelado"
+       ]
+      ]
+     }
+    ],
+    "rotulo_menu": "Encomendas",
+    "explicacao": {
+     "objetivo": "Mostrar o andamento da encomenda atual e o histórico.",
+     "regras": [
+      "A linha do tempo avança sozinha quando a loja muda o status."
+     ],
+     "dados": [
+      "Status e horários: registro da encomenda."
+     ],
+     "permissoes": [
+      "Cada cliente vê só as próprias encomendas."
+     ],
+     "nao_pode": [
+      "Não cancela por aqui; pedido de cancelamento vai para a atendente."
+     ]
+    }
+   },
+   {
+    "id": "c-perfil",
+    "titulo": "Perfil",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "perfil",
+      "nome": "Fernanda Alves",
+      "detalhe": "Cliente da Asa Sul",
+      "stats": [
+       [
+        "Encomendas",
+        "9"
+       ],
+       [
+        "Loja",
+        "Asa Sul"
+       ],
+       [
+        "Sinal pago",
+        "R$ 410"
+       ]
+      ]
+     },
+     {
+      "tipo": "opcoes",
+      "itens": [
+       {
+        "titulo": "Avisos do pedido",
+        "detalhe": "Automáticos por mensagem",
+        "icone": "sino",
+        "ligado": true
+       },
+       {
+        "titulo": "Telefone",
+        "detalhe": "(61) 99999-0000",
+        "icone": "telefone"
+       },
+       {
+        "titulo": "Forma de pagamento",
+        "detalhe": "Pix",
+        "icone": "cartao"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Reunir dados do cliente e preferências de aviso.",
+     "regras": [
+      "Aviso do pedido é automático e não pode ser desligado."
+     ],
+     "dados": [
+      "Dados cadastrais: cadastro do cliente."
+     ],
+     "permissoes": [
+      "Só o próprio cliente."
+     ],
+     "nao_pode": [
+      "Não altera o telefone sem confirmar um código."
+     ]
+    }
+   },
+   {
+    "id": "a-fila",
+    "titulo": "Encomendas da loja",
+    "perfis": [
+     "Atendente"
+    ],
+    "plataforma": "painel",
+    "subtitulo": "Asa Sul · hoje",
+    "acoes": [
+     {
+      "rotulo": "Exportar",
+      "icone": "baixar"
+     },
+     {
+      "rotulo": "Nova encomenda",
+      "primaria": true,
+      "icone": "mais",
+      "mensagem": "Encomenda criada"
+     }
+    ],
+    "blocos": [
+     {
+      "tipo": "cartoes",
+      "itens": [
+       {
+        "titulo": "Para confirmar",
+        "valor": "6",
+        "delta": "+2",
+        "bom": false,
+        "detalhe": "sinal já pago",
+        "serie": [
+         2,
+         3,
+         4,
+         3,
+         5,
+         4,
+         6
+        ]
+       },
+       {
+        "titulo": "Retiradas hoje",
+        "valor": "11",
+        "delta": "+3",
+        "detalhe": "até 18h",
+        "serie": [
+         5,
+         7,
+         6,
+         8,
+         9,
+         10,
+         11
+        ]
+       },
+       {
+        "titulo": "Sinais recebidos",
+        "valor": "R$ 1.240",
+        "delta": "+9%",
+        "detalhe": "esta semana",
+        "serie": [
+         600,
+         700,
+         650,
+         900,
+         1000,
+         1100,
+         1240
+        ]
+       },
+       {
+        "titulo": "Limite do dia",
+        "valor": "11/14",
+        "detalhe": "encomendas",
+        "serie": [
+         4,
+         6,
+         8,
+         9,
+         10,
+         11,
+         11
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "tabela",
+      "colunas": [
+       "Cliente",
+       "Encomenda",
+       "Retirada",
+       "Sinal",
+       "Status"
+      ],
+      "filtros": [
+       "Novo",
+       "Confirmado",
+       "Pronto"
+      ],
+      "linhas": [
+       [
+        "Fernanda Alves",
+        "#2041",
+        "Sáb 14:00",
+        "R$ 47,25",
+        "Novo"
+       ],
+       [
+        "Paulo Mendes",
+        "#2040",
+        "Sáb 10:00",
+        "R$ 60,00",
+        "Confirmado"
+       ],
+       [
+        "Luiza Prado",
+        "#2038",
+        "Sex 17:00",
+        "R$ 35,00",
+        "Pronto"
+       ],
+       [
+        "Rogério Dias",
+        "#2036",
+        "Sex 09:00",
+        "R$ 25,00",
+        "Confirmado"
+       ]
+      ],
+      "nota": {
+       "titulo": "Fila de encomendas",
+       "clique": "A linha abre o detalhe da encomenda; os filtros mostram só Novo, Confirmado ou Pronto.",
+       "origem": "Registro de encomendas, atualizado em tempo real.",
+       "regras": "Ordenada por horário de retirada."
+      }
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Dar à atendente a fila do dia para confirmar encomendas novas e falar com o cliente.",
+     "regras": [
+      "Encomenda nova fica em destaque até ser confirmada.",
+      "Confirmar libera a encomenda para a cozinha."
+     ],
+     "dados": [
+      "Encomendas e sinais pagos: registro de encomendas.",
+      "Retirada: data e hora escolhidas pelo cliente."
+     ],
+     "permissoes": [
+      "Atendente vê só a própria loja.",
+      "Dona vê todas."
+     ],
+     "nao_pode": [
+      "Atendente não altera preço nem apaga encomenda.",
+      "Não marca como pronta: isso é da cozinha."
+     ]
+    }
+   },
+   {
+    "id": "k-dia",
+    "titulo": "Lista do dia",
+    "perfis": [
+     "Cozinha"
+    ],
+    "plataforma": "painel",
+    "subtitulo": "Asa Sul e Lago Norte · sexta",
+    "acoes": [
+     {
+      "rotulo": "Imprimir lista",
+      "icone": "baixar"
+     }
+    ],
+    "blocos": [
+     {
+      "tipo": "abas",
+      "itens": [
+       "Todas as lojas",
+       "Asa Sul",
+       "Lago Norte"
+      ],
+      "nota": {
+       "titulo": "Filtro por loja",
+       "clique": "Mostra só as encomendas da loja escolhida.",
+       "origem": "Loja da encomenda.",
+       "permissao": "Cozinha vê as duas lojas."
+      }
+     },
+     {
+      "tipo": "kanban",
+      "colunas": [
+       {
+        "titulo": "Confirmada",
+        "itens": [
+         {
+          "titulo": "#2041 Bolo de cenoura",
+          "detalhe": "Asa Sul · sáb 14h",
+          "status": "Confirmado"
+         },
+         {
+          "titulo": "#2044 Cento de coxinha",
+          "detalhe": "Lago Norte · sáb 11h",
+          "status": "Confirmado"
+         }
+        ]
+       },
+       {
+        "titulo": "Em preparo",
+        "itens": [
+         {
+          "titulo": "#2040 Bolo de chocolate",
+          "detalhe": "Asa Sul · sáb 10h",
+          "status": "Em preparo"
+         }
+        ]
+       },
+       {
+        "titulo": "Pronta",
+        "itens": [
+         {
+          "titulo": "#2038 Torta de limão",
+          "detalhe": "Lago Norte · sex 17h",
+          "status": "Pronto"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Mostrar à cozinha o que produzir, em que ordem, para cada retirada do dia.",
+     "regras": [
+      "Só aparecem encomendas confirmadas.",
+      "Ao arrastar para Pronto, o cliente recebe aviso automático."
+     ],
+     "dados": [
+      "Encomendas confirmadas da loja do dia."
+     ],
+     "permissoes": [
+      "Cozinha vê só a própria unidade."
+     ],
+     "nao_pode": [
+      "Não vê dados de pagamento nem telefone do cliente."
+     ]
+    }
+   },
+   {
+    "id": "d-relatorio",
+    "titulo": "Relatório",
+    "perfis": [
+     "Dona"
+    ],
+    "plataforma": "painel",
+    "subtitulo": "Últimos 7 dias · duas lojas",
+    "acoes": [
+     {
+      "rotulo": "Exportar planilha",
+      "primaria": true,
+      "icone": "baixar",
+      "mensagem": "Planilha gerada"
+     }
+    ],
+    "blocos": [
+     {
+      "tipo": "abas",
+      "itens": [
+       "Todas as lojas",
+       "Asa Sul",
+       "Lago Norte"
+      ],
+      "nota": {
+       "titulo": "Filtro por loja",
+       "clique": "Troca indicadores e gráfico para a loja escolhida.",
+       "origem": "Loja da encomenda.",
+       "permissao": "Somente a Dona."
+      }
+     },
+     {
+      "tipo": "cartoes",
+      "itens": [
+       {
+        "titulo": "Encomendas",
+        "valor": "142",
+        "delta": "+12%",
+        "detalhe": "vs. semana anterior",
+        "serie": [
+         14,
+         18,
+         16,
+         21,
+         24,
+         22,
+         27
+        ]
+       },
+       {
+        "titulo": "Faturamento",
+        "valor": "R$ 18.420",
+        "delta": "+8%",
+        "detalhe": "sinais + retiradas",
+        "serie": [
+         1800,
+         2100,
+         2000,
+         2600,
+         3000,
+         3200,
+         3720
+        ]
+       },
+       {
+        "titulo": "Ticket médio",
+        "valor": "R$ 130",
+        "delta": "+4%",
+        "detalhe": "por encomenda",
+        "serie": [
+         120,
+         122,
+         125,
+         126,
+         128,
+         129,
+         130
+        ]
+       }
+      ],
+      "aba": [
+       "Todas as lojas"
+      ]
+     },
+     {
+      "tipo": "cartoes",
+      "itens": [
+       {
+        "titulo": "Encomendas",
+        "valor": "86",
+        "delta": "+9%",
+        "detalhe": "vs. semana anterior",
+        "serie": [
+         8,
+         10,
+         9,
+         12,
+         14,
+         13,
+         16
+        ]
+       },
+       {
+        "titulo": "Faturamento",
+        "valor": "R$ 11.260",
+        "delta": "+6%",
+        "detalhe": "sinais + retiradas",
+        "serie": [
+         1080,
+         1260,
+         1200,
+         1560,
+         1800,
+         1920,
+         2232
+        ]
+       },
+       {
+        "titulo": "Ticket médio",
+        "valor": "R$ 130",
+        "delta": "+4%",
+        "detalhe": "por encomenda",
+        "serie": [
+         72,
+         73,
+         75,
+         75,
+         76,
+         77,
+         78
+        ]
+       }
+      ],
+      "aba": [
+       "Asa Sul"
+      ]
+     },
+     {
+      "tipo": "cartoes",
+      "itens": [
+       {
+        "titulo": "Encomendas",
+        "valor": "56",
+        "delta": "+17%",
+        "detalhe": "vs. semana anterior",
+        "serie": [
+         5,
+         7,
+         6,
+         8,
+         9,
+         8,
+         10
+        ]
+       },
+       {
+        "titulo": "Faturamento",
+        "valor": "R$ 7.160",
+        "delta": "+11%",
+        "detalhe": "sinais + retiradas",
+        "serie": [
+         720,
+         840,
+         800,
+         1040,
+         1200,
+         1280,
+         1488
+        ]
+       },
+       {
+        "titulo": "Ticket médio",
+        "valor": "R$ 130",
+        "delta": "+4%",
+        "detalhe": "por encomenda",
+        "serie": [
+         48,
+         48,
+         50,
+         50,
+         51,
+         51,
+         52
+        ]
+       }
+      ],
+      "aba": [
+       "Lago Norte"
+      ]
+     },
+     {
+      "tipo": "grafico",
+      "titulo": "Encomendas por dia",
+      "detalhe": "Asa Sul + Lago Norte",
+      "rotulos": [
+       "Seg",
+       "Ter",
+       "Qua",
+       "Qui",
+       "Sex",
+       "Sáb",
+       "Dom"
+      ],
+      "serie": [
+       14,
+       18,
+       16,
+       21,
+       24,
+       32,
+       17
+      ],
+      "destaque": 5,
+      "aba": [
+       "Todas as lojas"
+      ]
+     },
+     {
+      "tipo": "grafico",
+      "titulo": "Encomendas por dia",
+      "detalhe": "Asa Sul",
+      "rotulos": [
+       "Seg",
+       "Ter",
+       "Qua",
+       "Qui",
+       "Sex",
+       "Sáb",
+       "Dom"
+      ],
+      "serie": [
+       8,
+       11,
+       10,
+       12,
+       14,
+       19,
+       10
+      ],
+      "destaque": 5,
+      "aba": [
+       "Asa Sul"
+      ]
+     },
+     {
+      "tipo": "grafico",
+      "titulo": "Encomendas por dia",
+      "detalhe": "Lago Norte",
+      "rotulos": [
+       "Seg",
+       "Ter",
+       "Qua",
+       "Qui",
+       "Sex",
+       "Sáb",
+       "Dom"
+      ],
+      "serie": [
+       6,
+       7,
+       6,
+       9,
+       10,
+       13,
+       7
+      ],
+      "destaque": 5,
+      "aba": [
+       "Lago Norte"
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Dar à dona uma visão de encomendas e faturamento por semana, sem planilha.",
+     "regras": [
+      "Comparação é sempre com a semana anterior.",
+      "Faturamento soma sinais e restantes pagos."
+     ],
+     "dados": [
+      "Encomendas e pagamentos: registro de encomendas das duas lojas."
+     ],
+     "permissoes": [
+      "Somente a Dona."
+     ],
+     "nao_pode": [
+      "Não exporta dados pessoais de clientes."
+     ]
+    }
+   },
+   {
+    "id": "d-cardapio",
+    "titulo": "Cardápio e limite",
+    "perfis": [
+     "Dona"
+    ],
+    "plataforma": "painel",
+    "subtitulo": "Produtos, preços e limite diário",
+    "acoes": [
+     {
+      "rotulo": "Novo produto",
+      "primaria": true,
+      "icone": "mais",
+      "mensagem": "Produto criado"
+     }
+    ],
+    "blocos": [
+     {
+      "tipo": "tabela",
+      "colunas": [
+       "Produto",
+       "Categoria",
+       "Preço",
+       "Limite por dia",
+       "Status"
+      ],
+      "linhas": [
+       [
+        "Bolo de cenoura",
+        "Bolos",
+        "R$ 94,50",
+        "6",
+        "Ativo"
+       ],
+       [
+        "Bolo de chocolate",
+        "Bolos",
+        "R$ 108,90",
+        "6",
+        "Ativo"
+       ],
+       [
+        "Cento de coxinha",
+        "Salgados",
+        "R$ 116,00",
+        "8",
+        "Ativo"
+       ],
+       [
+        "Torta de limão",
+        "Doces",
+        "R$ 64,90",
+        "4",
+        "Esgotado"
+       ]
+      ],
+      "filtros": [
+       "Bolos",
+       "Salgados",
+       "Doces"
+      ]
+     },
+     {
+      "tipo": "formulario",
+      "campos": [
+       {
+        "rotulo": "Limite de encomendas por dia (Asa Sul)",
+        "tipo": "numero",
+        "valor": "14"
+       },
+       {
+        "rotulo": "Limite de encomendas por dia (Lago Norte)",
+        "tipo": "numero",
+        "valor": "10"
+       }
+      ],
+      "acoes": [
+       {
+        "rotulo": "Salvar limites",
+        "primaria": true,
+        "mensagem": "Limites salvos"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Permitir à dona manter preço, status e limite diário de cada loja.",
+     "regras": [
+      "Mudança de preço vale só para novas encomendas.",
+      "Limite zero fecha as encomendas do dia."
+     ],
+     "dados": [
+      "Itens e preços: cadastro de cardápio."
+     ],
+     "permissoes": [
+      "Somente a Dona."
+     ],
+     "nao_pode": [
+      "Atendente e cozinha não acessam esta tela."
+     ]
+    }
+   }
+  ],
+  "somente_telas": true
+ }
+}

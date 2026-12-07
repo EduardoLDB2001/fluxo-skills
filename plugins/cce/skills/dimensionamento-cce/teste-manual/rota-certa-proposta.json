@@ -1,0 +1,1513 @@
+{
+ "projeto": "Rota Certa Auto Center",
+ "dimensionamento": {
+  "inventario": [
+   [
+    "Cliente aprova orçamento item por item",
+    "Cliente",
+    "Link no WhatsApp"
+   ],
+   [
+    "Mecânico lança diagnóstico e peças",
+    "Mecânico",
+    "Celular ou tablet"
+   ],
+   [
+    "Recepção abre e acompanha ordens",
+    "Recepção",
+    "Painel"
+   ],
+   [
+    "Gestores veem indicadores por unidade",
+    "Gestores",
+    "Painel"
+   ]
+  ]
+ },
+ "prototipo_briefing": {
+  "telas": [
+   {
+    "id": "c-inicio",
+    "titulo": "Início",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "heroi",
+      "titulo": "Ordem #1842 · Honda Civic 2018",
+      "valor": "Aguardando sua aprovação",
+      "detalhe": "Placa final 4D21 · Rota Certa Taguatinga · entrada hoje, 08:40",
+      "acoes": [
+       {
+        "rotulo": "Ver orçamento",
+        "icone": "lista",
+        "destino": "c-orcamento"
+       },
+       {
+        "rotulo": "Acompanhar",
+        "icone": "relogio",
+        "destino": "c-acompanhar"
+       }
+      ],
+      "imagem": {
+       "tema": "sedan prata na baia de uma oficina mecânica",
+       "busca": "car,garage"
+      },
+      "nota": {
+       "titulo": "Ordem em andamento",
+       "clique": "Ver orçamento abre os itens para aprovar um a um; Acompanhar mostra em que etapa o carro está.",
+       "origem": "A etapa vem da ordem de serviço, atualizada pela oficina.",
+       "permissao": "Só o dono do carro, pelo link recebido no WhatsApp.",
+       "nao_pode": "Não mostra ordens de outros clientes."
+      }
+     },
+     {
+      "tipo": "atalhos",
+      "itens": [
+       {
+        "rotulo": "Orçamento",
+        "icone": "lista",
+        "destino": "c-orcamento"
+       },
+       {
+        "rotulo": "Acompanhar",
+        "icone": "relogio",
+        "destino": "c-acompanhar"
+       },
+       {
+        "rotulo": "Pagar",
+        "icone": "cartao",
+        "destino": "c-pagar"
+       },
+       {
+        "rotulo": "Unidades",
+        "icone": "loja"
+       }
+      ]
+     },
+     {
+      "tipo": "secao",
+      "texto": "Seus veículos"
+     },
+     {
+      "tipo": "lista",
+      "itens": [
+       {
+        "titulo": "Honda Civic 2018",
+        "detalhe": "Final 4D21 · última revisão em 14/09",
+        "valor": "92.410 km",
+        "destino": "c-historico",
+        "imagem": {
+         "tema": "sedan prata de frente",
+         "busca": "silver,sedan,car"
+        }
+       },
+       {
+        "titulo": "Fiat Strada 2021",
+        "detalhe": "Final 7K03 · sem ordem aberta",
+        "valor": "41.880 km",
+        "destino": "c-historico",
+        "imagem": {
+         "tema": "picape branca estacionada",
+         "busca": "white,pickup,truck"
+        }
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Mostrar ao cliente, sem baixar aplicativo, o que está acontecendo com o carro dele.",
+     "regras": [
+      "O cliente chega por um link no WhatsApp; não há cadastro nem senha.",
+      "Mostra primeiro a ordem que precisa de ação (aprovar o orçamento)."
+     ],
+     "dados": [
+      "Ordem de serviço e etapa: sistema da oficina.",
+      "Veículos: cadastro feito pela recepção."
+     ],
+     "permissoes": [
+      "Cliente: só os próprios veículos e ordens."
+     ],
+     "nao_pode": [
+      "Não permite editar a ordem nem ver preço de custo."
+     ],
+     "quem": "Cliente"
+    }
+   },
+   {
+    "id": "c-orcamento",
+    "titulo": "Orçamento",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "texto",
+      "texto": "Ligue só os itens que você autoriza. Cada decisão fica registrada com data e hora."
+     },
+     {
+      "tipo": "opcoes",
+      "itens": [
+       {
+        "titulo": "Pastilhas de freio dianteiras",
+        "detalhe": "Jogo com mão de obra · R$ 289,90",
+        "icone": "escudo",
+        "ligado": true
+       },
+       {
+        "titulo": "Disco de freio ventilado",
+        "detalhe": "Par com mão de obra · R$ 642,00",
+        "icone": "escudo",
+        "ligado": true
+       },
+       {
+        "titulo": "Troca de óleo e filtro",
+        "detalhe": "Óleo 5W30 sintético · R$ 213,50",
+        "icone": "raio",
+        "ligado": true
+       },
+       {
+        "titulo": "Alinhamento e balanceamento",
+        "detalhe": "Quatro rodas · R$ 128,00",
+        "icone": "ajustes",
+        "ligado": false
+       }
+      ],
+      "nota": {
+       "titulo": "Itens do orçamento",
+       "clique": "Ligar autoriza o item; desligar recusa. A mudança é gravada no registro de alterações.",
+       "origem": "Itens lançados pelo mecânico no diagnóstico e precificados pela recepção.",
+       "regras": "O cliente pode mudar a decisão até o serviço do item começar (prazo exato a confirmar com o cliente).",
+       "permissao": "Só o dono da ordem.",
+       "nao_pode": "Não edita preço nem inclui item novo."
+      }
+     },
+     {
+      "tipo": "resultado",
+      "titulo": "Total autorizado",
+      "linhas": [
+       [
+        "Pastilhas de freio",
+        "R$ 289,90"
+       ],
+       [
+        "Disco de freio",
+        "R$ 642,00"
+       ],
+       [
+        "Óleo e filtro",
+        "R$ 213,50"
+       ],
+       [
+        "Total",
+        "R$ 1.145,40"
+       ]
+      ],
+      "nota": {
+       "titulo": "Total autorizado",
+       "clique": "Somente leitura nesta versão.",
+       "origem": "Soma dos itens ligados.",
+       "regras": "No protótipo o total não recalcula ao ligar ou desligar; no sistema, recalcula na hora."
+      }
+     },
+     {
+      "tipo": "formulario",
+      "campos": [],
+      "acoes": [
+       {
+        "rotulo": "Aprovar itens ligados",
+        "primaria": true,
+        "sheet": "aprova"
+       },
+       {
+        "rotulo": "Ver registro de alterações",
+        "destino": "c-registro"
+       }
+      ]
+     },
+     {
+      "tipo": "sheet",
+      "id": "aprova",
+      "titulo": "Confirmar aprovação",
+      "texto": "Você autoriza 3 itens, no total de R$ 1.145,40. O alinhamento fica recusado e pode ser pedido depois.",
+      "acoes": [
+       {
+        "rotulo": "Confirmar aprovação",
+        "primaria": true,
+        "destino": "c-acompanhar",
+        "mensagem": "Aprovação registrada"
+       },
+       {
+        "rotulo": "Voltar"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Permitir que o cliente aprove ou recuse cada item do orçamento, com registro.",
+     "regras": [
+      "Aprovação é por item, não pelo orçamento inteiro.",
+      "Toda mudança de decisão entra no registro de alterações."
+     ],
+     "dados": [
+      "Itens e preços: ordem de serviço.",
+      "Decisão: gravada com data, hora e dispositivo."
+     ],
+     "permissoes": [
+      "Só o dono da ordem aprova ou recusa."
+     ],
+     "nao_pode": [
+      "Não permite aprovar depois que a ordem foi paga e entregue."
+     ],
+     "quem": "Cliente"
+    }
+   },
+   {
+    "id": "c-registro",
+    "titulo": "Registro de alterações",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "menu": false,
+    "pai": "c-orcamento",
+    "blocos": [
+     {
+      "tipo": "timeline",
+      "titulo": "Ordem #1842",
+      "detalhe": "Quem mudou o quê, e quando",
+      "itens": [
+       {
+        "titulo": "Orçamento enviado ao cliente",
+        "detalhe": "Recepção · Taguatinga",
+        "hora": "Hoje 10:05",
+        "estado": "feito"
+       },
+       {
+        "titulo": "Alinhamento recusado",
+        "detalhe": "Cliente, pelo link",
+        "hora": "Hoje 10:21",
+        "estado": "feito"
+       },
+       {
+        "titulo": "Discos aprovados",
+        "detalhe": "Cliente, pelo link",
+        "hora": "Hoje 10:22",
+        "estado": "feito"
+       },
+       {
+        "titulo": "Desconto de 5% pedido",
+        "detalhe": "Recepção, aguardando gestor",
+        "hora": "Hoje 10:40",
+        "estado": "atual"
+       }
+      ],
+      "nota": {
+       "titulo": "Registro de alterações",
+       "clique": "Somente leitura.",
+       "origem": "Cada alteração em item, valor ou etapa é gravada pelo sistema.",
+       "regras": "Registro não se edita nem se apaga.",
+       "permissao": "Cliente vê o das próprias ordens; gestores veem todos.",
+       "nao_pode": "Ninguém apaga linha do registro."
+      }
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Mostrar quem mudou o quê na ordem, para encerrar a discussão sobre o que foi aprovado.",
+     "regras": [
+      "Mostra só alterações de item, valor e etapa.",
+      "Ordem cronológica, da mais antiga para a mais recente."
+     ],
+     "dados": [
+      "Gravado pelo sistema a cada alteração."
+     ],
+     "permissoes": [
+      "Cliente: só as próprias ordens."
+     ],
+     "nao_pode": [
+      "Não edita nem apaga registro."
+     ],
+     "quem": "Cliente"
+    }
+   },
+   {
+    "id": "c-acompanhar",
+    "titulo": "Acompanhar",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "timeline",
+      "titulo": "Honda Civic · ordem #1842",
+      "detalhe": "Previsão de entrega: amanhã, 17h",
+      "itens": [
+       {
+        "titulo": "Carro recebido",
+        "detalhe": "Recepção Taguatinga",
+        "hora": "08:40",
+        "estado": "feito"
+       },
+       {
+        "titulo": "Diagnóstico feito",
+        "detalhe": "Mecânico Ailton",
+        "hora": "09:50",
+        "estado": "feito"
+       },
+       {
+        "titulo": "Orçamento aprovado",
+        "detalhe": "Por você, pelo link",
+        "hora": "10:22",
+        "estado": "feito"
+       },
+       {
+        "titulo": "Serviço em andamento",
+        "detalhe": "Freios e óleo",
+        "hora": "Agora",
+        "estado": "atual"
+       },
+       {
+        "titulo": "Pronto para retirada",
+        "estado": "pendente"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Responder ao cliente, sem ligar para a recepção, se o carro está pronto.",
+     "regras": [
+      "A etapa muda quando o mecânico ou a recepção atualiza a ordem.",
+      "Cliente recebe aviso de mudança de etapa (canal a confirmar)."
+     ],
+     "dados": [
+      "Etapas: ordem de serviço."
+     ],
+     "permissoes": [
+      "Só o dono da ordem."
+     ],
+     "nao_pode": [
+      "Não permite mudar a etapa."
+     ],
+     "quem": "Cliente"
+    }
+   },
+   {
+    "id": "c-pagar",
+    "titulo": "Pagar",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "resultado",
+      "titulo": "Resumo da ordem",
+      "linhas": [
+       [
+        "Serviços aprovados",
+        "R$ 1.145,40"
+       ],
+       [
+        "Desconto",
+        "R$ 0,00"
+       ],
+       [
+        "Total a pagar",
+        "R$ 1.145,40"
+       ]
+      ]
+     },
+     {
+      "tipo": "formulario",
+      "campos": [
+       {
+        "rotulo": "Forma de pagamento",
+        "tipo": "select",
+        "opcoes": [
+         "Pix",
+         "Cartão na retirada"
+        ]
+       }
+      ],
+      "acoes": [
+       {
+        "rotulo": "Gerar Pix",
+        "primaria": true,
+        "sheet": "pix"
+       }
+      ]
+     },
+     {
+      "tipo": "sheet",
+      "id": "pix",
+      "titulo": "Pix gerado",
+      "texto": "Copie o código ou leia o QR Code. A ordem é liberada assim que o pagamento cair.",
+      "acoes": [
+       {
+        "rotulo": "Já paguei",
+        "primaria": true,
+        "destino": "c-historico",
+        "mensagem": "Pagamento recebido"
+       },
+       {
+        "rotulo": "Voltar"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Deixar o cliente pagar pelo celular quando o serviço fica pronto.",
+     "regras": [
+      "O pagamento só abre depois da aprovação dos itens.",
+      "Serviço de pagamento online ainda a confirmar com o cliente."
+     ],
+     "dados": [
+      "Total: soma dos itens aprovados menos desconto aprovado."
+     ],
+     "permissoes": [
+      "Só o dono da ordem."
+     ],
+     "nao_pode": [
+      "Não permite pagar valor diferente do total."
+     ],
+     "quem": "Cliente"
+    }
+   },
+   {
+    "id": "c-historico",
+    "titulo": "Histórico",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "lista",
+      "busca": true,
+      "itens": [
+       {
+        "titulo": "Revisão dos 90 mil km",
+        "detalhe": "Civic · Taguatinga · 14/09/2026",
+        "valor": "R$ 1.312,00",
+        "status": "Entregue",
+        "destino": "c-registro"
+       },
+       {
+        "titulo": "Troca de bateria",
+        "detalhe": "Strada · Águas Claras · 02/06/2026",
+        "valor": "R$ 489,00",
+        "status": "Entregue",
+        "destino": "c-registro"
+       },
+       {
+        "titulo": "Alinhamento",
+        "detalhe": "Civic · Taguatinga · 11/03/2026",
+        "valor": "R$ 128,00",
+        "status": "Entregue",
+        "destino": "c-registro"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Guardar o histórico de serviços e aprovações de cada veículo.",
+     "regras": [
+      "Ordenado do mais recente para o mais antigo."
+     ],
+     "dados": [
+      "Ordens encerradas."
+     ],
+     "permissoes": [
+      "Só o dono dos veículos."
+     ],
+     "nao_pode": [
+      "Não apaga histórico."
+     ],
+     "quem": "Cliente"
+    }
+   },
+   {
+    "id": "m-ordens",
+    "titulo": "Ordens",
+    "perfis": [
+     "Mecânico"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "abas",
+      "itens": [
+       "Para diagnosticar",
+       "Em serviço"
+      ]
+     },
+     {
+      "tipo": "lista",
+      "itens": [
+       {
+        "titulo": "#1842 Honda Civic",
+        "detalhe": "Barulho ao frear · Baia 2",
+        "status": "Em serviço",
+        "destino": "m-diagnostico",
+        "imagem": {
+         "tema": "sedan prata na baia de uma oficina mecânica",
+         "busca": "car,garage"
+        }
+       },
+       {
+        "titulo": "#1845 Fiat Strada",
+        "detalhe": "Luz da injeção acesa · Baia 4",
+        "status": "Para diagnosticar",
+        "destino": "m-diagnostico",
+        "imagem": {
+         "tema": "picape branca na oficina",
+         "busca": "pickup,garage"
+        }
+       },
+       {
+        "titulo": "#1847 VW Gol",
+        "detalhe": "Troca de correia · Baia 1",
+        "status": "Para diagnosticar",
+        "destino": "m-diagnostico",
+        "imagem": {
+         "tema": "hatch vermelho no elevador da oficina",
+         "busca": "hatchback,lift"
+        }
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Mostrar ao mecânico as ordens atribuídas a ele.",
+     "regras": [
+      "Só aparecem ordens da unidade e do mecânico."
+     ],
+     "dados": [
+      "Ordens abertas pela recepção."
+     ],
+     "permissoes": [
+      "Mecânico: só as próprias ordens."
+     ],
+     "nao_pode": [
+      "Não abre ordem nem altera preço."
+     ],
+     "quem": "Mecânico"
+    }
+   },
+   {
+    "id": "m-diagnostico",
+    "titulo": "Diagnóstico",
+    "perfis": [
+     "Mecânico"
+    ],
+    "plataforma": "app",
+    "menu": false,
+    "pai": "m-ordens",
+    "blocos": [
+     {
+      "tipo": "formulario",
+      "campos": [
+       {
+        "rotulo": "Defeito encontrado",
+        "tipo": "texto"
+       },
+       {
+        "rotulo": "Peça necessária",
+        "tipo": "select",
+        "opcoes": [
+         "Pastilha de freio dianteira",
+         "Disco de freio ventilado",
+         "Filtro de óleo",
+         "Correia dentada"
+        ]
+       },
+       {
+        "rotulo": "Quantidade",
+        "tipo": "texto"
+       }
+      ],
+      "acoes": [
+       {
+        "rotulo": "Lançar peça no orçamento",
+        "primaria": true,
+        "mensagem": "Peça lançada"
+       },
+       {
+        "rotulo": "Enviar para aprovação do cliente",
+        "destino": "m-ordens",
+        "mensagem": "Orçamento enviado"
+       }
+      ]
+     },
+     {
+      "tipo": "secao",
+      "texto": "Fotos do diagnóstico"
+     },
+     {
+      "tipo": "galeria",
+      "itens": [
+       {
+        "tema": "disco de freio desgastado",
+        "busca": "brake,disc"
+       },
+       {
+        "tema": "pastilha de freio gasta",
+        "busca": "brake,pads"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Deixar o mecânico lançar diagnóstico, peças e fotos sem voltar à recepção.",
+     "regras": [
+      "Peça lançada entra no orçamento com o preço da tabela da unidade.",
+      "Mudar a etapa envia aviso ao cliente."
+     ],
+     "dados": [
+      "Peças e preços: tabela de peças da recepção."
+     ],
+     "permissoes": [
+      "Mecânico: só ordens atribuídas a ele."
+     ],
+     "nao_pode": [
+      "Não altera preço de peça nem aplica desconto."
+     ],
+     "quem": "Mecânico"
+    }
+   },
+   {
+    "id": "m-conta",
+    "titulo": "Conta",
+    "perfis": [
+     "Mecânico"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "perfil",
+      "nome": "Ailton Ribeiro",
+      "detalhe": "Mecânico · Taguatinga",
+      "stats": [
+       [
+        "Ordens do mês",
+        "31"
+       ],
+       [
+        "Unidade",
+        "Taguatinga"
+       ],
+       [
+        "Baia",
+        "2"
+       ]
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Mostrar a conta e a unidade do mecânico.",
+     "regras": [
+      "Um mecânico pertence a uma unidade."
+     ],
+     "dados": [
+      "Cadastro de usuários."
+     ],
+     "permissoes": [
+      "Só o próprio mecânico."
+     ],
+     "nao_pode": [
+      "Não troca de unidade sozinho."
+     ],
+     "quem": "Mecânico"
+    }
+   },
+   {
+    "id": "r-agenda",
+    "titulo": "Agenda do dia",
+    "perfis": [
+     "Recepção"
+    ],
+    "plataforma": "painel",
+    "subtitulo": "Quinta, 4 de dezembro",
+    "acoes": [
+     {
+      "rotulo": "Nova ordem",
+      "primaria": true,
+      "icone": "mais",
+      "destino": "r-nova"
+     }
+    ],
+    "blocos": [
+     {
+      "tipo": "abas",
+      "itens": [
+       "Todas as unidades",
+       "Taguatinga",
+       "Águas Claras"
+      ]
+     },
+     {
+      "tipo": "cartoes",
+      "itens": [
+       {
+        "titulo": "Carros hoje",
+        "valor": "14",
+        "delta": "+2",
+        "detalhe": "agendados",
+        "serie": [
+         8,
+         9,
+         11,
+         10,
+         12,
+         13,
+         14
+        ]
+       },
+       {
+        "titulo": "Aguardando aprovação",
+        "valor": "5",
+        "delta": "+1",
+        "bom": false,
+        "detalhe": "orçamento enviado",
+        "serie": [
+         2,
+         3,
+         3,
+         4,
+         4,
+         5,
+         5
+        ]
+       },
+       {
+        "titulo": "Prontos para retirar",
+        "valor": "3",
+        "detalhe": "até 18h",
+        "serie": [
+         1,
+         2,
+         2,
+         3,
+         2,
+         3,
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "tabela",
+      "colunas": [
+       "Horário",
+       "Placa",
+       "Cliente",
+       "Serviço",
+       "Unidade",
+       "Status"
+      ],
+      "busca": true,
+      "destino_linha": "r-andamento",
+      "linhas": [
+       [
+        "08:00",
+        "RTX4D21",
+        "Marcos Teles",
+        "Freios",
+        "Taguatinga",
+        "Em serviço"
+       ],
+       [
+        "08:30",
+        "QWE7K03",
+        "Priscila Dantas",
+        "Injeção",
+        "Taguatinga",
+        "Em diagnóstico"
+       ],
+       [
+        "09:00",
+        "PBH2M55",
+        "Cláudio Brito",
+        "Revisão 60 mil",
+        "Águas Claras",
+        "Aguardando aprovação"
+       ],
+       [
+        "09:30",
+        "JKL8A19",
+        "Renata Sá",
+        "Correia dentada",
+        "Taguatinga",
+        "Em diagnóstico"
+       ],
+       [
+        "10:15",
+        "OIU3B67",
+        "Heitor Lacerda",
+        "Suspensão",
+        "Águas Claras",
+        "Em serviço"
+       ],
+       [
+        "11:00",
+        "NMB9C40",
+        "Sônia Falcão",
+        "Alinhamento",
+        "Águas Claras",
+        "Pronto"
+       ]
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Dar à recepção a visão do dia, por unidade, sem planilha.",
+     "regras": [
+      "Cada unidade tem a sua agenda; a aba mostra uma ou todas.",
+      "Clicar numa linha abre o andamento da ordem."
+     ],
+     "dados": [
+      "Agendamentos e ordens: sistema da oficina."
+     ],
+     "permissoes": [
+      "Recepção: vê só as unidades em que trabalha."
+     ],
+     "nao_pode": [
+      "Não exclui ordem com registro de aprovação."
+     ],
+     "quem": "Recepção"
+    }
+   },
+   {
+    "id": "r-nova",
+    "titulo": "Nova ordem",
+    "perfis": [
+     "Recepção"
+    ],
+    "plataforma": "painel",
+    "menu": false,
+    "pai": "r-agenda",
+    "blocos": [
+     {
+      "tipo": "formulario",
+      "campos": [
+       {
+        "rotulo": "Placa",
+        "tipo": "texto"
+       },
+       {
+        "rotulo": "Cliente",
+        "tipo": "texto"
+       },
+       {
+        "rotulo": "Telefone (WhatsApp)",
+        "tipo": "texto"
+       },
+       {
+        "rotulo": "Unidade",
+        "tipo": "select",
+        "opcoes": [
+         "Taguatinga",
+         "Águas Claras"
+        ]
+       },
+       {
+        "rotulo": "Serviço pedido",
+        "tipo": "select",
+        "opcoes": [
+         "Revisão",
+         "Freios",
+         "Suspensão",
+         "Injeção eletrônica",
+         "Outro"
+        ]
+       },
+       {
+        "rotulo": "Horário",
+        "tipo": "data"
+       }
+      ],
+      "acoes": [
+       {
+        "rotulo": "Abrir ordem",
+        "primaria": true,
+        "destino": "r-andamento",
+        "mensagem": "Ordem #1851 aberta"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Abrir a ordem de serviço no balcão ou por telefone.",
+     "regras": [
+      "Placa e telefone são obrigatórios; o telefone recebe o link do cliente.",
+      "Busca de dados pela placa fica fora do protótipo (a confirmar)."
+     ],
+     "dados": [
+      "Digitado pela recepção."
+     ],
+     "permissoes": [
+      "Recepção das duas unidades."
+     ],
+     "nao_pode": [
+      "Não abre ordem sem unidade."
+     ],
+     "quem": "Recepção"
+    }
+   },
+   {
+    "id": "r-andamento",
+    "titulo": "Andamento",
+    "perfis": [
+     "Recepção"
+    ],
+    "plataforma": "painel",
+    "blocos": [
+     {
+      "tipo": "kanban",
+      "colunas": [
+       {
+        "titulo": "Em diagnóstico",
+        "itens": [
+         {
+          "titulo": "#1845 Fiat Strada",
+          "detalhe": "Taguatinga · baia 4",
+          "status": "Em diagnóstico"
+         },
+         {
+          "titulo": "#1849 Fiat Argo",
+          "detalhe": "Taguatinga · baia 3",
+          "status": "Em diagnóstico"
+         }
+        ]
+       },
+       {
+        "titulo": "Aguardando aprovação",
+        "itens": [
+         {
+          "titulo": "#1848 Chevrolet Onix",
+          "detalhe": "Águas Claras · R$ 1.870,00",
+          "status": "Aguardando"
+         }
+        ]
+       },
+       {
+        "titulo": "Em serviço",
+        "itens": [
+         {
+          "titulo": "#1842 Honda Civic",
+          "detalhe": "Taguatinga · baia 2",
+          "status": "Em serviço"
+         },
+         {
+          "titulo": "#1844 Hyundai HB20",
+          "detalhe": "Águas Claras · baia 1",
+          "status": "Em serviço"
+         }
+        ]
+       },
+       {
+        "titulo": "Pronto",
+        "itens": [
+         {
+          "titulo": "#1839 Renault Sandero",
+          "detalhe": "Águas Claras · retirar até 18h",
+          "status": "Pronto"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Mostrar onde cada carro está, para a recepção parar de responder ligações sobre isso.",
+     "regras": [
+      "A coluna muda quando o mecânico ou a recepção atualiza a etapa."
+     ],
+     "dados": [
+      "Etapa da ordem."
+     ],
+     "permissoes": [
+      "Recepção: as unidades em que trabalha."
+     ],
+     "nao_pode": [
+      "Não move carro para 'Pronto' sem o mecânico finalizar."
+     ],
+     "quem": "Recepção"
+    }
+   },
+   {
+    "id": "r-orcamento",
+    "titulo": "Orçamento",
+    "perfis": [
+     "Recepção"
+    ],
+    "plataforma": "painel",
+    "subtitulo": "Ordem #1842 · Honda Civic",
+    "acoes": [
+     {
+      "rotulo": "Pedir aprovação de desconto",
+      "icone": "escudo",
+      "mensagem": "Pedido enviado ao gestor"
+     }
+    ],
+    "blocos": [
+     {
+      "tipo": "tabela",
+      "colunas": [
+       "Item",
+       "Quantidade",
+       "Valor unitário",
+       "Total"
+      ],
+      "linhas": [
+       [
+        "Pastilha de freio dianteira",
+        "1",
+        "R$ 289,90",
+        "R$ 289,90"
+       ],
+       [
+        "Disco de freio ventilado",
+        "2",
+        "R$ 321,00",
+        "R$ 642,00"
+       ],
+       [
+        "Óleo 5W30 e filtro",
+        "1",
+        "R$ 213,50",
+        "R$ 213,50"
+       ],
+       [
+        "Alinhamento e balanceamento",
+        "1",
+        "R$ 128,00",
+        "R$ 128,00"
+       ]
+      ]
+     },
+     {
+      "tipo": "resultado",
+      "titulo": "Resumo",
+      "linhas": [
+       [
+        "Subtotal",
+        "R$ 1.273,40"
+       ],
+       [
+        "Desconto solicitado (5%)",
+        "− R$ 63,67"
+       ],
+       [
+        "Total",
+        "R$ 1.209,73"
+       ]
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Montar o orçamento da ordem com as peças lançadas e pedir desconto.",
+     "regras": [
+      "Desconto acima do limite da recepção precisa de aprovação do gestor.",
+      "Preços vêm da tabela de peças."
+     ],
+     "dados": [
+      "Peças lançadas pelo mecânico e preços da tabela."
+     ],
+     "permissoes": [
+      "Recepção monta; gestor aprova desconto."
+     ],
+     "nao_pode": [
+      "Recepção não aprova o próprio desconto."
+     ],
+     "quem": "Recepção"
+    }
+   },
+   {
+    "id": "r-pecas",
+    "titulo": "Preço das peças",
+    "perfis": [
+     "Recepção"
+    ],
+    "plataforma": "painel",
+    "acoes": [
+     {
+      "rotulo": "Importar planilha",
+      "icone": "baixar"
+     }
+    ],
+    "blocos": [
+     {
+      "tipo": "tabela",
+      "colunas": [
+       "Peça",
+       "Marca",
+       "Unidade",
+       "Preço",
+       "Atualizado em"
+      ],
+      "busca": true,
+      "linhas": [
+       [
+        "Pastilha de freio dianteira",
+        "Cobreq",
+        "Taguatinga",
+        "R$ 289,90",
+        "28/11/2026"
+       ],
+       [
+        "Disco de freio ventilado",
+        "Fremax",
+        "Taguatinga",
+        "R$ 321,00",
+        "28/11/2026"
+       ],
+       [
+        "Filtro de óleo",
+        "Tecfil",
+        "Águas Claras",
+        "R$ 38,50",
+        "20/11/2026"
+       ],
+       [
+        "Correia dentada",
+        "Gates",
+        "Águas Claras",
+        "R$ 174,90",
+        "20/11/2026"
+       ]
+      ],
+      "filtros": [
+       "Taguatinga",
+       "Águas Claras"
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Manter a tabela de preços usada nos orçamentos.",
+     "regras": [
+      "Só quem tem permissão edita preço (quem exatamente: a confirmar).",
+      "A importação da planilha atual fica fora deste protótipo."
+     ],
+     "dados": [
+      "Planilha atual da oficina, importada no começo."
+     ],
+     "permissoes": [
+      "Recepção consulta; edição a confirmar."
+     ],
+     "nao_pode": [
+      "Não permite preço zerado."
+     ],
+     "quem": "Recepção"
+    }
+   },
+   {
+    "id": "g-indicadores",
+    "titulo": "Indicadores",
+    "perfis": [
+     "Gestores"
+    ],
+    "plataforma": "painel",
+    "blocos": [
+     {
+      "tipo": "abas",
+      "itens": [
+       "Todas as unidades",
+       "Taguatinga",
+       "Águas Claras"
+      ]
+     },
+     {
+      "tipo": "cartoes",
+      "itens": [
+       {
+        "titulo": "Ordens no mês",
+        "valor": "248",
+        "delta": "+11%",
+        "detalhe": "vs. mês anterior",
+        "serie": [
+         180,
+         190,
+         205,
+         210,
+         225,
+         238,
+         248
+        ]
+       },
+       {
+        "titulo": "Faturamento",
+        "valor": "R$ 312.480",
+        "delta": "+7%",
+        "detalhe": "serviços e peças",
+        "serie": [
+         240,
+         252,
+         260,
+         271,
+         288,
+         301,
+         312
+        ]
+       },
+       {
+        "titulo": "Ticket médio",
+        "valor": "R$ 1.260",
+        "delta": "-3%",
+        "bom": false,
+        "detalhe": "por ordem",
+        "serie": [
+         1310,
+         1300,
+         1290,
+         1285,
+         1275,
+         1268,
+         1260
+        ]
+       },
+       {
+        "titulo": "Orçamentos aprovados",
+        "valor": "71%",
+        "delta": "+4%",
+        "detalhe": "dos enviados",
+        "serie": [
+         62,
+         64,
+         66,
+         67,
+         69,
+         70,
+         71
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "grafico",
+      "titulo": "Ordens por dia",
+      "detalhe": "Últimos 7 dias",
+      "rotulos": [
+       "Seg",
+       "Ter",
+       "Qua",
+       "Qui",
+       "Sex",
+       "Sáb",
+       "Dom"
+      ],
+      "serie": [
+       41,
+       46,
+       44,
+       52,
+       58,
+       63,
+       9
+      ],
+      "destaque": 5
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Dar aos gestores a saúde das duas unidades em uma tela.",
+     "regras": [
+      "Trocar a unidade muda indicadores e gráfico.",
+      "Variação é sempre contra o mês anterior."
+     ],
+     "dados": [
+      "Ordens, orçamentos e pagamentos das duas unidades."
+     ],
+     "permissoes": [
+      "Gestores: todas as unidades."
+     ],
+     "nao_pode": [
+      "Não edita ordem nem preço."
+     ],
+     "quem": "Gestores"
+    }
+   },
+   {
+    "id": "g-relatorios",
+    "titulo": "Relatórios",
+    "perfis": [
+     "Gestores"
+    ],
+    "plataforma": "painel",
+    "blocos": [
+     {
+      "tipo": "lista",
+      "itens": [
+       {
+        "titulo": "Ordens por unidade e mecânico",
+        "detalhe": "Novembro de 2026 · 248 ordens",
+        "status": "Pronto",
+        "icone": "lista",
+        "destino": "g-indicadores"
+       },
+       {
+        "titulo": "Orçamentos aprovados e recusados",
+        "detalhe": "Novembro de 2026 · 176 aprovados, 71 recusados",
+        "status": "Pronto",
+        "icone": "lista",
+        "destino": "g-indicadores"
+       },
+       {
+        "titulo": "Descontos concedidos",
+        "detalhe": "Novembro de 2026 · 19 descontos",
+        "status": "Pronto",
+        "icone": "lista",
+        "destino": "g-descontos"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Listar os relatórios mensais por unidade.",
+     "regras": [
+      "Cada relatório abre os números do período."
+     ],
+     "dados": [
+      "Ordens e pagamentos."
+     ],
+     "permissoes": [
+      "Gestores."
+     ],
+     "nao_pode": [
+      "Não gera relatório de período futuro."
+     ],
+     "quem": "Gestores"
+    }
+   },
+   {
+    "id": "g-descontos",
+    "titulo": "Descontos",
+    "perfis": [
+     "Gestores"
+    ],
+    "plataforma": "painel",
+    "blocos": [
+     {
+      "tipo": "lista",
+      "itens": [
+       {
+        "titulo": "#1842 Honda Civic · 5%",
+        "detalhe": "Pedido pela recepção Taguatinga · R$ 63,67",
+        "status": "Aguardando",
+        "destino": "r-orcamento"
+       },
+       {
+        "titulo": "#1836 Chevrolet Onix · 8%",
+        "detalhe": "Pedido pela recepção Águas Claras · R$ 149,60",
+        "status": "Aprovado"
+       },
+       {
+        "titulo": "#1830 VW Polo · 10%",
+        "detalhe": "Pedido pela recepção Taguatinga · R$ 204,10",
+        "status": "Recusado"
+       }
+      ]
+     },
+     {
+      "tipo": "formulario",
+      "campos": [],
+      "acoes": [
+       {
+        "rotulo": "Aprovar desconto selecionado",
+        "primaria": true,
+        "mensagem": "Desconto aprovado"
+       },
+       {
+        "rotulo": "Recusar",
+        "mensagem": "Desconto recusado"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Aprovar ou recusar descontos pedidos pela recepção.",
+     "regras": [
+      "Desconto acima do limite da recepção vem para cá.",
+      "Decisão fica no registro da ordem."
+     ],
+     "dados": [
+      "Pedidos de desconto."
+     ],
+     "permissoes": [
+      "Só gestores aprovam."
+     ],
+     "nao_pode": [
+      "Recepção não vê esta tela."
+     ],
+     "quem": "Gestores"
+    }
+   },
+   {
+    "id": "g-limites",
+    "titulo": "Limites de agenda",
+    "perfis": [
+     "Gestores"
+    ],
+    "plataforma": "painel",
+    "blocos": [
+     {
+      "tipo": "opcoes",
+      "itens": [
+       {
+        "titulo": "Taguatinga abre aos sábados",
+        "detalhe": "Até 16 carros por dia",
+        "icone": "agenda",
+        "ligado": true
+       },
+       {
+        "titulo": "Águas Claras abre aos sábados",
+        "detalhe": "Até 12 carros por dia",
+        "icone": "agenda",
+        "ligado": false
+       }
+      ]
+     },
+     {
+      "tipo": "formulario",
+      "campos": [
+       {
+        "rotulo": "Limite diário em Taguatinga",
+        "tipo": "texto"
+       },
+       {
+        "rotulo": "Limite diário em Águas Claras",
+        "tipo": "texto"
+       }
+      ],
+      "acoes": [
+       {
+        "rotulo": "Salvar limites",
+        "primaria": true,
+        "mensagem": "Limites salvos"
+       }
+      ]
+     }
+    ],
+    "explicacao": {
+     "objetivo": "Definir quantos carros cada unidade recebe por dia.",
+     "regras": [
+      "Limite menor não cancela horários já marcados (o que acontece com eles: a confirmar)."
+     ],
+     "dados": [
+      "Cadastro das unidades."
+     ],
+     "permissoes": [
+      "Gestores."
+     ],
+     "nao_pode": [
+      "Não define limite abaixo do que já está agendado sem aviso."
+     ],
+     "quem": "Gestores"
+    }
+   }
+  ]
+ }
+}

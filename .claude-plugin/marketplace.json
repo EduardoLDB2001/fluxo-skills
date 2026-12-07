@@ -1,0 +1,12 @@
+{
+  "name": "fluxo-skills",
+  "owner": { "name": "Eduardo Batista (Artefato)" },
+  "metadata": { "description": "Skills de Claude da Artefato para a Fluxo (CCE)" },
+  "plugins": [
+    {
+      "name": "cce",
+      "source": "./plugins/cce",
+      "description": "Skills da coordenação CCE (software) da Fluxo: dimensionamento de projetos a partir da reunião de diagnóstico."
+    }
+  ]
+}

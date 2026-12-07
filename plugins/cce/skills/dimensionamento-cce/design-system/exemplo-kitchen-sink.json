@@ -1,0 +1,605 @@
+{
+ "projeto": "Exemplo — Delivery de padaria",
+ "perfis": {
+  "tabela": [
+   [
+    "Cliente",
+    "Faz pedidos",
+    "app"
+   ],
+   [
+    "Atendente",
+    "Gerencia pedidos",
+    "painel"
+   ]
+  ]
+ },
+ "dimensionamento": {
+  "inventario": [
+   [
+    "Fazer pedido",
+    "Cliente",
+    "App",
+    "",
+    ""
+   ]
+  ]
+ },
+ "prototipo_briefing": {
+  "branding": {
+   "nome": "Trigo & Cia",
+   "cor_primaria": "#b5532c",
+   "cor_secundaria": "#e8b04b",
+   "fonte": ""
+  },
+  "telas": [
+   {
+    "id": "inicio-c",
+    "titulo": "Início",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "heroi",
+      "titulo": "Pedido em andamento",
+      "valor": "#1042 · Em preparo",
+      "detalhe": "Chega entre 15:10 e 15:30",
+      "acoes": [
+       {
+        "rotulo": "Acompanhar",
+        "icone": "entrega",
+        "destino": "acompanhar"
+       },
+       {
+        "rotulo": "Ajuda",
+        "icone": "chat",
+        "mensagem": "Chat aberto"
+       }
+      ]
+     },
+     {
+      "tipo": "atalhos",
+      "itens": [
+       {
+        "rotulo": "Cardápio",
+        "icone": "grade",
+        "destino": "cardapio"
+       },
+       {
+        "rotulo": "Pedidos",
+        "icone": "lista",
+        "destino": "acompanhar"
+       },
+       {
+        "rotulo": "Favoritos",
+        "icone": "coracao"
+       },
+       {
+        "rotulo": "Cupons",
+        "icone": "estrela"
+       }
+      ]
+     },
+     {
+      "tipo": "secao",
+      "texto": "Mais pedidos"
+     },
+     {
+      "tipo": "lista",
+      "itens": [
+       {
+        "titulo": "Pão de queijo (12 un)",
+        "detalhe": "Assado na hora",
+        "valor": "R$ 24,00",
+        "icone": "pacote",
+        "destino": "cardapio"
+       },
+       {
+        "titulo": "Baguete tradicional",
+        "detalhe": "Fermentação natural",
+        "valor": "R$ 12,50",
+        "icone": "pacote",
+        "destino": "cardapio"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cardapio",
+    "titulo": "Cardápio",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "abas",
+      "itens": [
+       "Todos",
+       "Pães",
+       "Doces",
+       "Salgados"
+      ]
+     },
+     {
+      "tipo": "grade",
+      "itens": [
+       {
+        "titulo": "Pão de queijo",
+        "detalhe": "12 unidades",
+        "valor": "R$ 24,00",
+        "etiqueta": "Mais pedido",
+        "destino": "carrinho"
+       },
+       {
+        "titulo": "Baguete",
+        "detalhe": "Fermentação natural",
+        "valor": "R$ 12,50",
+        "destino": "carrinho"
+       },
+       {
+        "titulo": "Torta de limão",
+        "detalhe": "8 fatias",
+        "valor": "R$ 48,00",
+        "etiqueta": "Novo",
+        "destino": "carrinho"
+       },
+       {
+        "titulo": "Croissant",
+        "detalhe": "Manteiga francesa",
+        "valor": "R$ 9,00",
+        "destino": "carrinho"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "carrinho",
+    "titulo": "Carrinho",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "passo": 2,
+    "de": 3,
+    "blocos": [
+     {
+      "tipo": "resultado",
+      "titulo": "Resumo do pedido",
+      "linhas": [
+       [
+        "Pão de queijo",
+        "R$ 24,00"
+       ],
+       [
+        "Entrega",
+        "R$ 6,00"
+       ],
+       [
+        "Total",
+        "R$ 30,00"
+       ]
+      ]
+     },
+     {
+      "tipo": "formulario",
+      "campos": [
+       {
+        "rotulo": "Endereço",
+        "valor": "Rua das Flores, 120"
+       },
+       {
+        "rotulo": "Horário",
+        "tipo": "hora"
+       },
+       {
+        "rotulo": "Pagamento",
+        "tipo": "select",
+        "opcoes": [
+         "Pix",
+         "Cartão"
+        ]
+       }
+      ],
+      "acoes": [
+       {
+        "rotulo": "Pagar com Pix",
+        "primaria": true,
+        "sheet": "confirmar"
+       }
+      ]
+     },
+     {
+      "tipo": "sheet",
+      "id": "confirmar",
+      "titulo": "Confirmar pedido?",
+      "texto": "Você vai pagar R$ 30,00 via Pix. O aviso do pedido chega automático por WhatsApp.",
+      "acoes": [
+       {
+        "rotulo": "Confirmar",
+        "primaria": true,
+        "destino": "pronto",
+        "mensagem": "Pedido enviado"
+       },
+       {
+        "rotulo": "Voltar"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pronto",
+    "titulo": "Pedido enviado",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "menu": false,
+    "pai": "inicio-app-0",
+    "blocos": [
+     {
+      "tipo": "sucesso",
+      "titulo": "Pedido confirmado!",
+      "texto": "Avisamos você por WhatsApp a cada etapa.",
+      "acao": {
+       "rotulo": "Acompanhar pedido",
+       "destino": "acompanhar"
+      }
+     }
+    ]
+   },
+   {
+    "id": "acompanhar",
+    "titulo": "Meus pedidos",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "timeline",
+      "titulo": "Pedido #1042",
+      "detalhe": "Previsão 15:30",
+      "itens": [
+       {
+        "titulo": "Pedido recebido",
+        "detalhe": "Pix confirmado",
+        "hora": "14:42",
+        "estado": "feito"
+       },
+       {
+        "titulo": "Em preparo",
+        "detalhe": "Assando agora",
+        "hora": "14:50",
+        "estado": "atual"
+       },
+       {
+        "titulo": "Saiu para entrega",
+        "hora": "15:15",
+        "estado": "pendente"
+       }
+      ]
+     },
+     {
+      "tipo": "tabela",
+      "colunas": [
+       "Pedido",
+       "Itens",
+       "Status"
+      ],
+      "linhas": [
+       [
+        "#1042",
+        "Pão de queijo",
+        "Em preparo"
+       ],
+       [
+        "#1031",
+        "Baguete",
+        "Entregue"
+       ],
+       [
+        "#1020",
+        "Torta",
+        "Cancelado"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "perfil",
+    "titulo": "Perfil",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "blocos": [
+     {
+      "tipo": "perfil",
+      "nome": "Maria Souza",
+      "detalhe": "Cliente desde 2025",
+      "stats": [
+       [
+        "Pedidos",
+        "18"
+       ],
+       [
+        "Cupons",
+        "2"
+       ],
+       [
+        "Pontos",
+        "340"
+       ]
+      ]
+     },
+     {
+      "tipo": "opcoes",
+      "itens": [
+       {
+        "titulo": "Avisos por WhatsApp",
+        "detalhe": "Status do pedido",
+        "icone": "chat",
+        "ligado": true
+       },
+       {
+        "titulo": "Endereços",
+        "detalhe": "2 salvos",
+        "icone": "pin"
+       },
+       {
+        "titulo": "Pagamento",
+        "detalhe": "Pix",
+        "icone": "cartao"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fila",
+    "titulo": "Pedidos do dia",
+    "perfis": [
+     "Atendente"
+    ],
+    "plataforma": "painel",
+    "subtitulo": "Terça, 3 de dezembro",
+    "acoes": [
+     {
+      "rotulo": "Exportar",
+      "icone": "baixar"
+     },
+     {
+      "rotulo": "Novo pedido",
+      "primaria": true,
+      "icone": "mais",
+      "mensagem": "Pedido criado"
+     }
+    ],
+    "blocos": [
+     {
+      "tipo": "cartoes",
+      "itens": [
+       {
+        "titulo": "Pedidos hoje",
+        "valor": "38",
+        "delta": "+12%",
+        "detalhe": "vs. ontem",
+        "serie": [
+         12,
+         18,
+         15,
+         22,
+         19,
+         28,
+         31,
+         38
+        ]
+       },
+       {
+        "titulo": "Faturamento",
+        "valor": "R$ 1.840",
+        "delta": "+8%",
+        "detalhe": "Pix 72%",
+        "serie": [
+         900,
+         1100,
+         980,
+         1300,
+         1250,
+         1500,
+         1700,
+         1840
+        ]
+       },
+       {
+        "titulo": "Tempo médio",
+        "valor": "24 min",
+        "delta": "-3 min",
+        "detalhe": "meta 30 min",
+        "serie": [
+         32,
+         30,
+         31,
+         28,
+         27,
+         26,
+         25,
+         24
+        ]
+       },
+       {
+        "titulo": "Cancelados",
+        "valor": "2",
+        "delta": "-1",
+        "detalhe": "5% dos pedidos",
+        "serie": [
+         4,
+         3,
+         5,
+         3,
+         2,
+         3,
+         2,
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "grafico",
+      "titulo": "Pedidos por hora",
+      "detalhe": "Hoje",
+      "rotulos": [
+       "8h",
+       "10h",
+       "12h",
+       "14h",
+       "16h",
+       "18h"
+      ],
+      "serie": [
+       6,
+       14,
+       22,
+       30,
+       18,
+       10
+      ],
+      "destaque": 3
+     },
+     {
+      "tipo": "kanban",
+      "colunas": [
+       {
+        "titulo": "Novo",
+        "itens": [
+         {
+          "titulo": "#1043 Maria",
+          "detalhe": "2 itens · R$ 36",
+          "status": "Novo"
+         }
+        ]
+       },
+       {
+        "titulo": "Em preparo",
+        "itens": [
+         {
+          "titulo": "#1042 João",
+          "detalhe": "1 item · R$ 24",
+          "status": "Em preparo"
+         }
+        ]
+       },
+       {
+        "titulo": "Entregue",
+        "itens": [
+         {
+          "titulo": "#1031 Ana",
+          "detalhe": "R$ 12,50",
+          "status": "Entregue"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "tabela",
+      "colunas": [
+       "Cliente",
+       "Pedido",
+       "Valor",
+       "Status"
+      ],
+      "linhas": [
+       [
+        "Maria Souza",
+        "#1043",
+        "R$ 36,00",
+        "Novo"
+       ],
+       [
+        "João Lima",
+        "#1042",
+        "R$ 24,00",
+        "Em preparo"
+       ],
+       [
+        "Ana Paula",
+        "#1031",
+        "R$ 12,50",
+        "Entregue"
+       ],
+       [
+        "Carlos Dias",
+        "#1020",
+        "R$ 48,00",
+        "Cancelado"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Vitrine",
+    "perfis": [
+     "Cliente"
+    ],
+    "plataforma": "app",
+    "icone": "loja",
+    "explicacao": {
+     "objetivo": "Exemplo de imagens: foto do cliente, foto fictícia por busca e ilustração por contexto.",
+     "regras": [
+      "Sem imagem do cliente, declarar `imagem.tema` e `busca`."
+     ],
+     "dados": [
+      "Imagens: do cliente (a confirmar)."
+     ],
+     "permissoes": [
+      "Qualquer cliente logado."
+     ],
+     "nao_pode": [
+      "Não faz upload no protótipo."
+     ]
+    },
+    "blocos": [
+     {
+      "tipo": "imagem",
+      "titulo": "Encomenda de aniversário",
+      "detalhe": "Retirada em 2 dias",
+      "imagem": {
+       "tema": "bolo de aniversário com velas",
+       "busca": "birthday,cake"
+      },
+      "nota": {
+       "titulo": "Banner da vitrine",
+       "clique": "Abre a montagem da encomenda.",
+       "origem": "Imagem escolhida pela dona."
+      }
+     },
+     {
+      "tipo": "galeria",
+      "itens": [
+       {
+        "tema": "pão de fermentação natural",
+        "busca": "sourdough,bread"
+       },
+       {
+        "tema": "café coado"
+       },
+       {
+        "tema": "fachada da padaria"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
