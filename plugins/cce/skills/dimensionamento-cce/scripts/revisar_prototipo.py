@@ -81,12 +81,12 @@ def dinamico(caminho):
                         erros.append(f"{rot} rolagem horizontal no celular")
                     n = page.evaluate("(s)=>document.querySelectorAll('.tela:not([hidden]) :is('+s+')').length", CLICAVEL)
                     for i in range(min(n, 60)):
-                        page.evaluate("id=>{$('#veu').classList.remove('on');if(atual!==id)ir(id)}", tid)
+                        page.evaluate("id=>{$('#veu').classList.remove('on');ir(id)}", tid)
                         page.evaluate("$('#toast').style.display='none';clearTimeout($('#toast')._t)")
                         antes = _estado(page)
                         meta = page.evaluate("""([s,i])=>{const e=document.querySelectorAll('.tela:not([hidden]) :is('+s+')')[i];if(!e)return null;
                             return {txt:(e.textContent||e.getAttribute('aria-label')||e.className||'').trim().slice(0,40),seg:!!e.closest('.seg'),voltar:!!e.closest('.voltar'),
-                                    campo:!!e.closest('input,textarea,select,.campos'),sw:e.classList.contains('switch'),sheet:e.dataset.sheet||''}}""", [CLICAVEL, i])
+                                    campo:!!e.closest('input,textarea,select,.campos'),sw:e.classList.contains('switch'),sheet:e.dataset.sheet||'',atraso:!!(e.dataset.go&&e.dataset.msg)}}""", [CLICAVEL, i])
                         if not meta or meta["sw"]:
                             continue
                         logs.clear()
@@ -96,7 +96,7 @@ def dinamico(caminho):
                             erros.append(f"{rot} clique '{meta['txt']}' falhou: {str(e)[:100]}")
                             continue
                         cliques += 1
-                        page.wait_for_timeout(30)
+                        page.wait_for_timeout(700 if meta.get("atraso") else 30)  # go com mensagem navega depois de 600 ms: esperar para não vazar para o próximo clique
                         for l in logs:
                             erros.append(f"{rot} ao clicar '{meta['txt']}': {l}")
                         depois = _estado(page)
@@ -107,7 +107,8 @@ def dinamico(caminho):
                             page.wait_for_timeout(700)  # go com mensagem navega depois de 600 ms
                             mudou = _estado(page) != antes
                         if not mudou:
-                            erros.append(f"{rot} botão sem efeito: '{meta['txt']}' (não leva a lugar nenhum)")
+                            hist_dbg = page.evaluate("JSON.stringify(hist)")
+                            erros.append(f"{rot} botão sem efeito: '{meta['txt']}' (não leva a lugar nenhum) [tela={antes['a']}, histórico={hist_dbg}]")
                     # gráficos e KPIs reagem ao filtro?
                     page.evaluate("id=>{$('#veu').classList.remove('on');ir(id)}", tid)
                     if page.evaluate("!!document.querySelector('.tela:not([hidden]) [data-var]')"):

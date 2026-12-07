@@ -25,7 +25,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import proximos_passos  # noqa: E402
-from calcular_faixa import EntradaInvalida, F0_REJEICOES, SEMANAS_POR_SPRINT, calcular, fmt, ler_entrada, parte_lacunas, semanas, sprints  # noqa: E402
+import qualificacao  # noqa: E402
+import seguranca  # noqa: E402
+from calcular_faixa import EntradaInvalida, F0_REJEICOES, LACUNAS_TRANSCRICAO, SEMANAS_POR_SPRINT, calcular, fmt, ler_entrada, parte_lacunas, semanas, sprints  # noqa: E402
 
 ORDEM = {"pronto": 0, "atencao": 1, "preliminar": 1, "parado": 2}
 STATUS = {
@@ -200,7 +202,62 @@ def conferencia_preco(total, semanas_venda, cfg):
     return linha
 
 
-def montar(d, r, entrada, status, motivos, preco, cfg):
+CONTRATO = "1"  # versão do contrato do markdown (contrato-md.md). Mudou título de seção ou significado de campo: subir.
+DECISAO = {
+    "avancar_prototipo": "Avançar para o protótipo: o problema e a prioridade ficaram claros nas reuniões e o score não pede reunião extra.",
+    "nova_reuniao": "Fazer mais uma reunião de diagnóstico antes do protótipo, para fechar as pontas soltas acima.",
+    "completar_ficha": "Antes de decidir, preencher a ficha de qualificação com o que o cliente disse (problema, impacto, prioridade, decisores e orçamento).",
+    "consultar_revisor": "Levar ao revisor de CCE antes de qualquer protótipo ou preço: o projeto está parado em critério de parada.",
+    "encerrar": "Encerrar a oportunidade de forma amigável, deixando a porta aberta (ver o documento de rejeição).",
+}
+
+
+def linha_seguranca(seg, venda):
+    t = f"**Segurança do dimensionamento:** {seg['pontos']}/100 ({seg['rotulo']})."
+    if seg["semanas_extra"] or seg["margem_preco"]:
+        t += (f" Margem sugerida: +{seg['semanas_extra']} semana{'s' if seg['semanas_extra'] != 1 else ''}"
+              f" e +{seg['margem_preco']:.0%} no preço (provisória).")
+    if seg["reuniao_extra"] == "recomendada":
+        t += " **Reunião extra de diagnóstico: recomendada.**"
+    return t
+
+
+def bloco_ficha(d, seg):
+    if not qualificacao.preenchida(d):
+        return ""
+    linhas = [[c["rotulo"], qualificacao.ICONE[c["status"]], c["evidencia"] or "—"] for c in (seg["criterios"] if seg else qualificacao.avaliar(d))]
+    partes = [tabela(["O que precisamos saber", "Situação", "O que o cliente disse"], linhas)]
+    falas = qualificacao.falas_cliente(d)
+    if falas:
+        partes.append("**Falas do cliente** (para recapitular com as palavras dele na apresentação do protótipo):\n" +
+                      lista(f"“{f['fala']}” — {f.get('quem') or 'cliente'}" + (f" ({f['origem']})" if f.get("origem") else "") for f in falas))
+    return "\n\n".join(partes)
+
+
+def bloco_seguranca(seg, venda, preco):
+    partes = [f"**Score: {seg['pontos']}/100 ({seg['rotulo']}).** Mede quanto do dimensionamento se apoia no que o cliente disse. "
+              "Pesos, faixas e margens são **provisórios** (a validar pelo revisor de CCE) e não mudam a faixa da régua."]
+    if seg["semanas_extra"] or seg["margem_preco"]:
+        m = f"**Margem sugerida:** prazo +{seg['semanas_extra']} semana{'s' if seg['semanas_extra'] != 1 else ''} ({venda} → {seg['venda_com_margem']} semanas)"
+        if seg["preco_com_margem"] and preco:
+            m += f" e preço +{seg['margem_preco']:.0%} ({reais(preco['total'])} → {reais(seg['preco_com_margem'])})"
+        partes.append(m + ". A margem sai quando as pontas soltas forem fechadas.")
+    if seg["pontas_soltas"]:
+        partes.append("**Pontas soltas que tiram segurança:**\n" + lista(seg["pontas_soltas"]))
+    else:
+        partes.append("**Pontas soltas:** nenhuma.")
+    if seg["reuniao_extra"] != "nao":
+        quando = "recomendada" if seg["reuniao_extra"] == "recomendada" else "opcional"
+        partes.append(f"**Reunião extra de diagnóstico: {quando}.** Perguntas para fechar as pontas soltas:\n" +
+                      lista(seg["perguntas_reuniao"] or ["Rever com o cliente os pontos acima."]))
+    partes.append(f"**Decisão de avanço** (recomendação; quem decide é o gerente): {DECISAO[seg['decisao']]}")
+    if seg["sugestao_pro"]:
+        partes.append("**Sugestão (opcional, nunca imposição):** como é um produto novo para o mercado e ninguém validou ainda se o público pagaria por ele, "
+                      "vale conversar com PRO (a confirmar) sobre um discovery curto de validação de demanda e disposição a pagar, antes ou junto do protótipo.")
+    return "\n\n".join(partes)
+
+
+def montar(d, r, entrada, status, motivos, preco, cfg, sdim=None):
     cab = d.get("cabecalho", {})
     venda = sprints(r["provavel"]) * SEMANAS_POR_SPRINT
     parte = parte_lacunas(entrada, r)
@@ -227,6 +284,8 @@ def montar(d, r, entrada, status, motivos, preco, cfg):
         ac = r["a_confirmar"]
         s.append(f"**Fora da conta:** {ac['jornadas']} {'jornada' if ac['jornadas'] == 1 else 'jornadas'} a confirmar. Se entrarem: +{fmt(ac['semanas'][1])} semanas "
                  f"no provável, vender {ac['venda_com']}.")
+    if sdim:
+        s.append(linha_seguranca(sdim, venda))
     s += ["", f"**Cliente/projeto:** {cab.get('cliente_projeto', projeto)} · **Gerente:** {cab.get('responsavel_comercial') or '______'}"
           f" · **Data:** {cab.get('data_envio') or '______'}"]
     calls = [f"{c.get('call', '?')} ({c.get('data', 'sem data')})" for c in cab.get("transcricoes", [])]
@@ -252,6 +311,7 @@ def montar(d, r, entrada, status, motivos, preco, cfg):
     if vg.get("principios"):
         corpo.append(lista(vg["principios"]))
     sec("problema", "Problema e visão geral", "\n\n".join(corpo))
+    sec("qualificacao", "O que o cliente disse (ficha de qualificação)", bloco_ficha(d, sdim))
 
     pf = d.get("perfis", {})
     sec("perfis", "Perfis de acesso", tabela(["Perfil", "O que faz", "Observações de permissão"], pf.get("tabela", []))
@@ -344,6 +404,8 @@ def montar(d, r, entrada, status, motivos, preco, cfg):
                 continue
             if not any(pergunta == x[2] for x in linhas_lac if len(x) > 2):
                 linhas_lac.append(["Ponto em aberto", a["texto"], pergunta, a.get("provisorio", "a confirmar")])
+    if sdim:
+        sec("seguranca_dim", "Segurança do dimensionamento e decisão de avanço", bloco_seguranca(sdim, venda, preco))
     sec("lacunas", "Perguntas para o cliente (via gerente)",
         tabela(["Assunto", "O que não ficou claro nas reuniões", "Pergunta para o cliente", "O que assumimos por enquanto"], linhas_lac)
         if linhas_lac else "Sem perguntas: tudo veio das reuniões.")
@@ -376,7 +438,7 @@ def montar(d, r, entrada, status, motivos, preco, cfg):
     if dim.get("precedente"):
         s.extend(["", "### Caso de referência (em semanas)", "", dim["precedente"]])
     versao = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "VERSION"), encoding="utf8").read().strip()
-    s.extend(["", f"_Skill de dimensionamento CCE v{versao}._", ""])
+    s.extend(["", f"_Skill de dimensionamento CCE v{versao}._", "", f"<!-- contrato-md: v{CONTRATO} · skill {versao} -->", ""])
     texto = "\n".join(s)
     return re.sub(r"@@(\w+)@@", lambda m: str(numeros.get(m.group(1), "?")), texto)
 
@@ -411,7 +473,8 @@ def main():
     status, motivos = calcular_status(d, entrada, r)
     venda = sprints(r["provavel"]) * SEMANAS_POR_SPRINT
     preco = precificar(r, venda, cfg) if status != "parado" else None
-    texto = montar(d, r, entrada, status, motivos, preco, cfg)
+    seg = seguranca.calcular(d, entrada, r, status, venda, preco["total"] if preco else None, LACUNAS_TRANSCRICAO)
+    texto = montar(d, r, entrada, status, motivos, preco, cfg, seg)
     pasta = a.saida or os.path.dirname(os.path.abspath(a.entrada))
     os.makedirs(pasta, exist_ok=True)
     destino = os.path.join(pasta, nome_arquivo(d.get("projeto", entrada.get("projeto", "Projeto"))))
@@ -420,9 +483,11 @@ def main():
     print(f"Status: {status}" + (f" ({'; '.join(motivos)})" if motivos else ""))
     print(f"Faixa: otimista {semanas(r['otimista'])} · provável {semanas(r['provavel'])} · conservador {semanas(r['conservador'])} · vender {venda}")
     print(f"Preço: {reais(preco['total']) if preco else 'não calculado (parado)'}")
+    print(f"Segurança: {seg['pontos']}/100 ({seg['rotulo']}); margem sugerida +{seg['semanas_extra']} sem e +{seg['margem_preco']:.0%} no preço; "
+          f"reunião extra: {seg['reuniao_extra']}; decisão de avanço: {seg['decisao']}")
     if r["paradas"]:
         print("PARADO:", *r["paradas"], sep="\n  - ")
-    print(proximos_passos.texto(proximos_passos.passos(d, status, bool(glob.glob(os.path.join(pasta, "[[]Protótipo[]]*.html"))), bool(d.get("dimensionamento", {}).get("cortes")))))
+    print(proximos_passos.texto(proximos_passos.passos(d, status, bool(glob.glob(os.path.join(pasta, "[[]Protótipo[]]*.html"))), bool(d.get("dimensionamento", {}).get("cortes")), seg)))
 
 
 if __name__ == "__main__":

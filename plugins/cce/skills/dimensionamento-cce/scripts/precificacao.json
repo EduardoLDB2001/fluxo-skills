@@ -1,5 +1,5 @@
 {
-  "_aviso": "PROVISÓRIO. Valores por hora, horas por dia e markup vêm da planilha 'Precificação Pedro e Luana - CCE' (lida em 30/11/2026). A composição de equipe por fase e o buffer NÃO vêm de fonte: são suposição a validar (só cargo e quantidade, sem nomes). Design não está na conta (fator ainda não definido).",
+  "_aviso": "PROVISÓRIO. Valores por hora, horas por dia e markup vêm da planilha da CCE (lida em 30/11/2026). A composição de equipe por fase e o buffer NÃO vêm de fonte: são suposição a validar (só cargo e quantidade, sem nomes). Design não está na conta (fator ainda não definido).",
   "semanas_por_sprint": 1,
   "dias_uteis_por_semana": 5,
   "papeis": {

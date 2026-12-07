@@ -2,7 +2,7 @@ const NOTAS=__NOTAS__,MENU=__MENU__,INI=__INI__,TELAS=__TELAS__,ROOT=document.do
 let perfil=null,hist=[],atual=null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function modoDe(id){return TELAS[id]?TELAS[id].plat:'painel'}
-function ir(id,voltando){if(!TELAS[id])return;if(atual&&!voltando&&atual!==id)hist.push(atual);atual=id;const m=modoDe(id);
+function ir(id,voltando){if(!TELAS[id])return;clearTimeout(window._goT);if(atual&&!voltando&&atual!==id)hist.push(atual);atual=id;const m=modoDe(id);
  $('#app').classList.toggle('modo-app',m==='app');
  $$('.tela').forEach(t=>t.hidden=t.id!=id);
  $('#cam').innerHTML='<span>'+$('#side .ws b').textContent+'</span><span>/</span><b>'+TELAS[id].t+'</b>';
@@ -43,7 +43,7 @@ document.addEventListener('click',e=>{
  const m=el.dataset.msg,alvo=el.dataset.mostrar;
  if(alvo){$$('.tela:not([hidden]) .resultado').forEach(r=>{if(r.dataset.alvo==alvo)r.hidden=false})}
  if(m)aviso('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>'+m);
- if(el.dataset.go){$('#veu').classList.remove('on');setTimeout(()=>ir(el.dataset.go),m?600:0)}});
+ if(el.dataset.go){$('#veu').classList.remove('on');clearTimeout(window._goT);window._goT=setTimeout(()=>ir(el.dataset.go),m?600:0)}});
 document.addEventListener('input',e=>{const b=e.target.closest('.busca input');if(!b)return;const alvo=b.closest('.filtravel');if(!alvo)return;const q=b.value.toLowerCase();
  alvo.querySelectorAll('[data-st]').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')});
 

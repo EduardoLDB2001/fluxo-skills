@@ -84,19 +84,10 @@ d = copy.deepcopy(modelo); d["projeto"] = "Equipe"
 _, mdq = md_de(d, "Equipe")
 confere("equipe por cargo e quantidade, sem nomes", "1 gerente + 2 dev" in mdq and "Frank" not in mdq and "Augusto" not in mdq)
 
-# 8. higiene: nenhuma referência a empresa de origem nem a ferramenta de notas
-raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-import re as _re
-proibidos = _re.compile(r"\bpoli\b|\bntec\b|fathom|gemini|granola", _re.I)
-sujos = []
-for dp, dn, fn in os.walk(raiz):
-    dn[:] = [x for x in dn if x != "__pycache__"]
-    for f in fn:
-        if f == "testar_bordas.py" or not f.endswith((".md", ".py", ".json", "VERSION")):
-            continue
-        if proibidos.search(open(os.path.join(dp, f), encoding="utf8", errors="replace").read()):
-            sujos.append(f)
-confere("sem referência à origem nem à ferramenta de notas", not sujos, str(sujos))
+# 8. higiene: termos proibidos por hash (sem guardar as palavras) em toda a skill
+import higiene
+sujos = higiene.verificar(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+confere("higiene de confidencialidade (termos proibidos, por hash)", not sujos, str(sujos))
 
 # 12. feedback de 03/12: numeração sem buraco, "de CCE", sprint de 1 semana, perguntas, conferência de preço, protótipo v2
 import re as _re
@@ -207,3 +198,45 @@ if '"navegador' not in str(rp.dinamico(os.path.join(saida18, [f for f in os.list
 
 print("\n" + ("Tudo certo." if not falhas else f"{len(falhas)} falha(s): {falhas}"))
 sys.exit(1 if falhas else 0)
+
+# 19. ficha de qualificação, score de segurança, decisão de avanço e contrato v1 (Onda 0 e 1)
+import validar_md  # noqa: E402
+import seguranca as _seg  # noqa: E402
+rota = json.load(open(os.path.join(RAIZ, "teste-manual", "rota-certa-proposta.json"), encoding="utf8"))
+p19, md19 = md_de(copy.deepcopy(rota), "Rota Certa Auto Center")
+confere("Rota Certa completo reproduz a faixa 17 / 22 / 30 e o preço do teste na app", "otimista 17 · provável 22 · conservador 30" in md19 and "R$ 19.880" in md19, p19.stderr)
+confere("contrato v1: marca no fim e validador aprova", validar_md.validar(md19) == [] and "<!-- contrato-md: v1" in md19.splitlines()[-2:][0] + md19.splitlines()[-1], str(validar_md.validar(md19)))
+confere("validador reprova arquivo sem a marca de contrato", any("marca de contrato" in e for e in validar_md.validar(md19.replace("<!-- contrato-md", "<!-- x"))))
+confere("ficha: critérios claro, parcial e não discutido aparecem", "✅ claro" in md19 and "🟡 parcial" in md19 and "⚪ não discutido" in md19)
+confere("ficha: falas do cliente literais, com quem falou", "“Eu não quero que ele baixe aplicativo. Eu tenho cliente de sessenta anos.” — Leandro" in md19)
+confere("score baixo: 55/100, margem +5 semanas e +20%, reunião extra recomendada", "55/100 (baixa)" in md19 and "+5 semanas" in md19 and "+20%" in md19 and "Reunião extra de diagnóstico: recomendada" in md19)
+confere("decisão de avanço: nova reunião, com perguntas concretas (orçamento)", "mais uma reunião de diagnóstico antes do protótipo" in md19 and "verba prevista" in md19)
+confere("a margem não muda a faixa nem o prazo recomendado", "**Prazo recomendado:** 22 semanas" in md19 and "otimista 17" in md19)
+confere("próximos passos: reunião extra vem primeiro e recomendada", "1. Marcar mais uma reunião de diagnóstico" in p19.stdout)
+# ficha cheia e sem pontas soltas: score alto, sem margem e avança para o protótipo
+cheia = copy.deepcopy(rota); cheia["projeto"] = "Cheia"
+cheia["cabecalho"]["transcricoes"].append({"call": "apresentação do protótipo", "data": "09/12/2026"})
+cheia["dimensionamento"]["entrada"].update({"demanda_pouco_detalhada": False, "atipico": False}); cheia["dimensionamento"]["entrada"].pop("jornadas_a_confirmar")
+q = cheia["qualificacao"]; q["impacto"] = {"descricao": "perda por briga de aprovação", "valor_mensal_reais": 4000, "origem": "diagnóstico · 02/12/2026 · Leandro", "premissas": ""}
+q["decisores"] = [{"nome_ou_cargo": "Leandro Moura", "papel": "decisor", "origem": "diagnóstico"}]; q["orcamento"] = {"existe": "sim", "faixa_declarada": "", "origem": "diagnóstico"}
+_, mdc = md_de(cheia, "Cheia")
+confere("ficha cheia: score alto, sem margem e avançar para o protótipo", "100/100 (alta)" in mdc and "Margem sugerida" not in mdc and "Avançar para o protótipo" in mdc, mdc[:600])
+# sem ficha: penalidade própria e decisão de preencher a ficha
+semficha = copy.deepcopy(cheia); semficha["projeto"] = "SemFicha"; semficha.pop("qualificacao")
+_, mds = md_de(semficha, "SemFicha")
+confere("sem ficha: pede para preencher antes de decidir", "ficha de qualificação" in mds and "Antes de decidir, preencher a ficha" in mds)
+# PRO: só em inovação sem demanda validada, como sugestão
+ino = copy.deepcopy(cheia); ino["projeto"] = "Ino"; ino["perfil_projeto"] = "inovacao"
+_, mdi = md_de(ino, "Ino")
+confere("PRO: sugestão opcional em produto de inovação sem demanda validada", "Sugestão (opcional, nunca imposição)" in mdi and "PRO (a confirmar)" in mdi)
+ino["qualificacao"]["demanda_validada"] = True
+_, mdi2 = md_de(ino, "Ino")
+confere("PRO: some quando a demanda já foi validada", "Sugestão (opcional" not in mdi2)
+confere("PRO: não aparece em gestão interna", "Sugestão (opcional" not in mdc)
+# parado: score existe, decisão é consultar o revisor
+par = copy.deepcopy(rota); par["projeto"] = "ParadoQ"; par["dimensionamento"]["entrada"]["f0"]["multa_por_atraso"] = True
+_, mdp = md_de(par, "ParadoQ")
+confere("parado: decisão de avanço é levar ao revisor", "Levar ao revisor de CCE antes de qualquer protótipo" in mdp)
+# a pasta de pesos é a única fonte: mudar o JSON muda o resultado
+cfg2 = _seg.carregar(); cfg2["penalidades"]["uma_reuniao"] = 0
+confere("pesos vêm só de seguranca.json", _seg.calcular(rota, rota["dimensionamento"]["entrada"], c.calcular(rota["dimensionamento"]["entrada"]), "atencao", 22, 19880, c.LACUNAS_TRANSCRICAO, cfg2)["pontos"] == 65)

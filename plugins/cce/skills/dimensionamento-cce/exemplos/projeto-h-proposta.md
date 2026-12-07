@@ -1,6 +1,6 @@
 # Proposta Técnica — Projeto H
 
-Proposta completa do Projeto H, montada a partir das transcrições do diagnóstico e do aprofundamento (`leitura-transcricoes.md`). Ficha do caso: [projeto-h.md](projeto-h.md).
+Proposta completa do Projeto H, montada a partir das transcrições do diagnóstico e da apresentação do protótipo (`leitura-transcricoes.md`). Ficha do caso: [projeto-h.md](projeto-h.md).
 
 Gerar o PDF: `python ../scripts/gerar_proposta.py projeto-h-proposta.md --saida <pasta>`. O script usa o primeiro bloco `json` deste arquivo.
 
@@ -14,9 +14,9 @@ Gerar o PDF: `python ../scripts/gerar_proposta.py projeto-h-proposta.md --saida 
     "data_envio": "",
     "transcricoes": [
       {"call": "diagnóstico", "data": "14/07", "link": "gravação no transcrição (19 min)"},
-      {"call": "aprofundamento", "data": "21/07", "link": "gravação no transcrição (11 min)"}
+      {"call": "apresentação do protótipo", "data": "21/07", "link": "gravação no transcrição (11 min)"}
     ],
-    "prototipo_link": "protótipo no Lovable apresentado no aprofundamento (link sem token de acesso)"
+    "prototipo_link": "protótipo no Lovable apresentado na apresentação do protótipo (link sem token de acesso)"
   },
   "problema": {
     "dor": "Médicos que atendem crianças em pronto-socorro e no interior calculam o soro de cabeça ou em planilhas próprias, e o erro de cálculo põe o paciente em risco.",
@@ -119,12 +119,12 @@ Gerar o PDF: `python ../scripts/gerar_proposta.py projeto-h-proposta.md --saida 
     "tabela": [
       ["Tela de cálculo", "Os tipos de soro e as fórmulas da planilha da cliente", "Valores ilustrativos e tipos de soro provisórios", "O protótipo foi feito antes de a tabela chegar; serviu para validar o fluxo", "Sim, depois de trocar pelos dados da planilha"]
     ],
-    "declaracao": "A cliente validou o fluxo no aprofundamento (\"é isso mesmo, é uma calculadora\"). Os valores do protótipo são ilustrativos e serão trocados pelos da planilha."
+    "declaracao": "A cliente validou o fluxo na apresentação do protótipo (\"é isso mesmo, é uma calculadora\"). Os valores do protótipo são ilustrativos e serão trocados pelos da planilha."
   },
   "dependencia_externa_sem_confirmacao": false,
   "dimensionamento": {
     "entrada": {
-      "projeto": "Projeto H — calculadora clínica (app nativo, a partir do diagnóstico e do aprofundamento)",
+      "projeto": "Projeto H — calculadora clínica (app nativo, a partir do diagnóstico e da apresentação do protótipo)",
       "f0": {
         "stack_exigida_fora_da_lista": false,
         "sla_ou_sustentacao": false,
@@ -155,7 +155,7 @@ Gerar o PDF: `python ../scripts/gerar_proposta.py projeto-h-proposta.md --saida 
       "lacunas_transcricao": {"niveis_acesso": "nenhum", "integracoes": []}
     },
     "criterios": {
-      "F1": "Base. As duas calls existem e a jornada está clara; referência citada pela cliente (\"as [calculadoras] que eu já vi\", aprofundamento 2:32), então não é atípico.",
+      "F1": "Base. As duas calls existem e a jornada está clara; referência citada pela cliente (\"as [calculadoras] que eu já vi\", apresentação do protótipo 2:32), então não é atípico.",
       "F2": "1 perfil com login, em lacuna: \"não sei se seria interessante um login\" (diagnóstico 13:32). Valor leve: sem login. Uma pessoa só usa, sem várias empresas.",
       "F3": "1 jornada com RN específica (calcular o soro pela planilha da cliente, diagnóstico 7:46), app nativo ×1,2. Cobrança em lacuna como bi_doc (\"é pra venda mesmo\", diagnóstico 14:37). Offline local: o cálculo roda no aparelho e nada sobe depois (diagnóstico 3:02).",
       "F4": "Base + RN crítica: o app calcula volume e velocidade de infusão de soro para crianças.",
@@ -163,18 +163,18 @@ Gerar o PDF: `python ../scripts/gerar_proposta.py projeto-h-proposta.md --saida 
       "F6": "App sensível: categoria de saúde, dado clínico, público pediátrico. Lojas confirmadas (diagnóstico 15:04 / 15:27)."
     },
     "inventario": [
-      ["Calcular o soro", "Médico", "App", "Fórmula da planilha da cliente por faixa de peso e tipo de soro; aviso de concentração máxima; unidade do cálcio. Cobrança e login em aberto", "diagnóstico 7:46 — \"a pessoa jogaria o peso do paciente\"; aprofundamento 1:35 — \"é isso mesmo, é uma calculadora\""]
+      ["Calcular o soro", "Médico", "App", "Fórmula da planilha da cliente por faixa de peso e tipo de soro; aviso de concentração máxima; unidade do cálcio. Cobrança e login em aberto", "diagnóstico 7:46 — \"a pessoa jogaria o peso do paciente\"; apresentação do protótipo 1:35 — \"é isso mesmo, é uma calculadora\""]
     ],
     "atencao": [
-      "**Prazo já falado à cliente:** a gerente disse \"dois a três meses\" no aprofundamento (6:36). Dois meses (~9 semanas) fica abaixo do otimista da skill (10). Alinhar a expectativa antes da proposta.",
+      "**Prazo já falado à cliente:** a gerente disse \"dois a três meses\" na apresentação do protótipo (6:36). Dois meses (~9 semanas) fica abaixo do otimista da skill (10). Alinhar a expectativa antes da proposta.",
       "**Regra da App Store para calculadoras de dose (a confirmar com a área de projetos):** a diretriz 1.4.2 da Apple pede que calculadoras de dose venham de fabricante, hospital, universidade ou outra entidade aprovada, ou tenham aprovação regulatória. Uma médica publicando em nome próprio pode ser recusada. As calls não cobrem isso. Verificar antes de vender a publicação na App Store.",
       "**Responsabilidade pelo cálculo:** erro de dose causa dano. As calls não cobrem termo de uso nem quem responde pelo resultado. Os testes conferem cada faixa e cada tipo de soro contra a planilha.",
       "**Planilha é a fonte da regra:** o app reproduz a planilha da cliente. Qualquer mudança de fórmula depois da Sprint 3 vira mudança de escopo."
     ],
     "lacunas": [
-      ["Login (niveis_acesso)", "diagnóstico 13:32: \"não sei se seria interessante um login\"; a aprofundamento não volta ao assunto", "A pessoa precisa criar conta e entrar com login, ou abre o app e já usa?", "1 perfil com login (+0,5 semana)"],
-      ["Cobrança (integracoes)", "diagnóstico 14:37: \"é pra venda mesmo\", sem dizer como; a aprofundamento não volta ao assunto", "Como você quer cobrar: o app é pago na loja, tem assinatura dentro do app, ou é gratuito?", "Compra ou assinatura dentro do app, bi_doc (+1 semana)"],
-      ["Data de início", "aprofundamento 7:14: \"seria mesmo para esse ano, mas não tem pressa\"", "Qual é a data prevista de início?", "Semanas off não somadas"]
+      ["Login (niveis_acesso)", "diagnóstico 13:32: \"não sei se seria interessante um login\"; a apresentação do protótipo não volta ao assunto", "A pessoa precisa criar conta e entrar com login, ou abre o app e já usa?", "1 perfil com login (+0,5 semana)"],
+      ["Cobrança (integracoes)", "diagnóstico 14:37: \"é pra venda mesmo\", sem dizer como; a apresentação do protótipo não volta ao assunto", "Como você quer cobrar: o app é pago na loja, tem assinatura dentro do app, ou é gratuito?", "Compra ou assinatura dentro do app, bi_doc (+1 semana)"],
+      ["Data de início", "apresentação do protótipo 7:14: \"seria mesmo para esse ano, mas não tem pressa\"", "Qual é a data prevista de início?", "Semanas off não somadas"]
     ],
     "precedente": "Sem precedente comparável: os Projetos A a D têm de 2 a 6 fluxos; este é um app de uma jornada só, com regra crítica e loja sensível. O peso está quase todo em F4 e F6 (testes e lojas), não no desenvolvimento.",
     "cortes": [
@@ -196,8 +196,8 @@ Gerar o PDF: `python ../scripts/gerar_proposta.py projeto-h-proposta.md --saida 
       "Unidades usadas em cada serviço (cálcio em mg ou outra)."
     ],
     "observacoes": [
-      "A gerente falou \"dois a três meses\" no aprofundamento. A skill dá otimista 10, provável 13 e vende 14 semanas (12 se login e cobrança caírem). Três meses (~13 semanas) bate com a venda; dois meses não.",
-      "A gerente também falou um valor de investimento no aprofundamento. Não entra no dimensionamento."
+      "A gerente falou \"dois a três meses\" na apresentação do protótipo. A skill dá otimista 10, provável 13 e vende 14 semanas (12 se login e cobrança caírem). Três meses (~13 semanas) bate com a venda; dois meses não.",
+      "A gerente também falou um valor de investimento na apresentação do protótipo. Não entra no dimensionamento."
     ]
   }
 }

@@ -30,11 +30,32 @@ Os números das seções são sequenciais e calculados pelo script (seção sem 
 | `f0_citacoes` (opcional: citação por critério de rejeição) | documento de rejeição |
 | `cases` (lista padrão que o gerente edita) | 12 |
 | `pontos_abertos` (nunca vazio; item em texto, ou `{texto, muda_escopo, pergunta, provisorio}`) | Pontos em aberto. Item com `muda_escopo: true` vira linha na seção de perguntas automaticamente |
+| `perfil_projeto` (`gestao_interna` ou `inovacao`; opcional) | Define se a decisão de avanço traz a sugestão de discovery com PRO (só `inovacao` sem demanda validada) |
+| `qualificacao` (opcional; ver abaixo) | Ficha de qualificação, score de segurança e decisão de avanço |
 | `dimensionamento.lacunas` (`[assunto, o que não ficou claro, pergunta, o que assumimos por enquanto]`) | Perguntas para o cliente (via gerente) |
 | `duvidas_revisor` (lista), `dimensionamento.atencao` | 15: mensagem para o revisor |
 | `dimensionamento` (`criterios`, `suposicoes`, `fronteira`, `imersao`, `observacoes`, `cortes`, `precedente`) | Anexo |
 
-`call` aceita "Diagnóstico" ou "Aprofundamento" (qualquer texto é aceito).
+`call` aceita "Diagnóstico" ou "Apresentação do protótipo" (qualquer texto é aceito).
+
+## Ficha de qualificação (`qualificacao`)
+
+Só o que o **cliente disse**, com a origem. Campo sem fala do cliente fica vazio: vira "não discutido" e vira pergunta para a próxima reunião. Nunca inventar número de impacto.
+
+```json
+"qualificacao": {
+  "problema": "uma frase com a dor, nas palavras do cliente",
+  "falas": [{"quem": "Leandro", "tema": "dor", "origem": "diagnóstico · 02/12/2026", "fala": "trecho literal"}],
+  "indicadores": [{"nome": "Carros por semana", "hoje": "40", "meta": "", "origem": "diagnóstico · 02/12/2026 · Patrícia"}],
+  "impacto": {"descricao": "", "valor_mensal_reais": null, "origem": "", "premissas": ""},
+  "prioridade": {"nivel": "alta|media|baixa", "evento_critico": "", "prazo_desejado": "", "origem": ""},
+  "decisores": [{"nome_ou_cargo": "", "papel": "decisor|patrocinador|usuario|influenciador|a_confirmar", "origem": ""}],
+  "orcamento": {"existe": "sim|nao|parcial|nao_dito", "faixa_declarada": "", "origem": ""},
+  "demanda_validada": false
+}
+```
+
+`tema` das falas: `dor`, `requisito`, `prioridade`, `impacto`, `decisao`. O script transforma isso em: situação de cada critério (claro, parcial ou não discutido), score de segurança (`scripts/seguranca.json`: pesos, faixas e margens provisórios), pontas soltas, perguntas para a reunião extra e decisão de avanço. O score nunca muda a faixa da régua.
 
 ## Como preencher
 

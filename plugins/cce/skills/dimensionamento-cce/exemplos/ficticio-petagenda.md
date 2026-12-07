@@ -11,7 +11,7 @@ Este caso **não é um projeto real**. Serve para mostrar ao gerente como a resp
 
 # Projeto PetAgenda
 
-⚠️ **Estimativa preliminar, sem transcrição das calls.** Mandar as transcrições do diagnóstico e do aprofundamento antes de fechar a proposta.
+⚠️ **Estimativa preliminar, sem transcrição das calls.** Mandar as transcrições do diagnóstico e da apresentação do protótipo antes de fechar a proposta.
 
 **1. Prazo em uma frase.** Recomendado vender **18 semanas (9 sprints)** + semanas off. Não vender abaixo de 14.
 

@@ -1,26 +1,497 @@
 {
  "projeto": "Rota Certa Auto Center",
+ "perfil_projeto": "gestao_interna",
+ "cabecalho": {
+  "cliente_projeto": "Rota Certa Auto Center · ordens de serviço, aprovação de orçamento e acompanhamento do carro (material fictício de teste)",
+  "responsavel_comercial": "",
+  "data_envio": "",
+  "transcricoes": [
+   {
+    "call": "diagnóstico",
+    "data": "02/12/2026",
+    "link": "transcrição fictícia de teste"
+   }
+  ]
+ },
+ "problema": {
+  "dor": "Oficina com duas unidades no DF controla ordens de serviço em papel e planilhas separadas e aprova orçamentos por WhatsApp.",
+  "problemas": [
+   "Cliente contesta peça que havia aprovado por mensagem.",
+   "Recepção para o atendimento para responder se o carro está pronto.",
+   "Faturamento por unidade exige juntar duas planilhas à mão.",
+   "Mecânico volta à recepção para pedir o lançamento de peças."
+  ]
+ },
+ "visao_geral": {
+  "tipo": "Sistema que abre no navegador, sem aplicativo nas lojas.",
+  "publico": "Clientes da oficina, recepção, mecânicos e os dois gestores.",
+  "proposta_valor": "O cliente aprova cada item pelo celular, com fotos, e a oficina acompanha as duas unidades num só lugar."
+ },
+ "qualificacao": {
+  "problema": "Aprovação de orçamento por mensagem gera briga e se perde; recepção parada atendendo telefone; faturamento por unidade sem visão única.",
+  "falas": [
+   {
+    "quem": "Leandro",
+    "tema": "dor",
+    "origem": "diagnóstico · 02/12/2026",
+    "fala": "O cliente aprova o orçamento por mensagem, depois diz que não aprovou aquela peça. Já tivemos briga por causa disso, e a mensagem se perde no meio de cinquenta conversas."
+   },
+   {
+    "quem": "Patrícia",
+    "tema": "dor",
+    "origem": "diagnóstico · 02/12/2026",
+    "fala": "Eu não consigo saber quanto cada unidade faturou na semana sem juntar duas planilhas na mão."
+   },
+   {
+    "quem": "Patrícia",
+    "tema": "dor",
+    "origem": "diagnóstico · 02/12/2026",
+    "fala": "O cliente ligando para perguntar se o carro está pronto, a recepção para de atender para responder isso."
+   },
+   {
+    "quem": "Leandro",
+    "tema": "requisito",
+    "origem": "diagnóstico · 02/12/2026",
+    "fala": "Eu não quero que ele baixe aplicativo. Eu tenho cliente de sessenta anos."
+   },
+   {
+    "quem": "Leandro",
+    "tema": "prioridade",
+    "origem": "diagnóstico · 02/12/2026",
+    "fala": "Só reforçando que o cliente aprovar item por item é o mais importante para mim."
+   },
+   {
+    "quem": "Leandro",
+    "tema": "prioridade",
+    "origem": "diagnóstico · 02/12/2026",
+    "fala": "A gente quer abrir o sábado inteiro em Águas Claras em março."
+   }
+  ],
+  "indicadores": [
+   {
+    "nome": "Carros atendidos por semana",
+    "hoje": "cerca de 40 em Taguatinga e 25 em Águas Claras",
+    "meta": "",
+    "origem": "diagnóstico · 02/12/2026 · Patrícia"
+   }
+  ],
+  "impacto": {
+   "descricao": "",
+   "valor_mensal_reais": null,
+   "origem": "",
+   "premissas": "O cliente não falou de custo em reais (briga por peça, tempo da recepção, faturamento sem visão única)."
+  },
+  "prioridade": {
+   "nivel": "media",
+   "evento_critico": "abrir o sábado inteiro em Águas Claras em março, com o essencial rodando antes (não é obrigação) e 15 dias de teste interno",
+   "prazo_desejado": "antes de março",
+   "origem": "diagnóstico · 02/12/2026 · Leandro e Patrícia"
+  },
+  "decisores": [
+   {
+    "nome_ou_cargo": "Leandro Moura (aparenta ser o dono; a confirmar)",
+    "papel": "a_confirmar",
+    "origem": "diagnóstico · 02/12/2026"
+   },
+   {
+    "nome_ou_cargo": "Patrícia Moura (operação das duas unidades)",
+    "papel": "usuario",
+    "origem": "diagnóstico · 02/12/2026"
+   }
+  ],
+  "orcamento": {
+   "existe": "nao_dito",
+   "faixa_declarada": "",
+   "origem": ""
+  }
+ },
+ "perfis": {
+  "tabela": [
+   [
+    "Cliente",
+    "Agenda, aprova, acompanha, paga e vê o histórico",
+    "Entra por código enviado no WhatsApp"
+   ],
+   [
+    "Recepção",
+    "Abre ordens, revisa e envia orçamentos",
+    "Só a própria unidade; desconto até 5%"
+   ],
+   [
+    "Mecânico",
+    "Diagnóstico, fotos, peças e etapas",
+    "Só as ordens atribuídas a ele na sua unidade"
+   ],
+   [
+    "Gestores",
+    "Painel, limites de agenda, descontos maiores",
+    "Veem as duas unidades"
+   ]
+  ]
+ },
+ "fluxo": [
+  {
+   "etapa": "Cliente agenda unidade, serviço, dia e horário",
+   "quem": "Cliente",
+   "dados": "Unidade, serviço, data e hora, telefone",
+   "validacoes": "Respeita o limite de carros ao mesmo tempo da unidade"
+  },
+  {
+   "etapa": "Recepção abre a ordem de serviço",
+   "quem": "Recepção",
+   "dados": "Placa, cliente, agendamento, mecânico responsável",
+   "validacoes": "Busca pela placa antes de cadastrar; recepção só vê a própria unidade"
+  },
+  {
+   "etapa": "Mecânico registra diagnóstico, fotos e peças",
+   "quem": "Mecânico",
+   "dados": "Diagnóstico, 2 a 3 fotos, peças e serviços",
+   "validacoes": "Só vê as ordens atribuídas a ele"
+  },
+  {
+   "etapa": "Recepção revisa e envia o orçamento",
+   "quem": "Recepção",
+   "dados": "Preços das peças, desconto, fotos",
+   "validacoes": "Desconto acima de 5% só pelos gestores"
+  },
+  {
+   "etapa": "Cliente aprova ou recusa cada item pelo link",
+   "quem": "Cliente",
+   "dados": "Decisão por item, data e hora",
+   "validacoes": "Cada mudança na aprovação fica registrada"
+  },
+  {
+   "etapa": "Mecânico executa e muda a etapa",
+   "quem": "Mecânico",
+   "dados": "Etapa (em serviço, finalizando, pronto)",
+   "validacoes": "Aviso automático ao cliente quando fica pronto"
+  },
+  {
+   "etapa": "Cliente paga pelo link",
+   "quem": "Cliente",
+   "dados": "Forma de pagamento, valor, comprovante",
+   "validacoes": "Pix e cartão; serviço de pagamento a indicar"
+  }
+ ],
+ "regras": [
+  [
+   "Recepção vê só a própria unidade",
+   "Separação entre unidades"
+  ],
+  [
+   "Desconto acima de 5% só pelos gestores",
+   "Controle de preço"
+  ],
+  [
+   "Limite de carros ao mesmo tempo por unidade, editável",
+   "Agenda não ultrapassa os elevadores"
+  ],
+  [
+   "Cliente aprova ou recusa cada item",
+   "Registro do que foi autorizado"
+  ],
+  [
+   "Aprovação pode ser alterada, com registro de cada mudança",
+   "Comprovante do que foi autorizado"
+  ]
+ ],
+ "modulos_criticos": [
+  {
+   "nome": "Pagamento pelo link",
+   "detalhe": [
+    "Pix e cartão; o serviço de pagamento ainda não foi escolhido."
+   ]
+  },
+  {
+   "nome": "WhatsApp",
+   "detalhe": [
+    "Código de entrada e aviso de carro pronto, ambos por WhatsApp."
+   ]
+  },
+  {
+   "nome": "Trazer os dados das planilhas",
+   "detalhe": [
+    "Clientes e serviços das planilhas atuais entram no sistema novo."
+   ]
+  }
+ ],
+ "seguranca": [
+  [
+   "Dados",
+   "Nome, telefone, placa, histórico do veículo e fotos."
+  ],
+  [
+   "Acesso",
+   "Por perfil e por unidade."
+  ],
+  [
+   "Histórico de alterações",
+   "Mudanças na aprovação do orçamento ficam registradas."
+  ]
+ ],
+ "roadmap": [
+  [
+   "MVP",
+   "Ordem de serviço, orçamento, aprovação, pagamento, agendamento, histórico, painel, dados das planilhas atuais",
+   "Prioritário"
+  ],
+  [
+   "A confirmar",
+   "Controle de estoque junto com a primeira entrega",
+   "A confirmar"
+  ],
+  [
+   "A confirmar",
+   "Preencher modelo, ano e cor pela placa (desejo)",
+   "A confirmar"
+  ],
+  [
+   "Futuro",
+   "Estoque com entrada, saída e aviso de falta",
+   "Futuro"
+  ]
+ ],
+ "stack": {
+  "itens": [
+   [
+    "Sistema",
+    "Site (Next.js/React), a validar"
+   ]
+  ]
+ },
+ "cronograma": {
+  "sprints": [
+   [
+    "Sprint 1",
+    "Imersão e refinamento do escopo"
+   ],
+   [
+    "Sprint 2",
+    "Protótipo, acessos e escolha do serviço de pagamento"
+   ],
+   [
+    "Sprint 3",
+    "Preparação do projeto"
+   ],
+   [
+    "Sprint 4",
+    "Publicação inicial e começo do login"
+   ],
+   [
+    "Sprint 5",
+    "Perfis de acesso"
+   ],
+   [
+    "Sprint 6",
+    "Separação por unidade"
+   ],
+   [
+    "Sprint 7",
+    "Agendamento e limite por unidade"
+   ],
+   [
+    "Sprint 8",
+    "Agendamento e abertura de ordem de serviço"
+   ],
+   [
+    "Sprint 9",
+    "Abertura de ordem de serviço"
+   ],
+   [
+    "Sprint 10",
+    "Mecânico: diagnóstico e fotos"
+   ],
+   [
+    "Sprint 11",
+    "Mecânico: peças e etapas"
+   ],
+   [
+    "Sprint 12",
+    "Revisão e envio do orçamento"
+   ],
+   [
+    "Sprint 13",
+    "Link do cliente: aprovação por item"
+   ],
+   [
+    "Sprint 14",
+    "Link do cliente: acompanhamento"
+   ],
+   [
+    "Sprint 15",
+    "Pagamento pelo link"
+   ],
+   [
+    "Sprint 16",
+    "Avisos e código de acesso por WhatsApp"
+   ],
+   [
+    "Sprint 17",
+    "Trazer clientes e serviços das planilhas"
+   ],
+   [
+    "Sprint 18",
+    "Histórico do carro"
+   ],
+   [
+    "Sprint 19",
+    "Painel por unidade"
+   ],
+   [
+    "Sprint 20",
+    "Relatórios e exportação"
+   ],
+   [
+    "Sprint 21",
+    "Testes internos com a equipe"
+   ],
+   [
+    "Sprint 22",
+    "Testes com o cliente e ajustes"
+   ]
+  ]
+ },
+ "pontos_abertos": [
+  "Cliente ficou de enviar o manual de marca e a planilha atual (necessária para trazer os dados).",
+  "Serviço de pagamento online a indicar pela Fluxo.",
+  "Data de início não definida; semanas off não somadas."
+ ],
+ "duvidas_revisor": [
+  "Registro de alterações da aprovação foi contado como regra própria (histórico de versões). Se for jornada comum: venda 21.",
+  "Se o agendamento for tratado como disputa de vaga: venda 24.",
+  "Desconto acima de 5% foi tratado como permissão, não como regra própria."
+ ],
  "dimensionamento": {
+  "entrada": {
+   "projeto": "Rota Certa Auto Center",
+   "f0": {
+    "stack_exigida_fora_da_lista": false,
+    "sla_ou_sustentacao": false,
+    "infra_cliente_sem_acesso": false,
+    "multa_por_atraso": false,
+    "feature_sem_referencia_nem_doc": false,
+    "hardware": false,
+    "prazo_exigido_semanas": null
+   },
+   "demanda_pouco_detalhada": true,
+   "atipico": true,
+   "stack_fora_template": false,
+   "niveis_acesso": "2-5-grandes",
+   "multitenancy": "separado",
+   "fluxos_comuns": 6,
+   "fluxos_simples": 0,
+   "fluxos_rn_especifica": 1,
+   "features_atipicas": 0,
+   "formatos": [
+    "web"
+   ],
+   "integracoes": [
+    "uni_doc",
+    "bi_doc"
+   ],
+   "dependencia_dados": true,
+   "offline": "nao",
+   "volume_alto": false,
+   "rn_critica": true,
+   "deploy_infra_cliente": false,
+   "lojas": "nao",
+   "jornadas_a_confirmar": {
+    "comuns": 1,
+    "simples": 0,
+    "rn_especifica": 0,
+    "atipicas": 0
+   }
+  },
   "inventario": [
    [
-    "Cliente aprova orçamento item por item",
-    "Cliente",
-    "Link no WhatsApp"
+    "Agendar pelo cliente, com limite de carros por unidade",
+    "Cliente; Patrícia ajusta o limite",
+    "Site",
+    "Limite por unidade editável",
+    "diagnóstico · 02/12/2026 · Leandro — \"Ele escolhe a unidade, o serviço, o dia e o horário\""
    ],
    [
-    "Mecânico lança diagnóstico e peças",
-    "Mecânico",
-    "Celular ou tablet"
-   ],
-   [
-    "Recepção abre e acompanha ordens",
+    "Abrir a ordem de serviço",
     "Recepção",
-    "Painel"
+    "Site",
+    "Busca pela placa e cadastro",
+    "diagnóstico · 02/12/2026 · Patrícia — \"Ela busca o cliente pela placa\""
    ],
    [
-    "Gestores veem indicadores por unidade",
-    "Gestores",
-    "Painel"
+    "Diagnosticar, lançar peças e atualizar etapas",
+    "Mecânico",
+    "Tablet (site)",
+    "Fotos; aviso automático quando fica pronto",
+    "diagnóstico · 02/12/2026 · Patrícia — \"registra o diagnóstico, tira foto do problema, e lança as peças\""
+   ],
+   [
+    "Revisar e enviar o orçamento (com preços das peças)",
+    "Recepção; gestores",
+    "Site",
+    "Desconto acima de 5% só com os gestores",
+    "diagnóstico · 02/12/2026 · Leandro — \"Acima de cinco por cento, só eu ou a Patrícia\""
+   ],
+   [
+    "Aprovar item por item, acompanhar o carro e pagar",
+    "Cliente",
+    "Link no celular",
+    "Pix e cartão; alterações na aprovação ficam registradas",
+    "diagnóstico · 02/12/2026 · Leandro — \"aprova ou recusa cada item e vê em que etapa o carro está\""
+   ],
+   [
+    "Consultar o histórico do carro",
+    "Cliente",
+    "Site",
+    "Datas e quilometragem",
+    "diagnóstico · 02/12/2026 · Patrícia — \"E o histórico do carro, para o cliente voltar sempre\""
+   ],
+   [
+    "Painel e relatórios (inclui pagamentos para o contador)",
+    "Leandro e Patrícia",
+    "Site",
+    "Filtros, ranking, exportação",
+    "diagnóstico · 02/12/2026 · Patrícia — \"Eu queria filtrar por unidade e por período\""
+   ]
+  ],
+  "lacunas": [],
+  "atencao": [
+   "O cliente quer o essencial antes de março (não obrigatório) e a venda é de 22 semanas mais semanas off: começando em dezembro, o projeto completo não fica pronto até março. Alinhar a expectativa antes da proposta.",
+   "Só houve a reunião de diagnóstico: avaliar uma segunda reunião ou discovery antes da proposta.",
+   "O resumo automático cita integração com concessionária, apps nas lojas e nota fiscal; a transcrição descarta os três."
+  ],
+  "criterios": {
+   "F1": "Base + só uma reunião + sem sistema de referência.",
+   "F2": "4 perfis com grandes diferenças; unidades separadas, gestores veem tudo.",
+   "F3": "6 jornadas comuns + 1 com regra própria (aprovação com registro de alterações); pagamento e WhatsApp; migração das planilhas.",
+   "F4": "Base + o sistema calcula total e desconto do orçamento cobrado.",
+   "F5": "Site na infraestrutura de CCE.",
+   "F6": "Sem lojas: \"E aplicativo nas lojas também não\"."
+  },
+  "suposicoes": [
+   "Sem exigência de tecnologia, SLA, multa ou hardware.",
+   "Cadastro de preços das peças unido à jornada do orçamento; mudança de etapas unida à do mecânico; pagamento unido à do link do cliente; relatório do contador unido ao painel (origem: suposição da skill).",
+   "A recepção atribuir a ordem ao mecânico faz parte da abertura (origem: suposição da skill)."
+  ],
+  "observacoes": [
+   "Estoque: fora da conta. Se entrar junto, venda 24.",
+   "Preenchimento pela placa não está na conta."
+  ],
+  "cortes": [
+   [
+    "Pagamento só no balcão na primeira fase",
+    "22 → 21"
+   ],
+   [
+    "Agendamento pelo cliente na fase 2",
+    "22 → 21"
+   ],
+   [
+    "Histórico e painel na fase 2",
+    "22 → 20"
+   ],
+   [
+    "Não trazer os dados das planilhas",
+    "22 → 21"
    ]
   ]
  },

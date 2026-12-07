@@ -1,8 +1,8 @@
 # Insumos e perguntas — como tirar os fatores do gerente
 
-**A entrada padrão são as transcrições na íntegra da reunião de diagnóstico e da reunião de aprofundamento**. Se o gerente mandou alguma transcrição, siga `leitura-transcricoes.md`; deste arquivo, use só o vocabulário do Passo 3 quando precisar.
+**A entrada padrão são as transcrições na íntegra da reunião de diagnóstico e da reunião de apresentação do protótipo**. Se o gerente mandou alguma transcrição, siga `leitura-transcricoes.md`; deste arquivo, use só o vocabulário do Passo 3 quando precisar.
 
-Este arquivo é o caminho **sem transcrição**: o formulário **Dimensionamento Tec** (inteiro ou em parte), uma ficha de qualificação, um briefing solto ou notas do gerente. Ele diz o que extrair de cada um, o que perguntar quando faltar e como traduzir a fala do cliente para os fatores da régua. Toda resposta feita por este caminho sai como ⚠️ **Estimativa preliminar, sem transcrição das calls**, com a recomendação de mandar as transcrições da reunião de diagnóstico e da reunião de aprofundamento antes de fechar a proposta.
+Este arquivo é o caminho **sem transcrição**: o formulário **Dimensionamento Tec** (inteiro ou em parte), uma ficha de qualificação, um briefing solto ou notas do gerente. Ele diz o que extrair de cada um, o que perguntar quando faltar e como traduzir a fala do cliente para os fatores da régua. Toda resposta feita por este caminho sai como ⚠️ **Estimativa preliminar, sem transcrição das calls**, com a recomendação de mandar as transcrições da reunião de diagnóstico e da reunião de apresentação do protótipo antes de fechar a proposta.
 
 ---
 
@@ -10,7 +10,7 @@ Este arquivo é o caminho **sem transcrição**: o formulário **Dimensionamento
 
 | Entrada | O que aproveitar | Cuidado |
 |---|---|---|
-| **Transcrição da reunião de diagnóstico ou da reunião de aprofundamento** (na íntegra) | Tudo | Não é este arquivo: ir para `leitura-transcricoes.md` |
+| **Transcrição da reunião de diagnóstico ou da reunião de apresentação do protótipo** (na íntegra) | Tudo | Não é este arquivo: ir para `leitura-transcricoes.md` |
 | Formulário Dimensionamento Tec | Seções 1 (perfis de usuário), 3 (fluxos críticos, features atípicas), 5 (porte e maturidade do cliente) e 6 (perfil da demanda: formato, níveis, multitenancy, integrações, dados, offline) | Seções 7 e 8 (baseline e buffer) preenchidas pelo gerente são **palpite**: não usar como entrada, só comparar no fim |
 | Ficha de qualificação ou proposta | Produto, setor, porte, o que o cliente pediu | Costuma **subestimar o escopo** (Projeto B: o escopo real ficou maior que o da ficha) |
 | Resumo de call (notas do gerente, resumo gerado pela ferramenta) | Fluxos descritos pelo cliente, integrações citadas, urgência, quem aprova | Não é fala do cliente: tudo é `origem: palpite do gerente` até confirmar. Desejo vago ("seria legal ter…") não é escopo até o gerente confirmar. Se existir a transcrição na íntegra, pedir |

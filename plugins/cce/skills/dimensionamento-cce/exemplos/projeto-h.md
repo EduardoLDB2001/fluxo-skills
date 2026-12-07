@@ -1,6 +1,6 @@
 # Projeto H — calculadora clínica (app nativo, offline)
 
-**Primeiro projeto dimensionado pelas transcrições** da reunião de diagnóstico (19 min) e da reunião de aprofundamento (11 min), sem PRD. Serve de exemplo completo de `leitura-transcricoes.md`. Em negociação: ainda não há realizado.
+**Primeiro projeto dimensionado pelas transcrições** da reunião de diagnóstico (19 min) e da reunião de apresentação do protótipo (11 min), sem PRD. Serve de exemplo completo de `leitura-transcricoes.md`. Em negociação: ainda não há realizado.
 
 Arquivos: a entrada da régua está no fim deste arquivo, e a Proposta Técnica completa em [projeto-h-proposta.md](projeto-h-proposta.md).
 
@@ -12,16 +12,16 @@ App para médicos calcularem o soro de crianças: informa o peso, o tipo de soro
 
 | Fator | Valor | De onde veio |
 |---|---|---|
-| Jornadas | 1 com RN específica: calcular o soro | diagnóstico 7:46 (a cliente descreve a planilha e o cálculo); aprofundamento 1:35 ("é isso mesmo, é uma calculadora") |
-| Junções | Três tipos de soro e a unidade do cálcio = a mesma jornada | diagnóstico 11:53; aprofundamento 4:00 |
+| Jornadas | 1 com RN específica: calcular o soro | diagnóstico 7:46 (a cliente descreve a planilha e o cálculo); apresentação do protótipo 1:35 ("é isso mesmo, é uma calculadora") |
+| Junções | Três tipos de soro e a unidade do cálcio = a mesma jornada | diagnóstico 11:53; apresentação do protótipo 4:00 |
 | Formato e lojas | App nativo, `sensivel` | diagnóstico 15:04 ("EES" = Play Store, erro de transcrição) e 15:27 ("Perfeito"); dado clínico de crianças |
 | Offline | `local`: o cálculo roda no aparelho, nada sobe | diagnóstico 3:02 ("tem interior que nem sinal de internet tem") |
 | Login | Lacuna: `"1"`, leve `"nenhum"` | diagnóstico 13:32 ("não sei se seria interessante um login") |
 | Cobrança | Lacuna: `bi_doc`, leve `[]` | diagnóstico 14:37 ("é pra venda mesmo"), sem dizer como |
 | Histórico | Fora (exclusão) | diagnóstico 13:32 ("não é prontuário") |
 | RN crítica | `true` | O app calcula volume e infusão de soro pediátrico |
-| Atípico | `false` | aprofundamento 2:32 ("as [calculadoras] que eu já vi") |
-| Prazo exigido | `null` | aprofundamento 7:14 ("para esse ano, mas não tem pressa") |
+| Atípico | `false` | apresentação do protótipo 2:32 ("as [calculadoras] que eu já vi") |
+| Prazo exigido | `null` | apresentação do protótipo 7:14 ("para esse ano, mas não tem pressa") |
 
 **Descartado na leitura:** a conversa interna antes de a cliente entrar (diagnóstico 0:00 a 1:31), a apresentação institucional da Fluxo (16:11 a 17:57) e os *Action Items* do transcrição.
 
@@ -41,7 +41,7 @@ App para médicos calcularem o soro de crianças: informa o peso, o tipo de soro
 
 ## Comparação com o que a gerente falou
 
-Na aprofundamento, a gerente disse à cliente **"dois a três meses"** (~9 a 13 semanas), antes de a skill existir para este caso. Três meses bate com a venda sem as lacunas (12). Dois meses fica abaixo do otimista (10): a expectativa precisa ser alinhada antes da proposta.
+Na apresentação do protótipo, a gerente disse à cliente **"dois a três meses"** (~9 a 13 semanas), antes de a skill existir para este caso. Três meses bate com a venda sem as lacunas (12). Dois meses fica abaixo do otimista (10): a expectativa precisa ser alinhada antes da proposta.
 
 O peso está em F4 e F6 (testes da regra crítica e loja sensível), não no desenvolvimento: um app de uma tela só não sai em 8 semanas se vai para as lojas na categoria de saúde.
 
@@ -61,7 +61,7 @@ O JSON que o script lê (`python ../scripts/calcular_faixa.py projeto-h.md`). O 
 
 ```json
 {
-  "projeto": "Projeto H — calculadora clínica (app nativo, a partir do diagnóstico e do aprofundamento)",
+  "projeto": "Projeto H — calculadora clínica (app nativo, a partir do diagnóstico e da apresentação do protótipo)",
   "f0": {
     "stack_exigida_fora_da_lista": false,
     "sla_ou_sustentacao": false,

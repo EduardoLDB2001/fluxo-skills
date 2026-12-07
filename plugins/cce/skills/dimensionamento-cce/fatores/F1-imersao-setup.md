@@ -25,7 +25,7 @@ Sempre entra. Cobre imersão, Sprint de Refino, setup do monorepo e pedido de ac
 
 | Pergunta | Onde ler | Sem resposta |
 |---|---|---|
-| Falta a transcrição da reunião de aprofundamento (só a reunião de diagnóstico, só o resumo gerado, ou nenhuma call)? | Entrada da skill | — |
+| Falta a transcrição da reunião de apresentação do protótipo (só a reunião de diagnóstico, só o resumo gerado, ou nenhuma call)? | Entrada da skill | — |
 | Depois das duas calls, não dá para listar as jornadas do começo ao fim (quem entra, o que faz, com o que sai)? | Inventário (`leitura-transcricoes.md`, Passo 4) | Sim |
 | O formato (app, web, PWA) não foi decidido? ("ainda não sei se é app ou site") | Calls | Sim |
 | Alguma integração citada não tem o outro sistema identificado ou o sentido (envia, recebe, os dois)? | Calls | Sim |

@@ -1,17 +1,17 @@
 ---
 name: dimensionamento-cce
-description: Dimensiona projetos de software de CCE (Fluxo) — sites, webapps, PWAs, apps e painéis — a partir da transcrição da reunião de diagnóstico, de documentos do cliente ou de uma explicação no chat. Devolve um markdown com faixa de semanas (otimista, provável, conservador), jornadas confirmadas, preço provisório, perguntas para o gerente e mensagem para o revisor de CCE, que alimenta a skill de proposta e o protótipo. Use quando pedirem para dimensionar, estimar prazo ou preço, "cabe em X semanas?", "isso é viável?", ou quando colarem a transcrição de uma reunião de diagnóstico ou de aprofundamento com cliente de CCE.
+description: Dimensiona projetos de software de CCE (Fluxo) — sites, webapps, PWAs, apps e painéis — a partir da transcrição da reunião de diagnóstico, de documentos do cliente ou de uma explicação no chat. Devolve um markdown com faixa de semanas (otimista, provável, conservador), jornadas confirmadas, preço provisório, perguntas para o gerente e mensagem para o revisor de CCE, que alimenta a skill de proposta e o protótipo. Use quando pedirem para dimensionar, estimar prazo ou preço, "cabe em X semanas?", "isso é viável?", ou quando colarem a transcrição de uma reunião de diagnóstico ou de apresentação do protótipo com cliente de CCE.
 ---
 
 # Skill de Dimensionamento — CCE (Fluxo)
 
-**Versão desta skill: `2026-12-04.2`** (v0; alterações em `CHANGELOG.md`).
+**Versão desta skill: `2026-12-07.1`** (v0; alterações em `CHANGELOG.md`).
 
-Transforma a **reunião de diagnóstico** (e, se houver, a de aprofundamento) numa **faixa de semanas** defensável, com as jornadas que o cliente confirmou, o que falta perguntar e o que o revisor de CCE precisa avaliar. O usuário é o **gerente** (comercial), que talvez não tenha formação técnica. O revisor de CCE sempre revisa antes de virar proposta.
+Transforma a **reunião de diagnóstico** (e, se houver, a de apresentação do protótipo) numa **faixa de semanas** defensável, com as jornadas que o cliente confirmou, o que falta perguntar e o que o revisor de CCE precisa avaliar. O usuário é o **gerente** (comercial), que talvez não tenha formação técnica. O revisor de CCE sempre revisa antes de virar proposta.
 
 > **Estado da régua (leia antes de confiar nos números).** Os pesos em semanas e a estrutura de fatores são **pesos de partida, não calibrados para a CCE**. A reunião de 01/12/2026 decidiu que o dimensionamento reflete a capacidade de execução que a Artefato estima, a ser revisada pelo Frank e depois com a equipe (pedido de "mais gordura"), sem calibrar em projetos antigos. Toda saída diz isso. **[aberto]** pesos, composição de equipe e preço; stack padrão; design.
 
-**Onde fica no processo:** reunião de diagnóstico → **esta skill** → markdown → skill de proposta (slides) e protótipo → reunião de proposta (validação do cliente). A unidade é **semana/sprint**, não ponto. O alerta de funcionalidade acima de 13 pontos, que o Pimentel usa hoje, não existe aqui; o equivalente é jornada atípica ou de regra específica (F3).
+**Onde fica no processo:** Diagnóstico → **esta skill** → markdown (contrato v1, `contrato-md.md`) → protótipo → Apresentação de Protótipo → atualização → proposta (skill de proposta) → reunião de proposta. Antes do Diagnóstico existe a skill `preparar-diagnostico`; depois dele, `revisar-diagnostico` (só para o usuário). A unidade é **semana/sprint**, não ponto. O alerta de funcionalidade acima de 13 pontos, que o Pimentel usa hoje, não existe aqui; o equivalente é jornada atípica ou de regra específica (F3).
 
 ## Arquivos (ler sob demanda)
 
@@ -23,10 +23,13 @@ Transforma a **reunião de diagnóstico** (e, se houver, a de aprofundamento) nu
 | `leitura-transcricoes.md` | **Sempre que houver transcrição**: formatos de transcrição aceitos, o que é escopo, inventário de jornadas, lacunas |
 | `insumos-e-perguntas.md` | Quando **não** houver transcrição (o gerente explica no chat) e para o vocabulário negócio → técnico |
 | `regua-dimensionamento.md`, `regra-fronteira-e-faixa.md` | Faixa final, quando parar, desempate entre linhas, "O que cortar" |
-| `saida-proposta-md.md` | No fim: o contrato do JSON e do markdown de saída |
+| `saida-proposta-md.md`, `contrato-md.md` | No fim: o contrato do JSON e do markdown de saída; `contrato-md.md` diz o que quem consome pode contar que existe |
+| `terminologia.md` | Sempre que escrever para o usuário: termos de CCE e Fluxo (o teste de higiene barra o resto) |
 | `prototipo.md` | Quando pedirem o protótipo: branding, esquema de telas e protótipo navegável |
 | `scripts/calcular_faixa.py` | Sempre, para a conta (nunca somar de cabeça) |
 | `scripts/gerar_md.py`, `scripts/precificacao.json` | No fim: gera o markdown, o status e o preço |
+| `scripts/qualificacao.py`, `scripts/seguranca.py`, `scripts/seguranca.json` | Ficha de qualificação, score de segurança (pesos provisórios) e decisão de avanço |
+| `scripts/validar_md.py`, `scripts/higiene.py` | Conferir o contrato do markdown; conferir confidencialidade (termos e trechos) |
 | `scripts/gerar_prototipo.py`, `scripts/extrair_branding.py`, `scripts/revisar_prototipo.py` | Protótipo navegável em HTML, extração de branding e revisor que clica em tudo antes de entregar |
 | `exemplos/` | Casos de referência, só em semanas e como **teste de regressão**; não são projetos de CCE |
 | `TESTE.md` | Como testar a skill |
@@ -39,23 +42,24 @@ Transforma a **reunião de diagnóstico** (e, se houver, a de aprofundamento) nu
    - **Sem transcrição** (o gerente explica no chat, com ou sem documento): `insumos-e-perguntas.md`, sempre ⚠️ preliminar.
 2. **F0** (`fatores/F0-viabilidade.md`): responder cada critério com citação. 🚫 rejeição → **parar**, não preencher F1 a F6 e **gerar o documento de rejeição** (`[Rejeição CCE] {projeto}.md`: critério, citação do cliente em `f0_citacoes`, o que mudaria a resposta, mensagem ao revisor e rascunho de texto ao cliente; para sustentação ou SLA, o caminho é vender manutenção). Sem faixa e sem preço. 🚩 parada → seguir dimensionando, mas o status fica 🚩 e **não há preço**.
 3. **F1 a F6**, cada um pelo seu arquivo em `fatores/`. **Regra de citação:** a linha mais leve só entra com o trecho da reunião que a justifica (reunião, minuto, fala); sem citação, vai a mais pesada. O que as reuniões não respondem vira **lacuna**: entra na conta com o valor mais pesado, vai para `lacunas_transcricao` no JSON e volta ao gerente com a pergunta pronta (no máximo 5 por rodada, as que mais mexem no prazo primeiro). **Integrações não geram pergunta sobre documentação**: peso fixo pelo teste de `fatores/F3-integracoes.md`.
-4. **Montar o JSON** (`saida-proposta-md.md`; modelo em `exemplos/ficticio-petagenda-proposta.md`) e rodar:
+4. **Montar o JSON** (`saida-proposta-md.md`; modelo em `exemplos/ficticio-petagenda-proposta.md`). **Preencher `qualificacao`** só com o que o cliente disse (problema, indicadores, impacto, prioridade e evento crítico, decisores, orçamento, e as falas literais); o que não foi dito fica vazio e vira pergunta. Depois rodar:
    ```bash
    python scripts/calcular_faixa.py entrada.json     # só a conta, para conferir
    python scripts/gerar_md.py proposta.json --saida <pasta>
    ```
    Nenhum campo tem padrão: se faltar um, o script para e diz qual. **Nunca digitar semanas, status ou preço no JSON**: o script calcula e só deixa o status piorar. Sem Python, fazer a conta pelas tabelas de `fatores/` e dizer isso em *Observações*.
-5. **Fronteira** se necessário (`regra-fronteira-e-faixa.md`) e **"O que cortar"** (sempre).
-6. **Protótipo**, se pedido (`prototipo.md`): antes de gerar, **pedir ao gerente a referência de branding do cliente** (link do site ou PDF). O protótipo é navegável, de alta fidelidade, com todas as features: escrever `prototipo_briefing.telas` com dados realistas (esquema em `prototipo.md`) antes de gerar.
-7. **Responder no chat** no formato abaixo; o detalhe está no markdown. **Todo número do chat (status, faixa, vender, preço) é copiado da saída do script**, nunca refeito à mão: o chat e o markdown não podem divergir.
-8. **Guiar os próximos passos e perguntar o que o usuário quer fazer agora** (obrigatório, em toda resposta, inclusive depois de registrar respostas do cliente, de gerar o protótipo ou de refazer a conta). O `gerar_md.py` imprime o bloco `PRÓXIMOS PASSOS` com até 4 opções para o estado atual (perguntas em aberto, protótipo já gerado, cortes, status). Mostrar as opções em uma linha cada e **terminar a resposta com uma pergunta**: usar a ferramenta de perguntas (AskUserQuestion) com as opções do script, a recomendada primeiro e marcada "(Recomendado)"; sem a ferramenta, lista numerada e "O que você quer fazer agora?". **Não executar nenhum passo antes da resposta**, salvo o que o usuário já tinha pedido na mesma mensagem (ex.: "gere o protótipo").
+5. **Segurança e decisão de avanço.** O script calcula o score de segurança, aponta as pontas soltas, sugere margem de prazo e preço e recomenda: avançar para o protótipo, fazer mais uma reunião de diagnóstico (score baixo ou problema e prioridade sem resposta) ou levar ao revisor. **Dizer ao gerente em uma frase**, copiando o número do script; nunca esconder a margem nem aplicá-la sozinho (o gerente decide). Em produto de inovação sem demanda validada, o script traz a sugestão (opcional) de um discovery de validação com PRO (a confirmar): é sugestão, nunca imposição.
+6. **Fronteira** se necessário (`regra-fronteira-e-faixa.md`) e **"O que cortar"** (sempre).
+7. **Protótipo**, se pedido (`prototipo.md`): antes de gerar, **pedir ao gerente a referência de branding do cliente** (link do site ou PDF). O protótipo é navegável, de alta fidelidade, com todas as features: escrever `prototipo_briefing.telas` com dados realistas (esquema em `prototipo.md`) antes de gerar.
+8. **Responder no chat** no formato abaixo; o detalhe está no markdown. **Todo número do chat (status, faixa, vender, preço) é copiado da saída do script**, nunca refeito à mão: o chat e o markdown não podem divergir.
+9. **Guiar os próximos passos e perguntar o que o usuário quer fazer agora** (obrigatório, em toda resposta, inclusive depois de registrar respostas do cliente, de gerar o protótipo ou de refazer a conta). O `gerar_md.py` imprime o bloco `PRÓXIMOS PASSOS` com até 4 opções para o estado atual (perguntas em aberto, protótipo já gerado, cortes, status). Mostrar as opções em uma linha cada e **terminar a resposta com uma pergunta**: usar a ferramenta de perguntas (AskUserQuestion) com as opções do script, a recomendada primeiro e marcada "(Recomendado)"; sem a ferramenta, lista numerada e "O que você quer fazer agora?". **Não executar nenhum passo antes da resposta**, salvo o que o usuário já tinha pedido na mesma mensagem (ex.: "gere o protótipo").
 
 ## Regras gerais
 
 - **Linguagem acessível no que o comercial lê** (corpo do markdown e resposta no chat); termo técnico só na mensagem ao revisor e no Anexo (`saida-proposta-md.md`).
 - **Ponto em aberto que muda escopo, prazo ou preço vira pergunta ao cliente**, em conversa simples, sem termo de contrato.
 - **Nunca inventar número nem fator.** Fator que as reuniões não respondem → lacuna, com o valor mais pesado na conta e em *Suposições*.
-- **Sempre marcar a origem**: `(origem: reunião de diagnóstico · 7:46 — "trecho")` (com horário) ou `(origem: reunião de diagnóstico · 18/11 · Leonardo — "trecho")` (sem horário), `(origem: reunião de aprofundamento · …)`, `(origem: documento — nome, página)`, `(origem: lacuna)`, `(origem: gerente no chat)`, `(origem: suposição da skill)`. Nunca marcar como confirmado o que veio de suposição.
+- **Sempre marcar a origem**: `(origem: reunião de diagnóstico · 7:46 — "trecho")` (com horário) ou `(origem: reunião de diagnóstico · 18/11 · Leonardo — "trecho")` (sem horário), `(origem: reunião de apresentação do protótipo · …)`, `(origem: documento — nome, página)`, `(origem: lacuna)`, `(origem: gerente no chat)`, `(origem: suposição da skill)`. Nunca marcar como confirmado o que veio de suposição.
 - **Só os fatores contam.** Nem faixa de portfólio, nem prazo pedido pelo cliente, nem o prazo ou preço que o gerente já falou.
 - **Restrição técnica → F0, não "+3 semanas".** Multitenancy com regra por tenant, integração sem API, feature sem referência e hardware viram 🚩.
 - **Escopo é o que o cliente confirmou.** O que a skill acha que falta vai para *Pontos de atenção* ("as reuniões não cobrem X"), não para a conta.
@@ -83,13 +87,13 @@ Público: um gerente ou assessor comercial que talvez nunca tenha programado. Se
 2. **Status**, uma linha: ✅ Pronto · ⚠️ Revisão do revisor de CCE (inclui preliminar e demanda pouco detalhada) · 🚩 Parado · 🚫 Rejeitado (nesse caso, o critério, a citação e o caminho do documento de rejeição).
 3. **Prazo em uma frase**, com o "+" quando uma lacuna mexe na venda (frase do script).
 4. **Faixa** otimista · provável · conservador; **preço provisório** (ou "não calculado: parado").
-5. **Nível de inferência:** N jornadas confirmadas por fala do cliente, M a confirmar, K lacunas.
+5. **Segurança do dimensionamento:** score, margem sugerida e se recomenda reunião extra (linha do script). **Nível de inferência:** N jornadas confirmadas por fala do cliente, M a confirmar, K lacunas.
 6. **Inventário de jornadas**, uma linha cada, com a reunião que a sustenta.
 7. **Caminho do markdown** gerado.
 8. **Perguntas para o cliente** (via gerente): `Assunto | O que não ficou claro | Pergunta | O que assumimos por enquanto`, ou "Sem perguntas".
 9. **Os 2 ou 3 pontos de atenção mais graves** e uma linha dizendo que os pesos não foram calibrados para a CCE.
 10. **Se gerou protótipo:** dizer só o que o revisor confirmou (`REVISOR: aprovado`, número de cliques, perfis e telas). Se o revisor não rodou (sem navegador), dizer que **não foi testado clicando**. Nunca "conferi e não há erros" sem isso; o que é ilustrativo (marca provisória, fotos, dados) em uma linha.
-11. **Próximos passos** (bloco do script) e a pergunta "O que você quer fazer agora?" (passo 8 do procedimento). É a última coisa da resposta.
+11. **Próximos passos** (bloco do script) e a pergunta "O que você quer fazer agora?" (passo 9 do procedimento). É a última coisa da resposta.
 
 **Perguntas ao cliente: o que vale perguntar.**
 - Antes de perguntar, procurar na transcrição: **não perguntar o que o cliente já respondeu**. Se a resposta foi parcial, citar o que ele disse e perguntar só o que falta (ex.: ele aceita SMS ou e-mail no começo; falta saber se WhatsApp é obrigatório).

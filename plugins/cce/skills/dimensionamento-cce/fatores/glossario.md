@@ -6,9 +6,9 @@ Definição única de cada termo usado nos arquivos F0 a F6. Se outro arquivo da
 
 ## Estrutura do produto
 
-**Calls** — As transcrições na íntegra da **reunião de diagnóstico** (primeira: dor, contexto, ideia do produto) e, se houver, da **reunião de aprofundamento ou de proposta** (segunda: escopo validado, condições). São a entrada padrão da skill (`leitura-transcricoes.md`). No JSON, `lacunas_transcricao` é a lista de fatores que as reuniões deixaram sem resposta.
+**Calls** — As transcrições na íntegra da **reunião de diagnóstico** (primeira: dor, contexto, ideia do produto) e, se houver, da **reunião de apresentação do protótipo ou de proposta** (segunda: escopo validado, condições). São a entrada padrão da skill (`leitura-transcricoes.md`). No JSON, `lacunas_transcricao` é a lista de fatores que as reuniões deixaram sem resposta.
 
-**Prioridade dos insumos** — Ordem em que a skill lê e desempata os insumos: **1° reunião de aprofundamento, 2° documento do cliente, 3° reunião de diagnóstico**. Segue o refinamento do processo comercial (diagnóstico → aprofundamento): em divergência, vale o insumo de maior prioridade (`leitura-transcricoes.md`, Passo 1).
+**Prioridade dos insumos** — Ordem em que a skill lê e desempata os insumos: **1° reunião de apresentação do protótipo, 2° documento do cliente, 3° reunião de diagnóstico**. Segue o refinamento do processo comercial (diagnóstico → apresentação do protótipo): em divergência, vale o insumo de maior prioridade (`leitura-transcricoes.md`, Passo 1).
 
 **Confirmado** — O que o cliente descreveu como parte do produto, ou o que o gerente propôs e o cliente aceitou com uma resposta àquela proposta ("sim", "é isso mesmo"). Hesitação ("não sei se precisa", "talvez") e silêncio não são confirmação.
 
@@ -77,7 +77,7 @@ Uma tela solta não é fluxo. (🔎 Proposta: os limites 8 e "parte pequena" pre
 
 **Lacuna** — Fator que as calls não respondem. Entra na conta com o valor mais pesado e volta para o gerente como pergunta.
 
-**Citação** — Trecho literal da transcrição, com a call (reunião de diagnóstico ou reunião de aprofundamento), a data e o minuto (ou o falante, se a transcrição não tem horário), que justifica a linha escolhida. Um documento do cliente também é citação para mapear jornadas, mas não para escolher a linha leve de um fator que é decisão do cliente (login, lojas, pagamento, multitenancy). Com mais de uma fonte, cita-se a de maior prioridade. O resumo e as *Próximas etapas* gerados pela ferramenta de notas não são citação.
+**Citação** — Trecho literal da transcrição, com a call (reunião de diagnóstico ou reunião de apresentação do protótipo), a data e o minuto (ou o falante, se a transcrição não tem horário), que justifica a linha escolhida. Um documento do cliente também é citação para mapear jornadas, mas não para escolher a linha leve de um fator que é decisão do cliente (login, lojas, pagamento, multitenancy). Com mais de uma fonte, cita-se a de maior prioridade. O resumo e as *Próximas etapas* gerados pela ferramenta de notas não são citação.
 
 ## Integrações e dados
 

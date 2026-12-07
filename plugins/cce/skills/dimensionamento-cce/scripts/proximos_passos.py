@@ -28,7 +28,7 @@ def rejeitado(motivo_sla=False):
     return ops[:4]
 
 
-def passos(d, status, tem_prototipo=False, cortes=False):
+def passos(d, status, tem_prototipo=False, cortes=False, seg=None):
     """Lista de opções (máx. 4), recomendada primeiro."""
     n = contar_perguntas(d)
     ops = []
@@ -46,6 +46,15 @@ def passos(d, status, tem_prototipo=False, cortes=False):
         ops.append({"id": "revisor", "rotulo": "Preparar o envio ao revisor de CCE", "detalhe": "Mensagem pronta para colar, com os pontos de atenção."})
     else:
         ops.append({"id": "proposta", "rotulo": "Levar para a proposta", "detalhe": "O markdown já alimenta a skill de proposta."})
+    if seg and seg.get("decisao") == "nova_reuniao":
+        for o in ops:
+            o.pop("recomendado", None)
+        pontas = "; ".join(x.split(":")[0] for x in seg["pontas_soltas"][:3])
+        ops.insert(0, {"id": "reuniao_extra", "rotulo": f"Marcar mais uma reunião de diagnóstico (segurança {seg['pontos']}/100)",
+                       "detalhe": f"Pontas soltas a fechar: {pontas}. Eu preparo as perguntas da reunião.", "recomendado": True})
+    if seg and seg.get("sugestao_pro") and len(ops) < 4:
+        ops.append({"id": "discovery_pro", "rotulo": "Considerar um discovery de validação com PRO (sugestão, a confirmar)",
+                    "detalhe": "Só se fizer sentido: validar se o público pagaria pela solução. Nunca é obrigatório."})
     if not any(o.get("recomendado") for o in ops):
         ops[0]["recomendado"] = True
     return ops[:4]
