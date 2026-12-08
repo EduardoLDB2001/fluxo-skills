@@ -8,6 +8,9 @@ Três materiais, todos gerados do mesmo JSON da proposta por `scripts/gerar_prev
 |---|---|---|
 | `[Roteiro Aprofundamento] {projeto}.md`: contextualização com as falas do cliente, percurso tela a tela com a pergunta de cada tela, pontos a confirmar, fechamento | Antes da reunião | `python3 -I scripts/gerar_previas.py roteiro proposta.json` |
 | `[Requisitos] {projeto}.md`: perfis, jornadas e dados, regras, integrações, segurança, requisitos não funcionais, suposições separadas dos fatos | Antes (para validar) e depois | `python3 -I scripts/gerar_previas.py requisitos proposta.json` |
+| `[Estrutura da proposta] {projeto}.md`: 13 slides do playbook ligados ao markdown, premissas do checklist e rota | Junto do protótipo | `python3 -I scripts/gerar_previas.py proposta proposta.json` |
+| `[Registro Pipefy] {projeto}.md` (opcional): os 7 campos do playbook | Depois do Diagnóstico | `python3 -I scripts/gerar_previas.py pipefy proposta.json` |
+| `[Calibração] {projeto}.md`: estimativa da skill × coordenador × real | Depois da entrega | `python3 -I scripts/gerar_previas.py calibracao proposta.json` |
 | `[Registro de mudanças] {projeto}.md`: antes × depois (faixa, semáforo e checklist, jornadas, regras, módulos, roadmap, perfis, telas) | Depois, com o JSON atualizado | `python3 -I scripts/gerar_previas.py mudancas antes.json depois.json` |
 
 ## Fluxo depois da reunião

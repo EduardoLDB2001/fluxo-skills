@@ -269,7 +269,7 @@ for tipo, nome in (("roteiro", "Roteiro Aprofundamento"), ("requisitos", "Requis
     confere(f"prévia {tipo}: marcada como prévia e sem termo de equipe nominal", "Prévia (v0" in txt and "Frank" not in txt and "Augusto" not in txt)
 rot = open(os.path.join(tmp20, "[Roteiro Aprofundamento] Rota Certa Auto Center.md"), encoding="utf8").read()
 confere("roteiro: falas literais do cliente, percurso e pedido de nova transcrição", "Eu não quero que ele baixe aplicativo" in rot and "## Percurso tela a tela" in rot and "nova transcrição" in rot and "{'objetivo'" not in rot)
-confere("roteiro: não fala de preço nem prazo para o cliente", "Não se fala de preço nem de prazo" in rot)
+confere("roteiro: preço e prazo só depois de validar o protótipo", "Preço e prazo só entram depois de o cliente validar o protótipo" in rot)
 req = open(os.path.join(tmp20, "[Requisitos] Rota Certa Auto Center.md"), encoding="utf8").read()
 confere("requisitos: suposições separadas e ferramentas de CCE a confirmar", "## Suposições da skill" in req and "a confirmar" in req)
 depois = copy.deepcopy(json.load(open(rota_json, encoding="utf8")))
@@ -292,6 +292,17 @@ pc2 = subprocess.run([sys.executable, "-I", os.path.join(RAIZ, "precificacao", "
 # porte pequeno, ponto médio: 43.700 × 1,075 = 46.977,5; × 0,9 = 42.280 bruto; × 0,95 = 40.166 líquido; payback 46.977,5 / 4.000 = 11,7 meses
 confere("precificação: desconto e taxa vêm só do JSON e o payback usa o valor do cliente", "R$ 40.166" in pc2.stdout and "11.7 meses" in pc2.stdout, pc2.stdout + pc2.stderr)
 confere("precificação: desconto sem gatilho gera aviso", "sem gatilho" in pc2.stdout)
+
+for tipo, nome, achar in (("proposta", "Estrutura da proposta", ["Capa e agenda", "Investimento", "13"]), ("pipefy", "Registro Pipefy", ["Dor principal", "Links"]), ("calibracao", "Calibração", ["Skill (otimista"])):
+    pr = previa(tipo, rota_json)
+    arq = os.path.join(tmp20, f"[{nome}] Rota Certa Auto Center.md")
+    txt = open(arq, encoding="utf8").read() if os.path.exists(arq) else ""
+    confere(f"prévia {tipo}: gerada com o conteúdo esperado", pr.returncode == 0 and all(x in txt for x in achar[:2]) and "Frank" not in txt, pr.stderr)
+confere("roteiro: ramificação cliente gostou × não gostou e sem desconto", "Se o cliente gostou do protótipo" in rot and "Se o cliente não gostou" in rot and "nunca se oferece desconto" in rot)
+pp = open(os.path.join(tmp20, "[Estrutura da proposta] Rota Certa Auto Center.md"), encoding="utf8").read()
+confere("proposta: 13 slides e regras do playbook", pp.count("\n| ") >= 14 and "Nenhuma proposta sai sem a revisão do coordenador" in pp and "Rota sugerida (provisória)" in pp)
+pi = open(os.path.join(tmp20, "[Registro Pipefy] Rota Certa Auto Center.md"), encoding="utf8").read()
+confere("pipefy: dor com aspas e campo sem fonte fica [aberto]", "“Eu não quero que ele baixe aplicativo" in pi or "[aberto" in pi)
 
 print("\n" + ("Tudo certo." if not falhas else f"{len(falhas)} falha(s): {falhas}"))
 sys.exit(1 if falhas else 0)

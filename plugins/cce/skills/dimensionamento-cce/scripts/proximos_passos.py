@@ -39,7 +39,7 @@ def passos(d, status, tem_prototipo=False, cortes=False, seg=None):
         if tem_prototipo:
             ops.append({"id": "revisar_proto", "rotulo": "Revisar o protótipo", "detalhe": "Ajustar telas, textos e a camada Como funciona."})
         else:
-            ops.append({"id": "prototipo", "rotulo": "Gerar o protótipo", "detalhe": "Preciso do site ou do PDF de marca do cliente; sem isso sai na paleta neutra."})
+            ops.append({"id": "prototipo", "rotulo": "Gerar o protótipo", "detalhe": "Preciso do site ou do PDF de marca do cliente; sem isso sai na paleta neutra. A estrutura da proposta sai junto."})
     if cortes:
         ops.append({"id": "cortes", "rotulo": "Ajustar o escopo com os cortes", "detalhe": "Ver quanto prazo cada corte economiza e recalcular."})
     if status in ("atencao", "parado"):
@@ -57,7 +57,7 @@ def passos(d, status, tem_prototipo=False, cortes=False, seg=None):
             if o["id"] in ("prototipo", "proposta"):
                 o["detalhe"] += " O protótipo e a estrutura da proposta saem juntos: se o cliente gostar do protótipo, a proposta já está pronta."
     if seg and seg.get("decisao") == "encerrar_porta_aberta":
-        ops.insert(0, {"id": "encerrar", "rotulo": "Encerrar de forma consultiva, com a porta aberta", "detalhe": "Eu escrevo a mensagem e o motivo para registrar no Pipefy.", "recomendado": True})
+        ops.insert(0, {"id": "encerrar", "rotulo": "Encerrar de forma consultiva, com a porta aberta", "detalhe": "Eu escrevo a mensagem e o motivo; o registro no Pipefy é opcional e eu preencho os 7 campos.", "recomendado": True})
         for o in ops[1:]:
             o.pop("recomendado", None)
     if seg and seg.get("sugestao_pro") and len(ops) < 4:

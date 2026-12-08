@@ -10,6 +10,7 @@ Rede fictícia de 3 lavanderias de bairro. Hipótese principal: agendamento e re
 ## Hipóteses de gargalo
 1. Pedidos se perdem entre atendentes porque tudo passa por uma conversa só → pedido atrasado e reclamação → confirmar quantos pedidos por semana e como acompanham o status. [hipótese]
 2. Cobrança de entrega feita à mão → erro de valor → confirmar quem fecha o caixa. [hipótese]
+3. Sem registro do que cada cliente costuma pedir → atendimento repetitivo → confirmar se há cadastro de clientes. [hipótese]
 
 ## Cases e referências
 - Biblioteca de cases da Fluxo não consultada [hipótese] (fonte: não acessada; [aberto])
@@ -25,7 +26,7 @@ Rede fictícia de 3 lavanderias de bairro. Hipótese principal: agendamento e re
 - Orçamento: "Existe verba separada para isso?"
 
 ## Roteiro da reunião
-1. Abertura e contexto (5 min). 2. Rotina atual e problema (15 min). 3. Impacto e prioridade (10 min). 4. Decisores e orçamento (10 min). 5. Recapitulação nas palavras do cliente e próximos passos (10 min).
+1. Abertura: apresentação, participantes e aviso de gravação com concordância (0 a 5 min). 2. Pitch da Fluxo (5 a 7). 3. Contexto da empresa (7 a 11). 4. Cenário e desafio do início ao fim (11 a 21). 5. Indicadores (21 a 25). 6. Impactos em número (25 a 30). 7. Prioridade e evento crítico (30 a 33). 8. Requisitos: regras, perfis, sistemas (33 a 39). 9. Proposta de valor com um case da Fluxo (39 a 41). 10. Decisão e investimento (41 a 43). 11. Recapitulação nas palavras do cliente, marcar o Aprofundamento e convidar os decisores (43 a 45).
 
 ## O que não foi possível acessar
 Biblioteca de cases da Fluxo; ficha de pré-qualificação do lead.

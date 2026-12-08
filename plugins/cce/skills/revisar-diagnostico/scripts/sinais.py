@@ -94,7 +94,7 @@ def analisar(falas, fluxo, modo="diagnostico"):
     alertas = []
     if r["fala_cliente_pct"] < 50: alertas.append(f"o cliente falou só {r['fala_cliente_pct']}% das palavras (referência provisória: ≥ 50%)")
     if perguntas and abertas < len(perguntas) / 3: alertas.append("poucas perguntas abertas (provisório: ≥ 1 em cada 3)")
-    if promessas and modo == "diagnostico": alertas.append("houve menção a preço ou prazo antes do dimensionamento")
+    if promessas and modo == "diagnostico": alertas.append("houve menção a preço ou prazo: conferir se foi só uma faixa de projetos semelhantes (permitida no playbook) e nunca preço fechado")
     if not recaps: alertas.append("sem recapitulação nas palavras do cliente")
     if not proximos: alertas.append("sem próximos passos combinados")
     faltam = [k for k, v in r["cobertura"].items() if not v["tratado_pelo_cliente"]]

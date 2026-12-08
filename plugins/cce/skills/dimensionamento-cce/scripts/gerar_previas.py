@@ -3,6 +3,9 @@
   roteiro     [Roteiro Aprofundamento] {projeto}.md
   requisitos  [Requisitos] {projeto}.md
   mudancas    [Registro de mudanças] {projeto}.md   (compara dois JSONs: antes e depois da reunião)
+  proposta    [Estrutura da proposta] {projeto}.md  (13 slides do playbook ligados ao markdown; nasce junto do protótipo)
+  pipefy      [Registro Pipefy] {projeto}.md        (opcional: os 7 campos do playbook)
+  calibracao  [Calibração] {projeto}.md             (estimativa da skill × coordenador × real)
 
 Uso:
   python3 gerar_previas.py roteiro proposta.json [--saida PASTA]
@@ -35,10 +38,12 @@ def carregar(p): return json.load(open(p, encoding="utf8"))
 def roteiro(d):
     q = d.get("qualificacao") or {}
     av = qualificacao.avaliar(d) if qualificacao.preenchida(d) else None
+    ent_ = (d.get("dimensionamento") or {}).get("entrada")
+    av_adv = avanco.calcular(d, ent_, c.calcular(ent_), "atencao", None, c.LACUNAS_TRANSCRICAO) if av and ent_ else None
     telas = (d.get("prototipo_briefing") or {}).get("telas") or []
     o = [f"# Roteiro do aprofundamento — {d['projeto']}", "", AVISO, "",
          "## Objetivo da reunião",
-         "Mostrar o protótipo tela a tela, confirmar com o cliente que os fluxos representam o que ele precisa, fechar os requisitos técnicos que ainda são suposição e combinar a atualização do dimensionamento antes da proposta. Não se fala de preço nem de prazo nesta reunião.", "",
+         "Mostrar o protótipo tela a tela, confirmar com o cliente que os fluxos representam o que ele precisa, fechar os requisitos técnicos que ainda são suposição e decidir o caminho: se o cliente gostar do protótipo, apresentar a proposta que já está pronta; se não, ajustar o protótipo e a proposta. Preço e prazo só entram depois de o cliente validar o protótipo; nunca se oferece desconto nesta reunião.", "",
          "## Antes da reunião",
          "- Abrir o protótipo e percorrer cada tela uma vez (`revisar_prototipo.py` já confere os cliques).",
          "- Confirmar quem do lado do cliente estará na sala; quem decide precisa ver o protótipo (ver ficha).",
@@ -78,9 +83,19 @@ def roteiro(d):
     o += [f"- {m['nome']}: {'; '.join(m['detalhe'])}" for m in d.get("modulos_criticos") or []] or ["- Nenhum módulo crítico no JSON."]
     o += ["", "## Fechamento",
           "1. Recapitular com as palavras do cliente: o que foi validado, o que mudou, o que ficou em aberto.",
-          "2. Combinar o retorno: o cliente confirma por escrito os pontos em aberto.",
-          "3. Pedir a nova transcrição ou as notas desta reunião para atualizar o dimensionamento e o protótipo (prévia `mudancas`).",
-          "", "## Depois da reunião", "Rodar o dimensionamento de novo com o material novo e gerar o registro de mudanças (antes × depois)."]
+          "2. Perguntar de forma direta: “O protótipo representa o que você precisa?”",
+          "", "### Se o cliente gostou do protótipo",
+          "- Apresentar a proposta que já foi gerada junto do protótipo (estrutura em `[Estrutura da proposta]`). Antes, conferir [inferido, a validar com a liderança comercial]:",
+          "  - a proposta foi revisada pelo coordenador (nenhuma proposta sai sem revisão);",
+          "  - o decisor está na sala (sem decisor na reunião, não apresentar preço: marcar uma conversa com ele);",
+          "  - a rota está definida pelo gerente com o coordenador (A, ou B com buffer no cronograma; em C, a proposta é de Análise de Requisitos);",
+          "  - qualificação com 4 ou 5 verdes."]
+    if av_adv:
+        o.append(f"  - situação hoje: {av_adv['verdes']} verde(s), {len(av_adv['vermelhos'])} vermelho(s); rota sugerida {av_adv['rota']['codigo']} (provisória).")
+    o += ["", "### Se o cliente não gostou ou pediu mudanças",
+          "- Anotar o que mudaria, sem discutir preço. Pedir a nova transcrição ou as notas, ajustar o protótipo e a proposta (prévia `mudancas`) e marcar a segunda rodada.",
+          "", "### Depois da reunião",
+          "Rodar o dimensionamento de novo com o material novo, gerar o registro de mudanças (antes × depois) e, se houve venda, registrar a calibração (estimativa × real)."]
     return "\n".join(o) + "\n"
 
 
@@ -111,6 +126,73 @@ def requisitos(d):
     sup = (d.get("dimensionamento") or {}).get("suposicoes") or []
     o += ["", "## Suposições da skill (não são fatos do cliente)"] + ([f"- {_t(x)}" for x in sup] or ["- Nenhuma."])
     o += ["", "## A validar no aprofundamento"] + [f"- {_t(x)}" for x in (d.get("pontos_abertos") or []) + (d.get("duvidas_revisor") or [])]
+    return "\n".join(o) + "\n"
+
+
+SLIDES = [  # estrutura de proposta do playbook comercial de CCE (13 slides) -> onde cada slide encontra seu conteúdo no markdown
+    ("Capa e agenda", "nome do projeto e do cliente (cabeçalho)"),
+    ("Situação e desafios", "problema e indicadores da ficha de qualificação"),
+    ("Voz do cliente", "falas do cliente da ficha (literais, com quem falou)"),
+    ("Solução e visão geral", "visão geral e jornadas confirmadas"),
+    ("Funcionalidades por fase (V1 e V2)", "roadmap e cronograma sprint a sprint"),
+    ("Impacto e retorno", "impacto em números dito pelo cliente (sem prometer retorno)"),
+    ("Cronograma", "faixa e cronograma sprint a sprint"),
+    ("Metodologia", "sprints, entregas e revisões (texto padrão de CCE)"),
+    ("Garantias", "garantia de 90 dias, escrita na proposta; não se aplica se o deploy ficar com o cliente"),
+    ("Arquitetura e equipe", "stack provisória e equipe só por cargo e quantidade"),
+    ("Quem somos e cases", "cases da Fluxo [aberto: biblioteca de cases ainda não existe]"),
+    ("Investimento", "preço da seção Precificação: provável como base e conservador como teto; condições de pagamento [aberto]"),
+    ("Próximos passos", "assinatura, imersão e data de início"),
+]
+
+
+def estrutura_proposta(d):
+    ent = (d.get("dimensionamento") or {}).get("entrada")
+    r = c.calcular(ent)
+    av = avanco.calcular(d, ent, r, "atencao", None, c.LACUNAS_TRANSCRICAO) if qualificacao.preenchida(d) else None
+    o = [f"# Estrutura da proposta — {d['projeto']}", "", AVISO,
+         "Treze slides do playbook comercial de CCE, cada um ligado ao trecho do `[Dimensionamento CCE]` que o alimenta. A proposta nasce **junto do protótipo**: se o cliente gostar, ela já está pronta; se não, ajusta. Anexos (requisitos, cronograma detalhado) seguem em PDF.", "",
+         "| # | Slide | De onde vem |", "|---|---|---|"]
+    o += [f"| {i} | {n} | {f} |" for i, (n, f) in enumerate(SLIDES, 1)]
+    o += ["", "## Regras do playbook para esta proposta",
+          "- Nenhuma proposta sai sem a revisão do coordenador; o decisor precisa estar na reunião.",
+          "- Preço provável é a base e o conservador é o teto. Nenhum desconto no Aprofundamento; desconto só com gatilho (à vista, assinatura até uma data, escopo reduzido).",
+          "- Parcelas dentro do prazo do projeto. A garantia de 3 meses é praticada e precisa estar escrita."]
+    if av:
+        o += ["", "## Premissas a escrever (checklist técnico)"] + ([f"- {x}" for x in av["premissas"]] or ["- Nenhuma: todos os temas confirmados."])
+        o += ["", f"## Rota sugerida (provisória): {av['rota']['codigo']} — {av['rota']['nome']}", av["rota"]["descricao"], f"_{av['rota']['aviso']}_"]
+    return "\n".join(o) + "\n"
+
+
+def registro_pipefy(d):
+    q = d.get("qualificacao") or {}
+    imp = q.get("impacto") or {}
+    pr = q.get("prioridade") or {}
+    falas = qualificacao.falas_cliente(d) if qualificacao.preenchida(d) else []
+    dor = f"“{falas[0]['fala']}” — {falas[0].get('quem') or 'cliente'}" if falas else "[aberto] sem fala literal do cliente"
+    pessoas = "; ".join(f"{x.get('nome_ou_cargo')} ({x.get('papel')})" for x in q.get("decisores") or []) or "[aberto]"
+    o = [f"# Registro Pipefy (opcional) — {d['projeto']}", "", AVISO,
+         "Os sete campos do playbook, prontos para copiar. Campo sem fonte no JSON fica **[aberto]**; nada é inventado.", "",
+         f"1. **Dor principal (entre aspas) e tipo:** {dor}",
+         f"2. **Indicador e impacto:** {_t(imp.get('descricao') or '[aberto]')}" + (f" · {imp['valor_mensal_reais']} por mês ({imp.get('origem', '')})" if imp.get("valor_mensal_reais") else ""),
+         f"3. **Evento crítico:** {_t(pr.get('evento_critico') or '[aberto]')}" + (f" · prazo desejado: {_t(pr['prazo_desejado'])}" if pr.get("prazo_desejado") else ""),
+         f"4. **Pessoas:** {pessoas}",
+         f"5. **Investimento:** {_t((q.get('orcamento') or {}).get('faixa_declarada') or (q.get('orcamento') or {}).get('existe') or '[aberto]')}",
+         "6. **Próximo passo:** [aberto: definir com o gerente]",
+         "7. **Links:** transcrições e protótipo [aberto: colar os links]"]
+    return "\n".join(o) + "\n"
+
+
+def calibracao(d, real=None):
+    ent = (d.get("dimensionamento") or {}).get("entrada")
+    r = c.calcular(ent)
+    o = [f"# Calibração (estimativa × real) — {d['projeto']}", "", AVISO,
+         "Serve para ajustar os pesos da régua com o tempo. Preencher depois da entrega.", "",
+         "| Fonte | Semanas |", "|---|---|",
+         f"| Skill (otimista / provável / conservador) | {_fmt_semanas(r)} |",
+         "| Coordenador (estimativa dele) | [aberto: preencher] |",
+         f"| Real (entregue) | {real if real is not None else '[aberto: preencher]'} |",
+         "", "Notas do gerente sobre o que a skill errou ou acertou: [aberto]"]
     return "\n".join(o) + "\n"
 
 
@@ -156,7 +238,7 @@ def mudancas(a, b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("tipo", choices=["roteiro", "requisitos", "mudancas"])
+    ap.add_argument("tipo", choices=["roteiro", "requisitos", "mudancas", "proposta", "pipefy", "calibracao"])
     ap.add_argument("arquivos", nargs="+")
     ap.add_argument("--saida", default=".")
     a = ap.parse_args()
@@ -164,6 +246,12 @@ def main():
     if a.tipo == "mudancas":
         if len(a.arquivos) != 2: sys.exit("mudancas pede dois JSONs: antes e depois")
         texto, rot, base = mudancas(d, carregar(a.arquivos[1])), "Registro de mudanças", carregar(a.arquivos[1])["projeto"]
+    elif a.tipo == "proposta":
+        texto, rot, base = estrutura_proposta(d), "Estrutura da proposta", d["projeto"]
+    elif a.tipo == "pipefy":
+        texto, rot, base = registro_pipefy(d), "Registro Pipefy", d["projeto"]
+    elif a.tipo == "calibracao":
+        texto, rot, base = calibracao(d), "Calibração", d["projeto"]
     elif a.tipo == "roteiro":
         texto, rot, base = roteiro(d), "Roteiro Aprofundamento", d["projeto"]
     else:
