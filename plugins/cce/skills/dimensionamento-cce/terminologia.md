@@ -4,8 +4,8 @@ Linguagem única para tudo que a skill escreve: markdown, chat, protótipo e rot
 
 | Dizemos | Significa | Não usar |
 |---|---|---|
-| **Diagnóstico** | A primeira reunião com o cliente: entender o problema, o impacto, a prioridade, quem decide e o orçamento | "reunião de aprofundamento" para esta reunião |
-| **Apresentação de Protótipo** | A reunião seguinte: mostrar o protótipo tela a tela, validar fluxos, requisitos e escopo antes da proposta | "aprofundamento" (nome antigo) |
+| **Diagnóstico** | A primeira reunião com o cliente: entender o problema, o impacto, a prioridade, quem decide e o orçamento | "reunião de aprofundamento" para esta primeira reunião |
+| **Aprofundamento** | A reunião seguinte ao Diagnóstico: mostrar o protótipo tela a tela, validar fluxos, requisitos e escopo V1 e V2 antes da proposta (nome usado no playbook comercial entregue à Fluxo) | "apresentação de protótipo", "AT" |
 | **Proposta** / reunião de proposta | Apresentação do escopo, prazo e condições comerciais | — |
 | **Gerente comercial** | Quem conduz o Diagnóstico e usa a skill | cargos de outras empresas |
 | **Gerente de projeto** | Quem conduz o projeto depois de fechado | — |

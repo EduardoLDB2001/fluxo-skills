@@ -10,7 +10,7 @@ Regras gerais para transformar o que o gerente levantou em uma faixa de semanas.
 
 ## Regras de uso (ler antes de dimensionar)
 
-1. **Não inventar fator.** Cada fator tem uma pergunta de sim ou não e o lugar onde ler a resposta (`fatores/`). A linha mais leve só entra com a citação da call (reunião de diagnóstico ou reunião de apresentação do protótipo, com o minuto) que a justifica. Sem citação, vale a linha **mais pesada**, registrada em *Suposições* e, se for o caso, como lacuna para o gerente. Uma empresa júnior erra muito mais para menos do que para mais.
+1. **Não inventar fator.** Cada fator tem uma pergunta de sim ou não e o lugar onde ler a resposta (`fatores/`). A linha mais leve só entra com a citação da call (reunião de diagnóstico ou reunião de aprofundamento, com o minuto) que a justifica. Sem citação, vale a linha **mais pesada**, registrada em *Suposições* e, se for o caso, como lacuna para o gerente. Uma empresa júnior erra muito mais para menos do que para mais.
 2. **Toda linha tem três valores: mínimo / central / máximo.** O mínimo é o cenário "tudo dá certo", o central é o que costuma acontecer em CCE e o máximo é "os riscos aparecem".
 3. **F0 primeiro, depois somar fase a fase, na ordem F1 a F6.** O F0 não soma semanas: rejeita o projeto ou para para o revisor de CCE. As fases são sequenciais na régua, mesmo quando na prática se sobrepõem um pouco. A sobreposição é a folga natural do time.
 4. **Rodar o script para fechar a conta.** Não somar de cabeça.
@@ -98,7 +98,7 @@ Rodando a régua sobre os projetos reais (detalhes em `exemplos/`):
 | Projeto E | — | — | — | 34 | Em execução | Sem ficha técnica; não calibrado |
 | Projeto F | — | — | — | 38 (+3 off) | Em execução | Sem ficha técnica; não calibrado |
 | Projeto I | 11 | 15 → **16** | 20 | ~14 (estimado pelo valor do contrato, a confirmar) | Em execução; realizado não medido | ⚠️ Antes de 23/11/2026 a régua dava 19 (vender 20): jornadas pequenas como fluxo comum. Com o fluxo simples, +14% sobre o vendido estimado. Conferir no fim (decide o D6) |
-| Projeto H | 10 | 13 → **14** | 20 | Em negociação (gerente falou "2 a 3 meses" na reunião de apresentação do protótipo) | Primeiro dimensionado pelas transcrições | ⚠️ "2 meses" fica abaixo do piso; "3 meses" bate com a venda sem as lacunas (12). Conferir no fim |
+| Projeto H | 10 | 13 → **14** | 20 | Em negociação (gerente falou "2 a 3 meses" na reunião de aprofundamento) | Primeiro dimensionado pelas transcrições | ⚠️ "2 meses" fica abaixo do piso; "3 meses" bate com a venda sem as lacunas (12). Conferir no fim |
 
 Leituras:
 - **Projetos pequenos e médios (até ~20 semanas):** a régua acerta ou fica um pouco acima. É intencional que erre para cima.

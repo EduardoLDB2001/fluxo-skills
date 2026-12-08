@@ -1,14 +1,22 @@
 # Alterações
 
+## 2026-12-08.1 (semáforo de qualificação, rota A/B/C, checklist técnico, preço por semana)
+- **Semáforo de qualificação** no lugar do score 0 a 100: cada critério da ficha é verde, amarelo ou vermelho ("não discutido" é amarelo). Regra: 4 ou 5 verdes sem vermelho avançam; vermelho em Decisão ou Investimento pede mais uma conversa curta; 2 ou mais vermelhos encerram com a porta aberta. Casos não cobertos viram "mais uma conversa" com aviso.
+- **Rota A, B ou C** sugerida (provisória; decisão final do gerente com o coordenador) e **checklist técnico de 10 temas** pré-preenchido; tema em aberto vira premissa da proposta. Novos campos opcionais na ficha e `checklist_tecnico` no JSON.
+- **Preço por semana:** R$ 2.300 na semana cheia (desenvolvimento) e R$ 1.150 na tranquila (imersão, setup, teste, deploy, publicação); sem hora, markup nem buffer. **Margem por porte do cliente** (`cabecalho.porte_cliente`): pequeno 5 a 10%, médio 10 a 15%, grande até 20%. Sem porte, só o preço-base e o pedido do porte.
+- **Condições de pagamento:** avisos do playbook (parcelas dentro do prazo, desconto só com gatilho); `--porte` e `--ponto` no lugar de `--margem`.
+- **Contrato do markdown v2** (seções novas e renomeadas); `validar_md.py` e `contrato-md.md` atualizados.
+- Segundo encontro renomeado para **Aprofundamento** em toda a skill. Stack provisória: React, Nest e PostgreSQL.
+- Removidos `seguranca.py` e `seguranca.json`. Corrigido o teste de bordas: as seções 19 e 20 estavam depois de um `sys.exit` e não rodavam.
+
 ## 2026-12-07.1 (qualificação, segurança do dimensionamento, contrato do markdown e prévias)
 - **Ficha de qualificação** (`qualificacao` no JSON): problema, impacto em números, prioridade e evento crítico, decisores e orçamento, cada um claro, parcial ou não discutido, com as falas literais do cliente. Aparece no markdown e vira perguntas para a próxima reunião.
 - **Score de segurança do dimensionamento** (0 a 100; pesos, faixas e margens **provisórios** em `scripts/seguranca.json`): sugere margem de prazo e de preço, indica reunião extra de diagnóstico e dá a **decisão de avanço** (protótipo, nova reunião, completar a ficha, revisor). Nunca muda a faixa da régua nem aplica a margem sozinho.
 - **Sugestão de discovery com PRO (a confirmar)** só para produto de inovação sem demanda validada; opcional, nunca imposição.
 - **Contrato do markdown v1** (`contrato-md.md`, `scripts/validar_md.py`, marca no rodapé) e convenção de nomes de arquivo.
-- `terminologia.md`: Diagnóstico, Apresentação de Protótipo, gerente comercial e demais termos de CCE e Fluxo.
+- `terminologia.md`: Diagnóstico, Aprofundamento, gerente comercial e demais termos de CCE e Fluxo.
 - **Higiene de confidencialidade** (`scripts/higiene.py`, termos e trechos conferidos por hash; roda nos testes).
-- Nome da reunião "aprofundamento" trocado por **Apresentação de Protótipo** em toda a skill.
-- **Prévias** (`previa-apresentacao-prototipo.md`, `scripts/gerar_previas.py`): roteiro da Apresentação de Protótipo, requisitos técnicos e registro de mudanças antes × depois.
+- **Prévias** (`previa-aprofundamento.md`, `scripts/gerar_previas.py`): roteiro do Aprofundamento, requisitos técnicos e registro de mudanças antes × depois.
 - **Sub-skill `precificacao/`** (prévia): condições de pagamento e payback, com valores de exemplo marcados como [aberto].
 - Revisor de protótipo estável: corrigida a corrida entre o clique e a navegação atrasada (`ds.js`).
 - Novas skills irmãs no plugin: `preparar-diagnostico` e `revisar-diagnostico`.

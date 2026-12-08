@@ -1,17 +1,17 @@
 ---
 name: dimensionamento-cce
-description: Dimensiona projetos de software de CCE (Fluxo) — sites, webapps, PWAs, apps e painéis — a partir da transcrição da reunião de diagnóstico, de documentos do cliente ou de uma explicação no chat. Devolve um markdown com faixa de semanas (otimista, provável, conservador), jornadas confirmadas, preço provisório, perguntas para o gerente e mensagem para o revisor de CCE, que alimenta a skill de proposta e o protótipo. Use quando pedirem para dimensionar, estimar prazo ou preço, "cabe em X semanas?", "isso é viável?", ou quando colarem a transcrição de uma reunião de diagnóstico ou de apresentação do protótipo com cliente de CCE.
+description: Dimensiona projetos de software de CCE (Fluxo) — sites, webapps, PWAs, apps e painéis — a partir da transcrição da reunião de diagnóstico, de documentos do cliente ou de uma explicação no chat. Devolve um markdown com faixa de semanas (otimista, provável, conservador), jornadas confirmadas, preço provisório, perguntas para o gerente e mensagem para o revisor de CCE, que alimenta a skill de proposta e o protótipo. Use quando pedirem para dimensionar, estimar prazo ou preço, "cabe em X semanas?", "isso é viável?", ou quando colarem a transcrição de uma reunião de diagnóstico ou de aprofundamento com cliente de CCE.
 ---
 
 # Skill de Dimensionamento — CCE (Fluxo)
 
-**Versão desta skill: `2026-12-07.1`** (v0; alterações em `CHANGELOG.md`).
+**Versão desta skill: `2026-12-08.1`** (v0; alterações em `CHANGELOG.md`).
 
-Transforma a **reunião de diagnóstico** (e, se houver, a de apresentação do protótipo) numa **faixa de semanas** defensável, com as jornadas que o cliente confirmou, o que falta perguntar e o que o revisor de CCE precisa avaliar. O usuário é o **gerente** (comercial), que talvez não tenha formação técnica. O revisor de CCE sempre revisa antes de virar proposta.
+Transforma a **reunião de diagnóstico** (e, se houver, a de aprofundamento) numa **faixa de semanas** defensável, com as jornadas que o cliente confirmou, o que falta perguntar e o que o revisor de CCE precisa avaliar. O usuário é o **gerente** (comercial), que talvez não tenha formação técnica. O revisor de CCE sempre revisa antes de virar proposta.
 
 > **Estado da régua (leia antes de confiar nos números).** Os pesos em semanas e a estrutura de fatores são **pesos de partida, não calibrados para a CCE**. A reunião de 01/12/2026 decidiu que o dimensionamento reflete a capacidade de execução que a Artefato estima, a ser revisada pelo Frank e depois com a equipe (pedido de "mais gordura"), sem calibrar em projetos antigos. Toda saída diz isso. **[aberto]** pesos, composição de equipe e preço; stack padrão; design.
 
-**Onde fica no processo:** Diagnóstico → **esta skill** → markdown (contrato v1, `contrato-md.md`) → protótipo → Apresentação de Protótipo → atualização → proposta (skill de proposta) → reunião de proposta. Antes do Diagnóstico existe a skill `preparar-diagnostico`; depois dele, `revisar-diagnostico` (só para o usuário). A unidade é **semana/sprint**, não ponto. O alerta de funcionalidade acima de 13 pontos, que o Pimentel usa hoje, não existe aqui; o equivalente é jornada atípica ou de regra específica (F3).
+**Onde fica no processo:** Diagnóstico → **esta skill** → markdown (contrato v1, `contrato-md.md`) → protótipo → Aprofundamento → atualização → proposta (skill de proposta) → reunião de proposta. Antes do Diagnóstico existe a skill `preparar-diagnostico`; depois dele, `revisar-diagnostico` (só para o usuário). A unidade é **semana/sprint**, não ponto. O alerta de funcionalidade acima de 13 pontos, que o Pimentel usa hoje, não existe aqui; o equivalente é jornada atípica ou de regra específica (F3).
 
 ## Arquivos (ler sob demanda)
 
@@ -24,13 +24,13 @@ Transforma a **reunião de diagnóstico** (e, se houver, a de apresentação do 
 | `insumos-e-perguntas.md` | Quando **não** houver transcrição (o gerente explica no chat) e para o vocabulário negócio → técnico |
 | `regua-dimensionamento.md`, `regra-fronteira-e-faixa.md` | Faixa final, quando parar, desempate entre linhas, "O que cortar" |
 | `saida-proposta-md.md`, `contrato-md.md` | No fim: o contrato do JSON e do markdown de saída; `contrato-md.md` diz o que quem consome pode contar que existe |
-| `previa-apresentacao-prototipo.md`, `scripts/gerar_previas.py` | Se pedirem roteiro da Apresentação de Protótipo, requisitos técnicos ou a atualização depois da reunião (prévias v0) |
+| `previa-aprofundamento.md`, `scripts/gerar_previas.py` | Se pedirem roteiro do aprofundamento, requisitos técnicos ou a atualização depois da reunião (prévias v0) |
 | `precificacao/PRECIFICACAO.md`, `precificacao/condicoes_pagamento.py` | Se pedirem condições de pagamento ou payback (sub-skill, prévia; valores são exemplos) |
 | `terminologia.md` | Sempre que escrever para o usuário: termos de CCE e Fluxo (o teste de higiene barra o resto) |
 | `prototipo.md` | Quando pedirem o protótipo: branding, esquema de telas e protótipo navegável |
 | `scripts/calcular_faixa.py` | Sempre, para a conta (nunca somar de cabeça) |
 | `scripts/gerar_md.py`, `scripts/precificacao.json` | No fim: gera o markdown, o status e o preço |
-| `scripts/qualificacao.py`, `scripts/seguranca.py`, `scripts/seguranca.json` | Ficha de qualificação, score de segurança (pesos provisórios) e decisão de avanço |
+| `scripts/qualificacao.py`, `scripts/avanco.py`, `scripts/checklist.py` | Ficha de qualificação com semáforo, decisão de avanço, rota A/B/C (provisória) e checklist técnico de 10 temas |
 | `scripts/validar_md.py`, `scripts/higiene.py` | Conferir o contrato do markdown; conferir confidencialidade (termos e trechos) |
 | `scripts/gerar_prototipo.py`, `scripts/extrair_branding.py`, `scripts/revisar_prototipo.py` | Protótipo navegável em HTML, extração de branding e revisor que clica em tudo antes de entregar |
 | `exemplos/` | Casos de referência, só em semanas e como **teste de regressão**; não são projetos de CCE |
@@ -50,7 +50,7 @@ Transforma a **reunião de diagnóstico** (e, se houver, a de apresentação do 
    python scripts/gerar_md.py proposta.json --saida <pasta>
    ```
    Nenhum campo tem padrão: se faltar um, o script para e diz qual. **Nunca digitar semanas, status ou preço no JSON**: o script calcula e só deixa o status piorar. Sem Python, fazer a conta pelas tabelas de `fatores/` e dizer isso em *Observações*.
-5. **Segurança e decisão de avanço.** O script calcula o score de segurança, aponta as pontas soltas, sugere margem de prazo e preço e recomenda: avançar para o protótipo, fazer mais uma reunião de diagnóstico (score baixo ou problema e prioridade sem resposta) ou levar ao revisor. **Dizer ao gerente em uma frase**, copiando o número do script; nunca esconder a margem nem aplicá-la sozinho (o gerente decide). Em produto de inovação sem demanda validada, o script traz a sugestão (opcional) de um discovery de validação com PRO (a confirmar): é sugestão, nunca imposição.
+5. **Scorecard de qualificação, rota e checklist técnico.** O script pinta cada critério da ficha (problema, impacto, prioridade, decisão, investimento) de verde, amarelo ou vermelho ("não discutido" é amarelo; vermelho só com afirmação explícita do cliente) e aplica a regra do playbook comercial: 4 ou 5 verdes e nenhum vermelho avançam para o protótipo; vermelho em Decisão ou Investimento pede mais uma conversa curta; 2 ou mais vermelhos encerram com a porta aberta. Casos que o playbook não cobre viram "mais uma conversa" e o script avisa. Sugere a **rota A, B ou C** (provisória; a decisão final é do gerente com o coordenador, no fim do Aprofundamento) e pré-preenche o **checklist técnico** de 10 temas; tema sem resposta vira premissa escrita na proposta. **Dizer ao gerente em uma frase**, copiando a decisão do script; quem decide é o gerente. Em produto de inovação sem demanda validada, o script traz a sugestão (opcional) de um discovery de validação com PRO (a confirmar): é sugestão, nunca imposição.
 6. **Fronteira** se necessário (`regra-fronteira-e-faixa.md`) e **"O que cortar"** (sempre).
 7. **Protótipo**, se pedido (`prototipo.md`): antes de gerar, **pedir ao gerente a referência de branding do cliente** (link do site ou PDF). O protótipo é navegável, de alta fidelidade, com todas as features: escrever `prototipo_briefing.telas` com dados realistas (esquema em `prototipo.md`) antes de gerar.
 8. **Responder no chat** no formato abaixo; o detalhe está no markdown. **Todo número do chat (status, faixa, vender, preço) é copiado da saída do script**, nunca refeito à mão: o chat e o markdown não podem divergir.
@@ -61,12 +61,12 @@ Transforma a **reunião de diagnóstico** (e, se houver, a de apresentação do 
 - **Linguagem acessível no que o comercial lê** (corpo do markdown e resposta no chat); termo técnico só na mensagem ao revisor e no Anexo (`saida-proposta-md.md`).
 - **Ponto em aberto que muda escopo, prazo ou preço vira pergunta ao cliente**, em conversa simples, sem termo de contrato.
 - **Nunca inventar número nem fator.** Fator que as reuniões não respondem → lacuna, com o valor mais pesado na conta e em *Suposições*.
-- **Sempre marcar a origem**: `(origem: reunião de diagnóstico · 7:46 — "trecho")` (com horário) ou `(origem: reunião de diagnóstico · 18/11 · Leonardo — "trecho")` (sem horário), `(origem: reunião de apresentação do protótipo · …)`, `(origem: documento — nome, página)`, `(origem: lacuna)`, `(origem: gerente no chat)`, `(origem: suposição da skill)`. Nunca marcar como confirmado o que veio de suposição.
+- **Sempre marcar a origem**: `(origem: reunião de diagnóstico · 7:46 — "trecho")` (com horário) ou `(origem: reunião de diagnóstico · 18/11 · Leonardo — "trecho")` (sem horário), `(origem: reunião de aprofundamento · …)`, `(origem: documento — nome, página)`, `(origem: lacuna)`, `(origem: gerente no chat)`, `(origem: suposição da skill)`. Nunca marcar como confirmado o que veio de suposição.
 - **Só os fatores contam.** Nem faixa de portfólio, nem prazo pedido pelo cliente, nem o prazo ou preço que o gerente já falou.
 - **Restrição técnica → F0, não "+3 semanas".** Multitenancy com regra por tenant, integração sem API, feature sem referência e hardware viram 🚩.
 - **Escopo é o que o cliente confirmou.** O que a skill acha que falta vai para *Pontos de atenção* ("as reuniões não cobrem X"), não para a conta.
 - **Jornada acessória não pesa como jornada central** (fluxo simples só com as cinco respostas sim; `fatores/F3-desenvolvimento.md`). Na dúvida, fluxo comum.
-- **Não prometer stack.** A stack padrão de CCE está em definição; a proposta traz sempre como premissa a validar.
+- **Stack provisória: React, Nest e PostgreSQL** (decisão de Eduardo em 08/12/2026, a validar com o tech lead de CCE). Sempre como premissa a validar na imersão; não prometer fora disso.
 - **Semanas off e garantia de 90 dias** ficam fora da faixa e do preço.
 - **Dado do cliente fica fora de `exemplos/`.**
 - **Precedente = dado, não veredito.** Comparar só em semanas, fator por fator; a skill nunca diz que um projeto vendido ou terminado estava "escopado errado".
@@ -89,7 +89,7 @@ Público: um gerente ou assessor comercial que talvez nunca tenha programado. Se
 2. **Status**, uma linha: ✅ Pronto · ⚠️ Revisão do revisor de CCE (inclui preliminar e demanda pouco detalhada) · 🚩 Parado · 🚫 Rejeitado (nesse caso, o critério, a citação e o caminho do documento de rejeição).
 3. **Prazo em uma frase**, com o "+" quando uma lacuna mexe na venda (frase do script).
 4. **Faixa** otimista · provável · conservador; **preço provisório** (ou "não calculado: parado").
-5. **Segurança do dimensionamento:** score, margem sugerida e se recomenda reunião extra (linha do script). **Nível de inferência:** N jornadas confirmadas por fala do cliente, M a confirmar, K lacunas.
+5. **Scorecard de qualificação:** verdes, amarelos e vermelhos, se recomenda mais uma conversa e a rota sugerida (linha do script). **Nível de inferência:** N jornadas confirmadas por fala do cliente, M a confirmar, K lacunas.
 6. **Inventário de jornadas**, uma linha cada, com a reunião que a sustenta.
 7. **Caminho do markdown** gerado.
 8. **Perguntas para o cliente** (via gerente): `Assunto | O que não ficou claro | Pergunta | O que assumimos por enquanto`, ou "Sem perguntas".

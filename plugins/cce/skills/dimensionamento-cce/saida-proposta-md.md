@@ -8,7 +8,7 @@ O entregável é um **markdown** (`[Dimensionamento CCE] {projeto}.md`), gerado 
 |---|---|
 | Faixa e venda | `calcular_faixa.py` sobre `dimensionamento.entrada` |
 | Status | Calculado: parado (critério de parada no F0) > atenção (demanda pouco detalhada, menos de duas reuniões, lacuna que mexe na venda) > pronto. O JSON só pode **piorar** |
-| Preço | Só se o status não for parado. Das **fases** (semanas centrais × custo semanal da equipe × markup), em `scripts/precificacao.json`. Sem tipo de sprint digitado |
+| Preço | Só se o status não for parado. Das **fases** (semanas centrais × valor da semana, R$ 2.300 na cheia e R$ 1.150 na tranquila, mais a margem do porte do cliente: pequeno 5 a 10%, médio 10 a 15%, grande até 20%), em `scripts/precificacao.json`. Sem tipo de sprint digitado |
 | Arquivo | Nome seguro (barra e dois-pontos viram "-") |
 
 ## Chaves do JSON
@@ -31,12 +31,14 @@ Os números das seções são sequenciais e calculados pelo script (seção sem 
 | `cases` (lista padrão que o gerente edita) | 12 |
 | `pontos_abertos` (nunca vazio; item em texto, ou `{texto, muda_escopo, pergunta, provisorio}`) | Pontos em aberto. Item com `muda_escopo: true` vira linha na seção de perguntas automaticamente |
 | `perfil_projeto` (`gestao_interna` ou `inovacao`; opcional) | Define se a decisão de avanço traz a sugestão de discovery com PRO (só `inovacao` sem demanda validada) |
-| `qualificacao` (opcional; ver abaixo) | Ficha de qualificação, score de segurança e decisão de avanço |
+| `qualificacao` (opcional; ver abaixo) | Ficha de qualificação com semáforo, decisão de avanço e rota |
+| `cabecalho.porte_cliente` (`pequeno`, `medio`, `grande`) | Define a margem do preço; sem ele o preço sai só como base e o script pede o porte |
+| `checklist_tecnico` (opcional) | Por tema: `{status: confirmado\|citado\|aberto\|nao_se_aplica, nota, lacuna_pontual}`; sobrescreve o que o script deduz |
 | `dimensionamento.lacunas` (`[assunto, o que não ficou claro, pergunta, o que assumimos por enquanto]`) | Perguntas para o cliente (via gerente) |
 | `duvidas_revisor` (lista), `dimensionamento.atencao` | 15: mensagem para o revisor |
 | `dimensionamento` (`criterios`, `suposicoes`, `fronteira`, `imersao`, `observacoes`, `cortes`, `precedente`) | Anexo |
 
-`call` aceita "Diagnóstico" ou "Apresentação do protótipo" (qualquer texto é aceito).
+`call` aceita "Diagnóstico" ou "Aprofundamento" (qualquer texto é aceito).
 
 ## Ficha de qualificação (`qualificacao`)
 
@@ -55,7 +57,7 @@ Só o que o **cliente disse**, com a origem. Campo sem fala do cliente fica vazi
 }
 ```
 
-`tema` das falas: `dor`, `requisito`, `prioridade`, `impacto`, `decisao`. O script transforma isso em: situação de cada critério (claro, parcial ou não discutido), score de segurança (`scripts/seguranca.json`: pesos, faixas e margens provisórios), pontas soltas, perguntas para a reunião extra e decisão de avanço. O score nunca muda a faixa da régua.
+`tema` das falas: `dor`, `requisito`, `prioridade`, `impacto`, `decisao`. O script transforma isso em: situação de cada critério (claro, parcial ou não discutido), semáforo (verde, amarelo ou vermelho; "não discutido" é amarelo), pontas soltas, perguntas para a próxima conversa, decisão de avanço e rota A/B/C provisória. Campos opcionais que pintam vermelho só quando o cliente disse: `problema_nivel: so_curiosidade`, `impacto.irrelevante`, `decisores_desconhecidos`, `orcamento.existe: faixa_rejeitada`, `processo_definido: false`. `decisor_participa: true` e `orcamento.faixa_aceita` habilitam o verde em Decisão e Investimento. O semáforo nunca muda a faixa da régua nem o preço.
 
 ## Como preencher
 
@@ -81,5 +83,5 @@ Só o que o **cliente disse**, com a origem. Campo sem fala do cliente fica vazi
 - **Roadmap:** tudo que está na conta é *Prioritário*. *A confirmar* e *Futuro* nunca entram no cronograma.
 - **Pontos em aberto:** lacunas, documentos que o cliente ainda precisa mandar e toda dependência externa.
 - **Não inventar:** histórico, logs ou permissões que ninguém discutiu viram "não discutido nas reuniões".
-- **Stack:** sempre premissa a validar; a stack padrão de CCE está em definição.
+- **Stack:** React, Nest e PostgreSQL (provisória, decisão de 08/12/2026), sempre premissa a validar com o tech lead de CCE.
 - **Cases:** a skill traz a lista padrão e o gerente tira ou coloca (**[aberto]** onde vive a lista padrão).

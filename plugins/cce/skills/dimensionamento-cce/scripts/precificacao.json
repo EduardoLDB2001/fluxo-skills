@@ -1,16 +1,31 @@
 {
-  "_aviso": "PROVISÓRIO. Valores por hora, horas por dia e markup vêm da planilha da CCE (lida em 30/11/2026). A composição de equipe por fase e o buffer NÃO vêm de fonte: são suposição a validar (só cargo e quantidade, sem nomes). Design não está na conta (fator ainda não definido).",
+  "_aviso": "PROVISÓRIO. Desde 08/12/2026 o preço é por SEMANA, não por hora (decisão de Eduardo): R$ 2.300 por semana cheia (desenvolvimento) e R$ 1.150 por semana mais tranquila (imersão, setup, teste, deploy, publicação). A margem depende do porte do cliente (compliance): pequeno 5 a 10%, médio 10 a 15%, grande até 20%. [aberto] o mínimo da faixa 'grande' (15%) é suposição; critério de porte do cliente a definir; a composição de equipe é só de referência e não entra no preço (só cargo e quantidade, sem nomes).",
   "semanas_por_sprint": 1,
   "dias_uteis_por_semana": 5,
-  "papeis": {
-    "gerente": {
-      "valor_hora": 20,
-      "horas_dia": 1
-    },
-    "dev": {
-      "valor_hora": 15,
-      "horas_dia": 4
-    }
+  "valor_semana": {
+    "cheia": 2300,
+    "tranquila": 1150
+  },
+  "tipo_semana_por_fase": {
+    "imersao": "tranquila",
+    "desenvolvimento": "cheia",
+    "testes": "tranquila",
+    "deploy": "tranquila",
+    "publicacao": "tranquila"
+  },
+  "margem_por_porte": {
+    "pequeno": [
+      0.05,
+      0.1
+    ],
+    "medio": [
+      0.1,
+      0.15
+    ],
+    "grande": [
+      0.15,
+      0.2
+    ]
   },
   "composicao_por_fase": {
     "imersao": {
@@ -34,8 +49,6 @@
       "dev": 1
     }
   },
-  "markup": 0.4,
-  "buffer_percentual": 0,
   "referencia_mercado_fluxo": {
     "_fonte": "[confirmado] amostra de 7 documentos de CCE lidos em 16-17/11 (não representativa); revisar com o Frank",
     "reais_por_dia_util": [

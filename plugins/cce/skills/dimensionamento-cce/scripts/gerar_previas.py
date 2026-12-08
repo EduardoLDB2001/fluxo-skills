@@ -1,6 +1,6 @@
-"""PRÉVIAS (a validar): materiais da Apresentação de Protótipo, gerados do mesmo JSON da proposta.
+"""PRÉVIAS (a validar): materiais do aprofundamento, gerados do mesmo JSON da proposta.
 
-  roteiro     [Roteiro Apresentação de Protótipo] {projeto}.md
+  roteiro     [Roteiro Aprofundamento] {projeto}.md
   requisitos  [Requisitos] {projeto}.md
   mudancas    [Registro de mudanças] {projeto}.md   (compara dois JSONs: antes e depois da reunião)
 
@@ -17,7 +17,7 @@ import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calcular_faixa as c  # noqa: E402
 import qualificacao  # noqa: E402
-import seguranca  # noqa: E402
+import avanco  # noqa: E402
 from gerar_md import nome_arquivo  # noqa: E402
 
 AVISO = "> **Prévia (v0, a validar).** Gerada do mesmo JSON do dimensionamento. Nada aqui foi inventado; o que não está no JSON aparece como pergunta ou como [aberto]."
@@ -36,7 +36,7 @@ def roteiro(d):
     q = d.get("qualificacao") or {}
     av = qualificacao.avaliar(d) if qualificacao.preenchida(d) else None
     telas = (d.get("prototipo_briefing") or {}).get("telas") or []
-    o = [f"# Roteiro da Apresentação de Protótipo — {d['projeto']}", "", AVISO, "",
+    o = [f"# Roteiro do aprofundamento — {d['projeto']}", "", AVISO, "",
          "## Objetivo da reunião",
          "Mostrar o protótipo tela a tela, confirmar com o cliente que os fluxos representam o que ele precisa, fechar os requisitos técnicos que ainda são suposição e combinar a atualização do dimensionamento antes da proposta. Não se fala de preço nem de prazo nesta reunião.", "",
          "## Antes da reunião",
@@ -110,7 +110,7 @@ def requisitos(d):
           "- Desempenho, disponibilidade e backup: **[aberto]** (não discutidos no JSON)."]
     sup = (d.get("dimensionamento") or {}).get("suposicoes") or []
     o += ["", "## Suposições da skill (não são fatos do cliente)"] + ([f"- {_t(x)}" for x in sup] or ["- Nenhuma."])
-    o += ["", "## A validar na Apresentação de Protótipo"] + [f"- {_t(x)}" for x in (d.get("pontos_abertos") or []) + (d.get("duvidas_revisor") or [])]
+    o += ["", "## A validar no aprofundamento"] + [f"- {_t(x)}" for x in (d.get("pontos_abertos") or []) + (d.get("duvidas_revisor") or [])]
     return "\n".join(o) + "\n"
 
 
@@ -129,14 +129,18 @@ def mudancas(a, b):
     ra, rb = c.calcular(a["dimensionamento"]["entrada"]), c.calcular(b["dimensionamento"]["entrada"])
     ka, kb = _chaves(a), _chaves(b)
     o = [f"# Registro de mudanças — {b['projeto']}", "", AVISO, "",
-         "Compara o dimensionamento **antes** e **depois** da Apresentação de Protótipo.", "",
+         "Compara o dimensionamento **antes** e **depois** do aprofundamento.", "",
          "## Faixa de semanas (otimista / provável / conservador)",
          f"- Antes: {_fmt_semanas(ra)}", f"- Depois: {_fmt_semanas(rb)}",
          f"- Variação do provável: {'+' if rb['provavel'] >= ra['provavel'] else '-'}{c.fmt(abs(rb['provavel'] - ra['provavel']))} semanas", ""]
     if qualificacao.preenchida(a) and qualificacao.preenchida(b):
-        sa = seguranca.calcular(a, a["dimensionamento"]["entrada"], ra, "atencao", ra["provavel"], None, c.LACUNAS_TRANSCRICAO)
-        sb = seguranca.calcular(b, b["dimensionamento"]["entrada"], rb, "atencao", rb["provavel"], None, c.LACUNAS_TRANSCRICAO)
-        o += ["## Segurança do dimensionamento", f"- Antes: {sa['pontos']}/100 · Depois: {sb['pontos']}/100", ""]
+        sa = avanco.calcular(a, a["dimensionamento"]["entrada"], ra, "atencao", ra["provavel"], c.LACUNAS_TRANSCRICAO)
+        sb = avanco.calcular(b, b["dimensionamento"]["entrada"], rb, "atencao", rb["provavel"], c.LACUNAS_TRANSCRICAO)
+        ab = sum(1 for l in sa["checklist"] if l["status"] == "aberto"), sum(1 for l in sb["checklist"] if l["status"] == "aberto")
+        o += ["## Qualificação e checklist técnico",
+              f"- Semáforo antes: {sa['verdes']} verdes, {len(sa['vermelhos'])} vermelhos · depois: {sb['verdes']} verdes, {len(sb['vermelhos'])} vermelhos",
+              f"- Temas do checklist técnico em aberto: antes {ab[0]} · depois {ab[1]}",
+              f"- Rota sugerida: antes {sa['rota']['codigo']} · depois {sb['rota']['codigo']} (decisão final do gerente e do coordenador)", ""]
     mudou = False
     for nome in ka:
         novos, saiu = sorted(kb[nome] - ka[nome]), sorted(ka[nome] - kb[nome])
@@ -146,7 +150,7 @@ def mudancas(a, b):
             o += [f"- ➕ {x}" for x in novos] + [f"- ➖ {x}" for x in saiu]
             o.append("")
     if not mudou: o += ["Nenhuma mudança em jornadas, regras, módulos, roadmap, perfis ou telas.", ""]
-    o += ["## Para quem revisa", "Cada mudança acima precisa de uma origem na transcrição da Apresentação de Protótipo. Mudança sem origem volta como pergunta. Preço: rodar `gerar_md.py` nas duas versões e comparar."]
+    o += ["## Para quem revisa", "Cada mudança acima precisa de uma origem na transcrição do aprofundamento. Mudança sem origem volta como pergunta. Preço: rodar `gerar_md.py` nas duas versões e comparar."]
     return "\n".join(o) + "\n"
 
 
@@ -161,7 +165,7 @@ def main():
         if len(a.arquivos) != 2: sys.exit("mudancas pede dois JSONs: antes e depois")
         texto, rot, base = mudancas(d, carregar(a.arquivos[1])), "Registro de mudanças", carregar(a.arquivos[1])["projeto"]
     elif a.tipo == "roteiro":
-        texto, rot, base = roteiro(d), "Roteiro Apresentação de Protótipo", d["projeto"]
+        texto, rot, base = roteiro(d), "Roteiro Aprofundamento", d["projeto"]
     else:
         texto, rot, base = requisitos(d), "Requisitos", d["projeto"]
     nome = f"[{rot}] {nome_arquivo(base).split('] ', 1)[-1]}"

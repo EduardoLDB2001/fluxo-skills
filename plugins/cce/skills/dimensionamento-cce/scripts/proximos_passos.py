@@ -46,12 +46,20 @@ def passos(d, status, tem_prototipo=False, cortes=False, seg=None):
         ops.append({"id": "revisor", "rotulo": "Preparar o envio ao revisor de CCE", "detalhe": "Mensagem pronta para colar, com os pontos de atenção."})
     else:
         ops.append({"id": "proposta", "rotulo": "Levar para a proposta", "detalhe": "O markdown já alimenta a skill de proposta."})
-    if seg and seg.get("decisao") == "nova_reuniao":
+    if seg and seg.get("reuniao_extra"):
         for o in ops:
             o.pop("recomendado", None)
-        pontas = "; ".join(x.split(":")[0] for x in seg["pontas_soltas"][:3])
-        ops.insert(0, {"id": "reuniao_extra", "rotulo": f"Marcar mais uma reunião de diagnóstico (segurança {seg['pontos']}/100)",
-                       "detalhe": f"Pontas soltas a fechar: {pontas}. Eu preparo as perguntas da reunião.", "recomendado": True})
+        pontas = "; ".join(c["rotulo"] for c in seg["criterios"] if c["cor"] != "verde")[:120]
+        ops.insert(0, {"id": "reuniao_extra", "rotulo": f"Marcar mais uma conversa antes do protótipo ({seg['verdes']} verdes, {len(seg['vermelhos'])} vermelhos)",
+                       "detalhe": f"Critérios a fechar: {pontas}. Eu preparo as perguntas da conversa.", "recomendado": True})
+    if seg and seg.get("decisao") == "avancar_prototipo" and status != "parado":
+        for o in ops:
+            if o["id"] in ("prototipo", "proposta"):
+                o["detalhe"] += " O protótipo e a estrutura da proposta saem juntos: se o cliente gostar do protótipo, a proposta já está pronta."
+    if seg and seg.get("decisao") == "encerrar_porta_aberta":
+        ops.insert(0, {"id": "encerrar", "rotulo": "Encerrar de forma consultiva, com a porta aberta", "detalhe": "Eu escrevo a mensagem e o motivo para registrar no Pipefy.", "recomendado": True})
+        for o in ops[1:]:
+            o.pop("recomendado", None)
     if seg and seg.get("sugestao_pro") and len(ops) < 4:
         ops.append({"id": "discovery_pro", "rotulo": "Considerar um discovery de validação com PRO (sugestão, a confirmar)",
                     "detalhe": "Só se fizer sentido: validar se o público pagaria pela solução. Nunca é obrigatório."})

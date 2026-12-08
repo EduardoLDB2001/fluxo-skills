@@ -68,6 +68,6 @@ Para **cada** sistema externo citado nas calls (pagamento, ERP, mapa, WhatsApp, 
 ## Origem na resposta
 
 ```
-Integração ERP Totvs: bidirecional com sistema do cliente (origem: reunião de apresentação do protótipo · 12/03 22:10 — "manda o pedido e recebe a nota de volta" + acesso depende da TI do cliente)
+Integração ERP Totvs: bidirecional com sistema do cliente (origem: reunião de aprofundamento · 12/03 22:10 — "manda o pedido e recebe a nota de volta" + acesso depende da TI do cliente)
 Integração Mercado Pago: bidirecional com serviço de mercado (origem: reunião de diagnóstico · 05/03 14:02 — "o cliente paga pelo Pix no app")
 ```

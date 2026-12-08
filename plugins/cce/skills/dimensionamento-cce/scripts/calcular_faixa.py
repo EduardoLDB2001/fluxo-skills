@@ -25,8 +25,7 @@ níveis): fator de formato por fluxo (`fluxos_por_formato`): cada fluxo recebe o
 fator do código em que existe, e o formato extra só pesa nos fluxos que existem
 em mais de um código. Publicação nas lojas pode ser lacuna da transcrição ("+").
 
-V2-Inov (22/10/2026): a entrada padrão passou a ser a transcrição do diagnóstico e da
-apresentação do protótipo, sem PRD (leitura-transcricoes.md). `lacunas_transcricao` aceita também um
+V2-Inov (22/10/2026): a entrada padrão passou a ser a transcrição do diagnóstico e do aprofundamento, sem PRD (leitura-transcricoes.md). `lacunas_transcricao` aceita também um
 objeto {campo: valor leve}, para as lacunas que as calls deixam mais (login e
 integrações). Pesos inalterados.
 
@@ -162,7 +161,7 @@ REMOVIDOS = {
     "cliente_pouca_disponibilidade": "fator removido em 20/10/2026 (quem valida vai para o F0)",
 }
 
-# Fatores que as calls (reunião de diagnóstico e de apresentação do protótipo) podem deixar sem resposta (leitura-transcricoes.md, Passo 6).
+# Fatores que as calls (reunião de diagnóstico e de aprofundamento) podem deixar sem resposta (leitura-transcricoes.md, Passo 6).
 # Lacuna entra na conta com o valor mais pesado; a parte da venda que depende dela aparece
 # com "+" ("vender 14 semanas = 12 + 2 que dependem de confirmar com o cliente").
 LACUNAS_TRANSCRICAO = {

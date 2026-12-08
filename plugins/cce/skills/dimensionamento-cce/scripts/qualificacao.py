@@ -18,6 +18,7 @@ CRITERIOS = [
      "Já existe verba prevista para isso, ou como costuma ser a aprovação de um investimento assim?"),
 ]
 ICONE = {"claro": "✅ claro", "parcial": "🟡 parcial", "ausente": "⚪ não discutido"}
+ICONE_COR = {"verde": "🟢 verde", "amarelo": "🟡 amarelo", "vermelho": "🔴 vermelho"}
 PAPEIS_DECISAO = {"decisor", "patrocinador"}
 PAPEL_TXT = {"decisor": "decide", "patrocinador": "patrocina", "usuario": "usa", "influenciador": "influencia", "a_confirmar": "papel a confirmar"}
 NIVEL_TXT = {"alta": "alta", "media": "média", "baixa": "baixa"}
@@ -54,6 +55,8 @@ def avaliar(d):
     inds = [i for i in q.get("indicadores", []) if isinstance(i, dict) and _txt(i.get("nome"))]
     if _num(imp.get("valor_mensal_reais")) and _txt(imp.get("origem")):
         res["impacto"] = ("claro", f"{_txt(imp.get('descricao')) and imp['descricao'] or 'impacto'}: cerca de R$ {imp['valor_mensal_reais']:,.0f} por mês".replace(",", "."))
+    elif _txt(imp.get("metrica")) and _txt(imp.get("origem")):
+        res["impacto"] = ("claro", f"{_txt(imp.get('descricao')) and imp['descricao'] or 'impacto'}: {imp['metrica']}")
     elif _txt(imp.get("descricao")) or inds:
         partes = [imp["descricao"]] if _txt(imp.get("descricao")) else []
         partes += [f"{i['nome']}: hoje {i.get('hoje') or '?'}" + (f", meta {i['meta']}" if i.get("meta") else "") for i in inds]
@@ -90,7 +93,31 @@ def avaliar(d):
     else:
         res["orcamento"] = ("ausente", "")
 
-    return [{"chave": c, "rotulo": r, "descricao": ds, "status": res[c][0], "evidencia": res[c][1], "pergunta": p} for c, r, ds, p in CRITERIOS]
+    cores = _cores(q, res)
+    return [{"chave": c, "rotulo": r, "descricao": ds, "status": res[c][0], "evidencia": res[c][1], "pergunta": p, "cor": cores[c]}
+            for c, r, ds, p in CRITERIOS]
+
+
+def _cores(q, res):
+    """Semáforo do playbook comercial (scorecard). Não discutido = amarelo (decisão de Eduardo, 08/12); vermelho só com fala explícita:
+    `problema_nivel: so_curiosidade`, `impacto.irrelevante`, prioridade baixa sem evento crítico, `decisores_desconhecidos`, `orcamento.existe: faixa_rejeitada`."""
+    imp, pr, orc = q.get("impacto") or {}, q.get("prioridade") or {}, q.get("orcamento") or {}
+    cor = {}
+    cor["problema"] = "vermelho" if q.get("problema_nivel") == "so_curiosidade" else ("verde" if res["problema"][0] == "claro" else "amarelo")
+    cor["impacto"] = "vermelho" if imp.get("irrelevante") is True else ("verde" if res["impacto"][0] == "claro" else "amarelo")
+    if pr.get("nivel") == "baixa" and not _txt(pr.get("evento_critico")):
+        cor["prioridade"] = "vermelho"
+    else:
+        cor["prioridade"] = "verde" if res["prioridade"][0] == "claro" and _txt(pr.get("prazo_desejado")) else "amarelo"
+    if q.get("decisores_desconhecidos") is True:
+        cor["decisores"] = "vermelho"
+    else:
+        cor["decisores"] = "verde" if res["decisores"][0] == "claro" and q.get("decisor_participa") is True else "amarelo"
+    if orc.get("existe") == "faixa_rejeitada":
+        cor["orcamento"] = "vermelho"
+    else:
+        cor["orcamento"] = "verde" if orc.get("existe") == "sim" or orc.get("faixa_aceita") is True else "amarelo"
+    return cor
 
 
 def falas_cliente(d):

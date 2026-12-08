@@ -25,7 +25,7 @@ Todo critério segue o mesmo formato, para que o Claude não precise interpretar
 | Campo | O que é |
 |---|---|
 | **Pergunta** | Sim ou não. Nunca "muito", "pouco", "grande" |
-| **Onde ler** | O que procurar nas calls (reunião de diagnóstico e reunião de apresentação do protótipo) para responder |
+| **Onde ler** | O que procurar nas calls (reunião de diagnóstico e reunião de aprofundamento) para responder |
 | **Sem resposta** | O que fazer quando as calls não respondem. Quase sempre: linha mais pesada + lacuna para o gerente |
 
 **Regra de citação:** a skill só escolhe a linha mais leve quando consegue citar o trecho da call (com o minuto) que a justifica. Sem citação, vai para a linha mais pesada.

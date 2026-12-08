@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida um markdown de dimensionamento contra o contrato v1 (contrato-md.md).
+"""Valida um markdown de dimensionamento contra o contrato v2 (contrato-md.md).
 
 Serve para quem consome o arquivo (skill de proposta, roteiro do protótipo, requisitos, atualização pós-protótipo): antes de ler,
 confira que o contrato é o esperado e que as seções obrigatórias existem. Uso:
@@ -9,9 +9,11 @@ Também importável: `validar(texto)` devolve a lista de erros.
 import re
 import sys
 
-CONTRATO_ESPERADO = "1"
+CONTRATO_ESPERADO = "2"
 # Seções obrigatórias (o número varia; vale o título). O markdown de rejeição tem contrato próprio e não passa por aqui.
 OBRIGATORIAS = [
+    "Scorecard de qualificação e decisão de avanço",
+    "Checklist técnico",
     "Perguntas para o cliente",
     "Mensagem para o revisor de CCE",
     "Anexo — Memória do dimensionamento",

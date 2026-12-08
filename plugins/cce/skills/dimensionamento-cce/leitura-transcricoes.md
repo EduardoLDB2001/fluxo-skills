@@ -1,10 +1,10 @@
-# Leitura das transcrições — reunião de diagnóstico e reunião de apresentação do protótipo
+# Leitura das transcrições — reunião de diagnóstico e reunião de aprofundamento
 
 A entrada padrão desta skill são as **transcrições na íntegra** das reuniões com o cliente, mais os **documentos** que o cliente mandou. **Na Fluxo não há protótipo antes do dimensionamento:** o protótipo é uma **saída** da skill (ver `prototipo.md`), não um insumo. No processo comercial de CCE, a ordem é:
 
 1. **Reunião de diagnóstico:** 45 a 60 minutos. O cliente conta a dor, o contexto e a ideia do produto. É a reunião que sempre existe.
 2. **Dimensionamento (esta skill):** sai um markdown com a faixa, as jornadas, as lacunas e a mensagem para o revisor de CCE, e a partir dele a skill de proposta e o protótipo.
-3. **Reunião de apresentação do protótipo ou de proposta**, quando o gerente decide que precisa de uma segunda: o gerente apresenta o fluxograma de funcionalidades (com núcleo, extras e o que fica fora), o cliente valida, e o escopo se fecha. **[aberto]** Se essa reunião volta para a skill como insumo e re-dimensiona, ou só confirma.
+3. **Reunião de aprofundamento ou de proposta**, quando o gerente decide que precisa de uma segunda: o gerente apresenta o fluxograma de funcionalidades (com núcleo, extras e o que fica fora), o cliente valida, e o escopo se fecha. **[aberto]** Se essa reunião volta para a skill como insumo e re-dimensiona, ou só confirma.
 
 A skill dimensiona **pelo que o cliente confirmou nas reuniões e nos documentos**, na ordem de prioridade do Passo 1. Não há PRD: a skill monta, a partir das falas, o inventário de jornadas, com foco no **MVP e no objetivo principal** do cliente (problem statement). Com **uma reunião só** o resultado é preliminar e tem mais lacunas e mais itens inferidos; o markdown diz o nível de inferência.
 
@@ -16,7 +16,7 @@ Este arquivo diz onde, nas reuniões, está cada campo do JSON do `scripts/calcu
 
 | Prioridade | Peça | Obrigatória? | Como usar |
 |---|---|---|---|
-| **1°** | **Transcrição da reunião de apresentação do protótipo ou de proposta**, se houver (na íntegra) | Não | Escopo validado, funcionalidades confirmadas ou descartadas, login, lojas, prazo e condições. Decide o escopo |
+| **1°** | **Transcrição da reunião de aprofundamento ou de proposta**, se houver (na íntegra) | Não | Escopo validado, funcionalidades confirmadas ou descartadas, login, lojas, prazo e condições. Decide o escopo |
 | **2°** | **Documentos do cliente** (planilha, norma, briefing, proposta anterior) | Não | Documento da **regra específica**. Sem ele, a regra conta do mesmo jeito, e o pedido do documento vai para *Pontos em aberto* |
 | **3°** | **Transcrição da reunião de diagnóstico** (na íntegra) | Sim | Dor, público, contexto, formato ("aplicativo", "site"), offline, quem vai usar. Preenche o que os demais não cobrem |
 
@@ -24,9 +24,9 @@ Este arquivo diz onde, nas reuniões, está cada campo do JSON do `scripts/calcu
 
 ### Ordem de prioridade dos insumos
 
-Cada etapa refina a anterior: o diagnóstico traz a ideia e a reunião seguinte valida o escopo. Por isso, **o mais refinado sempre manda**: reunião de apresentação do protótipo → documento do cliente → diagnóstico. Quando dois insumos divergem, vale o de maior prioridade, e toda divergência vai para *Pontos de atenção*, dizendo qual insumo venceu. Exemplos:
-- O diagnóstico fala em 3 perfis e a reunião de apresentação do protótipo confirma 2 → **2 perfis**.
-- O diagnóstico traz uma tela e, na reunião de apresentação do protótipo, o cliente diz "isso não precisa" → **exclusão** (não entra na conta nem em *O que cortar*).
+Cada etapa refina a anterior: o diagnóstico traz a ideia e a reunião seguinte valida o escopo. Por isso, **o mais refinado sempre manda**: reunião de aprofundamento → documento do cliente → diagnóstico. Quando dois insumos divergem, vale o de maior prioridade, e toda divergência vai para *Pontos de atenção*, dizendo qual insumo venceu. Exemplos:
+- O diagnóstico fala em 3 perfis e a reunião de aprofundamento confirma 2 → **2 perfis**.
+- O diagnóstico traz uma tela e, na reunião de aprofundamento, o cliente diz "isso não precisa" → **exclusão** (não entra na conta nem em *O que cortar*).
 
 Como aplicar:
 1. **Ler na ordem de prioridade**, começando pelo mais refinado que existir.
@@ -87,17 +87,17 @@ Para os dois:
 | Ajuste visual (cor, nomes, ordem dos campos, textos explicativos) | Não soma | *Pontos para a imersão* |
 | "Os ajustes a gente faz no decorrer do projeto" | Não soma | Ajuste dentro do escopo, não funcionalidade nova |
 | "Depois a gente vê", "numa segunda versão" | Não | Roadmap *Futuro* |
-| A reunião de apresentação do protótipo, o documento do cliente e a reunião de diagnóstico dizem coisas diferentes | Vale a ordem de prioridade: reunião de apresentação do protótipo → documento do cliente → reunião de diagnóstico (Passo 1) | A divergência vai para *Pontos de atenção*, com o insumo que venceu |
+| A reunião de aprofundamento, o documento do cliente e a reunião de diagnóstico dizem coisas diferentes | Vale a ordem de prioridade: reunião de aprofundamento → documento do cliente → reunião de diagnóstico (Passo 1) | A divergência vai para *Pontos de atenção*, com o insumo que venceu |
 | **Prazo ou preço que o gerente já falou para o cliente** ("dois a três meses", "uns 30 mil") | **Nunca** | *Observações*: comparar com a faixa da skill. Se o prazo falado está abaixo do otimista, vira o ponto de atenção mais grave, porque o cliente já tem essa expectativa |
 | Data ou prazo que o **cliente** exige ("precisa estar pronto até março") | Sim, no F0 | `f0.prazo_exigido_semanas` |
 
 **A skill não acrescenta escopo.** Se achar que falta algo para o produto funcionar e ninguém falou disso nas calls, vai para *Pontos de atenção* ("as calls não cobrem X"), não para a conta.
 
-**Toda jornada da conta tem citação do cliente.** Antes de rodar o script, conferir a coluna *Citação* do inventário linha por linha: jornada sem fala do cliente (só ideia da skill, só "seria legal", só item de documento que ninguém validou) sai da conta e vai para `jornadas_a_confirmar` no JSON e para o roadmap *A confirmar*. O script mostra, fora da faixa, quantas semanas elas somariam ("Se entrarem: +3 semanas no provável"). A regra vale sempre e pesa mais na **estimativa preliminar** (sem reunião de apresentação do protótipo): é ali que a skill tende a completar o produto com o que "todo app desse tipo tem" (revisão de 23/11/2026, Projeto I). Na resposta, a faixa sai com a conta confirmada, e a linha das jornadas a confirmar vem logo abaixo.
+**Toda jornada da conta tem citação do cliente.** Antes de rodar o script, conferir a coluna *Citação* do inventário linha por linha: jornada sem fala do cliente (só ideia da skill, só "seria legal", só item de documento que ninguém validou) sai da conta e vai para `jornadas_a_confirmar` no JSON e para o roadmap *A confirmar*. O script mostra, fora da faixa, quantas semanas elas somariam ("Se entrarem: +3 semanas no provável"). A regra vale sempre e pesa mais na **estimativa preliminar** (sem reunião de aprofundamento): é ali que a skill tende a completar o produto com o que "todo app desse tipo tem" (revisão de 23/11/2026, Projeto I). Na resposta, a faixa sai com a conta confirmada, e a linha das jornadas a confirmar vem logo abaixo.
 
 ## Passo 4 — Montar o inventário a partir das calls
 
-Sem PRD, a skill monta o inventário que o revisor de CCE revisa, lendo na ordem de prioridade (Passo 1): **reunião de apresentação do protótipo primeiro, depois o documento do cliente, depois a reunião de diagnóstico**. A coluna *Citação* traz a fonte de maior prioridade que sustenta a jornada. Uma linha por **jornada** (glossário, *Fluxo*):
+Sem PRD, a skill monta o inventário que o revisor de CCE revisa, lendo na ordem de prioridade (Passo 1): **reunião de aprofundamento primeiro, depois o documento do cliente, depois a reunião de diagnóstico**. A coluna *Citação* traz a fonte de maior prioridade que sustenta a jornada. Uma linha por **jornada** (glossário, *Fluxo*):
 
 | Jornada | Quem faz | Onde (app, web, painel) | Regra, cálculo ou documento | Integrações | Dados de fora | Citação |
 |---|---|---|---|---|---|---|
@@ -147,7 +147,7 @@ O inventário vai para o anexo da proposta (campo `criterios`, F3) e para a resp
 | `offline` | "Sem internet", "no interior não pega sinal" | Só calcula ou consulta sem internet, nada sobe depois → `"local"`. Grava sem internet e sobe depois → `"sync"` | `"nao"` se ninguém falou de internet |
 | `volume_alto` | "Milhares ao mesmo tempo", evento, lançamento com data | `true` só com o número ou o pico dito | `false` |
 | `rn_critica` (F4) | O sistema calcula dinheiro, dose, dado clínico, prazo legal ou fiscal | `true` se **o código de CCE calcula** e o erro causa dano (`fatores/F4-testes.md`) | `true` se há cálculo de saúde, dinheiro ou legal e não se sabe quem calcula |
-| `demanda_pouco_detalhada` | As duas calls inteiras | `true` se **qualquer** item de `fatores/F1-imersao-setup.md`, 1.2, for sim (falta a reunião de apresentação do protótipo; não dá para listar as jornadas do começo ao fim; formato não decidido; regra que o cliente ainda não sabe descrever) | — |
+| `demanda_pouco_detalhada` | As duas calls inteiras | `true` se **qualquer** item de `fatores/F1-imersao-setup.md`, 1.2, for sim (falta a reunião de aprofundamento; não dá para listar as jornadas do começo ao fim; formato não decidido; regra que o cliente ainda não sabe descrever) | — |
 | `stack_fora_template` | Tecnologia da lista do F0 exigida e diferente do template (ex.: Supabase) | `true` só com exigência dita | `false`, ou `true` + lacuna se houve indício sem resposta |
 | `deploy_infra_cliente` | "Nossos servidores", "a nossa TI publica" | `true` se dito | `false` (cliente pessoa física ou sem TI própria); lacuna se é empresa com TI e ninguém falou |
 | `atipico` | "Igual ao…", "tipo o…", "as que eu já vi" (referência ao produto inteiro) | Referência citada → `false`. "Não existe nada parecido" → `true` | `true` + lacuna |
@@ -210,18 +210,18 @@ Algumas funcionalidades citadas nas calls não têm linha própria na régua. El
 
 ## Passo 8 — Origem de cada fator
 
-A origem cita a reunião, o minuto (formato A) ou a data e o falante (formato B), e um trecho curto da fala. Quando a fonte é um documento do cliente, cita o documento e a página ou aba. Se mais de um insumo sustenta o fator, citar o de maior prioridade (reunião de apresentação do protótipo → documento do cliente → reunião de diagnóstico):
+A origem cita a reunião, o minuto (formato A) ou a data e o falante (formato B), e um trecho curto da fala. Quando a fonte é um documento do cliente, cita o documento e a página ou aba. Se mais de um insumo sustenta o fator, citar o de maior prioridade (reunião de aprofundamento → documento do cliente → reunião de diagnóstico):
 
 ```
 # ilustrativos, para mostrar a prioridade:
-Perfis: 2, médico e admin (origem: reunião de apresentação do protótipo · 21/07 4:10 — "só o médico e a gente, que cadastra") — reunião de diagnóstico falava em 3, vale a reunião de apresentação do protótipo
+Perfis: 2, médico e admin (origem: reunião de aprofundamento · 21/07 4:10 — "só o médico e a gente, que cadastra") — reunião de diagnóstico falava em 3, vale a reunião de aprofundamento
 Jornada "acompanhar infusão": 1 fluxo comum (origem: reunião de diagnóstico · 14/07 9:20 — "trecho")
 # do Projeto H:
 Formato: app nativo (origem: reunião de diagnóstico · 14/07 15:04 — "tanto para a [Play Store] quanto para a App Store" / "Perfeito")
 Fluxos com RN específica: 1, calcular o soro (origem: reunião de diagnóstico · 14/07 7:46 — "a pessoa jogaria o peso do paciente")
 Offline: local (origem: reunião de diagnóstico · 14/07 3:02 — "tem interior que nem sinal de internet tem")
 Login: lacuna (origem: lacuna — reunião de diagnóstico · 14/07 13:32, "não sei se seria interessante um login")
-Prazo falado ao cliente: 2 a 3 meses (origem: reunião de apresentação do protótipo · 21/07 6:36, fala da gerente — não entra na conta)
+Prazo falado ao cliente: 2 a 3 meses (origem: reunião de aprofundamento · 21/07 6:36, fala da gerente — não entra na conta)
 ```
 
 ## Passo 9 — Cuidados com o conteúdo das calls

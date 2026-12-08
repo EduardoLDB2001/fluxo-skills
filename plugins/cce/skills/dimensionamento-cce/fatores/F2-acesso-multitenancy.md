@@ -86,6 +86,6 @@ Fazer as perguntas **na ordem**. A primeira que der sim decide a linha.
 ## Origem na resposta
 
 ```
-F2a: 4 perfis, grandes diferenças (origem: reunião de apresentação do protótipo · 12/03 18:20 — "o veterinário abre o prontuário, a recepção não")
+F2a: 4 perfis, grandes diferenças (origem: reunião de aprofundamento · 12/03 18:20 — "o veterinário abre o prontuário, a recepção não")
 F2b: isolado (origem: reunião de diagnóstico · 05/03 9:41 — "cada clínica não pode nem sonhar em ver o dado da outra")
 ```

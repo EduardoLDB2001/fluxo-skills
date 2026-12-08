@@ -196,64 +196,78 @@ if '"navegador' not in str(rp.dinamico(os.path.join(saida18, [f for f in os.list
     erros_js = rp.revisar(pm, True)[0]
     confere("revisor dinâmico pega folha que não abre (bug do cloneNode)", any("não abriu" in e for e in erros_js), str(erros_js[:2]))
 
-print("\n" + ("Tudo certo." if not falhas else f"{len(falhas)} falha(s): {falhas}"))
-sys.exit(1 if falhas else 0)
 
-# 19. ficha de qualificação, score de segurança, decisão de avanço e contrato v1 (Onda 0 e 1)
+# 19. semáforo de qualificação, rota A/B/C, checklist técnico, preço por semana e contrato v2
 import validar_md  # noqa: E402
-import seguranca as _seg  # noqa: E402
+import avanco as _av  # noqa: E402
 rota = json.load(open(os.path.join(RAIZ, "teste-manual", "rota-certa-proposta.json"), encoding="utf8"))
 p19, md19 = md_de(copy.deepcopy(rota), "Rota Certa Auto Center")
-confere("Rota Certa completo reproduz a faixa 17 / 22 / 30 e o preço do teste na app", "otimista 17 · provável 22 · conservador 30" in md19 and "R$ 19.880" in md19, p19.stderr)
-confere("contrato v1: marca no fim e validador aprova", validar_md.validar(md19) == [] and "<!-- contrato-md: v1" in md19.splitlines()[-2:][0] + md19.splitlines()[-1], str(validar_md.validar(md19)))
+confere("Rota Certa completo reproduz a faixa 17 / 22 / 30", "otimista 17 · provável 22 · conservador 30" in md19, p19.stderr)
+confere("preço por semana: 22 semanas, base R$ 43.700 e margem do porte pequeno (5% a 10%)", "R$ 43.700" in md19 and "5% a 10%" in md19 and "R$ 45.885 a R$ 48.070" in md19, md19[md19.find("Precificação"):][:900])
+confere("preço: não há mais hora, markup nem buffer", "markup" not in md19 and "valor_hora" not in md19 and "Buffer" not in md19)
+confere("contrato v2: marca no fim e validador aprova", validar_md.validar(md19) == [] and "<!-- contrato-md: v2" in md19, str(validar_md.validar(md19)))
 confere("validador reprova arquivo sem a marca de contrato", any("marca de contrato" in e for e in validar_md.validar(md19.replace("<!-- contrato-md", "<!-- x"))))
-confere("ficha: critérios claro, parcial e não discutido aparecem", "✅ claro" in md19 and "🟡 parcial" in md19 and "⚪ não discutido" in md19)
+confere("validador avisa contrato antigo (v1)", any("contrato v1" in e for e in validar_md.validar(md19.replace("contrato-md: v2", "contrato-md: v1"))))
+confere("semáforo: critérios com cor e não discutido como amarelo", "🟢 verde" in md19 and "🟡 amarelo" in md19 and "não discutido (conta como amarelo)" in md19)
 confere("ficha: falas do cliente literais, com quem falou", "“Eu não quero que ele baixe aplicativo. Eu tenho cliente de sessenta anos.” — Leandro" in md19)
-confere("score baixo: 55/100, margem +5 semanas e +20%, reunião extra recomendada", "55/100 (baixa)" in md19 and "+5 semanas" in md19 and "+20%" in md19 and "Reunião extra de diagnóstico: recomendada" in md19)
-confere("decisão de avanço: nova reunião, com perguntas concretas (orçamento)", "mais uma reunião de diagnóstico antes do protótipo" in md19 and "verba prevista" in md19)
-confere("a margem não muda a faixa nem o prazo recomendado", "**Prazo recomendado:** 22 semanas" in md19 and "otimista 17" in md19)
-confere("próximos passos: reunião extra vem primeiro e recomendada", "1. Marcar mais uma reunião de diagnóstico" in p19.stdout)
-# ficha cheia e sem pontas soltas: score alto, sem margem e avança para o protótipo
+confere("2 verdes e nenhum vermelho: regra não coberta vira mais uma conversa e avisa", "mais uma conversa para fechar os critérios" in md19 and "o playbook não cobre este caso" in md19)
+confere("checklist técnico: 10 temas e premissas para a proposta", "## 9. Checklist técnico" in md19 or "Checklist técnico" in md19 and "Premissas a escrever na proposta" in md19)
+confere("rota A provisória, com aviso de direção em construção", "Rota sugerida (provisória): A" in md19 and "Direção em construção" in md19)
+confere("o semáforo não muda a faixa nem o prazo recomendado", "**Prazo recomendado:** 22 semanas" in md19 and "otimista 17" in md19)
+confere("próximos passos: mais uma conversa vem primeiro e recomendada", "1. Marcar mais uma conversa antes do protótipo" in p19.stdout)
+confere("sem porte: não aplica margem e pede o porte", "Porte do cliente não informado" in md_de({**copy.deepcopy(rota), "projeto": "SemPorte", "cabecalho": {k: v for k, v in rota["cabecalho"].items() if k != "porte_cliente"}}, "SemPorte")[1])
+# ficha cheia: avançar para o protótipo
 cheia = copy.deepcopy(rota); cheia["projeto"] = "Cheia"
-cheia["cabecalho"]["transcricoes"].append({"call": "apresentação do protótipo", "data": "09/12/2026"})
+cheia["cabecalho"]["transcricoes"].append({"call": "aprofundamento", "data": "09/12/2026"})
 cheia["dimensionamento"]["entrada"].update({"demanda_pouco_detalhada": False, "atipico": False}); cheia["dimensionamento"]["entrada"].pop("jornadas_a_confirmar")
-q = cheia["qualificacao"]; q["impacto"] = {"descricao": "perda por briga de aprovação", "valor_mensal_reais": 4000, "origem": "diagnóstico · 02/12/2026 · Leandro", "premissas": ""}
-q["decisores"] = [{"nome_ou_cargo": "Leandro Moura", "papel": "decisor", "origem": "diagnóstico"}]; q["orcamento"] = {"existe": "sim", "faixa_declarada": "", "origem": "diagnóstico"}
+q = cheia["qualificacao"]
+q["impacto"] = {"descricao": "perda por briga de aprovação", "valor_mensal_reais": 4000, "origem": "diagnóstico · 02/12/2026 · Leandro", "premissas": ""}
+q["decisores"] = [{"nome_ou_cargo": "Leandro Moura", "papel": "decisor", "origem": "diagnóstico"}]; q["decisor_participa"] = True
+q["orcamento"] = {"existe": "sim", "faixa_declarada": "", "origem": "diagnóstico"}
 _, mdc = md_de(cheia, "Cheia")
-confere("ficha cheia: score alto, sem margem e avançar para o protótipo", "100/100 (alta)" in mdc and "Margem sugerida" not in mdc and "Avançar para o protótipo" in mdc, mdc[:600])
-# sem ficha: penalidade própria e decisão de preencher a ficha
+confere("ficha cheia: 4 ou 5 verdes e nenhum vermelho avançam para o protótipo", "Avançar para o protótipo" in mdc, mdc[mdc.find("Scorecard"):][:700])
+# vermelho em Decisão: conversa com o decisor; 2 vermelhos: encerrar com a porta aberta
+vd = copy.deepcopy(cheia); vd["projeto"] = "VermDecisao"; vd["qualificacao"]["decisores_desconhecidos"] = True
+_, mdvd = md_de(vd, "VermDecisao")
+confere("vermelho em Decisão: conversa curta com o decisor", "conversa curta com o decisor" in mdvd, mdvd[mdvd.find("Decisão de avanço"):][:300])
+v2 = copy.deepcopy(vd); v2["projeto"] = "DoisVermelhos"; v2["qualificacao"]["orcamento"] = {"existe": "faixa_rejeitada", "faixa_declarada": "", "origem": "diagnóstico"}
+_, mdv2 = md_de(v2, "DoisVermelhos")
+confere("2 vermelhos: encerrar com a porta aberta", "Encerrar de forma consultiva, com a porta aberta" in mdv2)
+# sem ficha: pede para preencher antes de decidir
 semficha = copy.deepcopy(cheia); semficha["projeto"] = "SemFicha"; semficha.pop("qualificacao")
 _, mds = md_de(semficha, "SemFicha")
-confere("sem ficha: pede para preencher antes de decidir", "ficha de qualificação" in mds and "Antes de decidir, preencher a ficha" in mds)
+confere("sem ficha: pede para preencher antes de decidir", "Antes de decidir, preencher a ficha" in mds)
 # PRO: só em inovação sem demanda validada, como sugestão
 ino = copy.deepcopy(cheia); ino["projeto"] = "Ino"; ino["perfil_projeto"] = "inovacao"
 _, mdi = md_de(ino, "Ino")
 confere("PRO: sugestão opcional em produto de inovação sem demanda validada", "Sugestão (opcional, nunca imposição)" in mdi and "PRO (a confirmar)" in mdi)
+confere("inovação sem demanda validada: rota C", "Rota sugerida (provisória): C" in mdi)
 ino["qualificacao"]["demanda_validada"] = True
 _, mdi2 = md_de(ino, "Ino")
 confere("PRO: some quando a demanda já foi validada", "Sugestão (opcional" not in mdi2)
 confere("PRO: não aparece em gestão interna", "Sugestão (opcional" not in mdc)
-# parado: score existe, decisão é consultar o revisor
+# rota B por lacuna técnica pontual declarada no checklist
+rb = copy.deepcopy(cheia); rb["projeto"] = "RotaB"; rb["checklist_tecnico"] = {"integracoes": {"status": "aberto", "nota": "ERP sem documentação", "lacuna_pontual": True}}
+_, mdrb = md_de(rb, "RotaB")
+confere("rota B: lacuna técnica pontual no checklist", "Rota sugerida (provisória): B" in mdrb, mdrb[mdrb.find("Rota sugerida"):][:200])
+# parado: decisão é consultar o revisor
 par = copy.deepcopy(rota); par["projeto"] = "ParadoQ"; par["dimensionamento"]["entrada"]["f0"]["multa_por_atraso"] = True
 _, mdp = md_de(par, "ParadoQ")
 confere("parado: decisão de avanço é levar ao revisor", "Levar ao revisor de CCE antes de qualquer protótipo" in mdp)
-# a pasta de pesos é a única fonte: mudar o JSON muda o resultado
-cfg2 = _seg.carregar(); cfg2["penalidades"]["uma_reuniao"] = 0
-confere("pesos vêm só de seguranca.json", _seg.calcular(rota, rota["dimensionamento"]["entrada"], c.calcular(rota["dimensionamento"]["entrada"]), "atencao", 22, 19880, c.LACUNAS_TRANSCRICAO, cfg2)["pontos"] == 65)
 
-# 20. prévias da Apresentação de Protótipo e sub-skill de precificação (v0)
+# 20. prévias do aprofundamento e sub-skill de precificação (v0)
 import subprocess, tempfile  # noqa: E402
 tmp20 = tempfile.mkdtemp()
 rota_json = os.path.join(RAIZ, "teste-manual", "rota-certa-proposta.json")
 def previa(tipo, *arqs):
     return subprocess.run([sys.executable, "-I", os.path.join(RAIZ, "scripts", "gerar_previas.py"), tipo, *arqs, "--saida", tmp20], capture_output=True, text=True)
-for tipo, nome in (("roteiro", "Roteiro Apresentação de Protótipo"), ("requisitos", "Requisitos")):
+for tipo, nome in (("roteiro", "Roteiro Aprofundamento"), ("requisitos", "Requisitos")):
     pr = previa(tipo, rota_json)
     arq = os.path.join(tmp20, f"[{nome}] Rota Certa Auto Center.md")
     confere(f"prévia {tipo}: gerada sem erro", pr.returncode == 0 and os.path.exists(arq), pr.stderr)
     txt = open(arq, encoding="utf8").read() if os.path.exists(arq) else ""
     confere(f"prévia {tipo}: marcada como prévia e sem termo de equipe nominal", "Prévia (v0" in txt and "Frank" not in txt and "Augusto" not in txt)
-rot = open(os.path.join(tmp20, "[Roteiro Apresentação de Protótipo] Rota Certa Auto Center.md"), encoding="utf8").read()
+rot = open(os.path.join(tmp20, "[Roteiro Aprofundamento] Rota Certa Auto Center.md"), encoding="utf8").read()
 confere("roteiro: falas literais do cliente, percurso e pedido de nova transcrição", "Eu não quero que ele baixe aplicativo" in rot and "## Percurso tela a tela" in rot and "nova transcrição" in rot and "{'objetivo'" not in rot)
 confere("roteiro: não fala de preço nem prazo para o cliente", "Não se fala de preço nem de prazo" in rot)
 req = open(os.path.join(tmp20, "[Requisitos] Rota Certa Auto Center.md"), encoding="utf8").read()
@@ -267,12 +281,17 @@ confere("mudanças: jornada nova aparece e a faixa sobe", "➕ Cliente avalia o 
 pm0 = previa("mudancas", rota_json, rota_json)
 mud0 = open(os.path.join(tmp20, "[Registro de mudanças] Rota Certa Auto Center.md"), encoding="utf8").read()
 confere("mudanças: sem diferença diz que nada mudou", "Nenhuma mudança" in mud0 and "+0 semanas" in mud0.replace(",0", "") or "0 semanas" in mud0)
-pc = subprocess.run([sys.executable, "-I", os.path.join(RAIZ, "precificacao", "condicoes_pagamento.py"), rota_json, "--margem", "0.2"], capture_output=True, text=True)
-confere("precificação: preço com margem (R$ 19.880 × 1,2) e aviso de [aberto]", "R$ 23.856" in pc.stdout and "[aberto]" in pc.stdout, pc.stderr)
+pc = subprocess.run([sys.executable, "-I", os.path.join(RAIZ, "precificacao", "condicoes_pagamento.py"), rota_json, "--porte", "grande", "--ponto", "max"], capture_output=True, text=True)
+confere("precificação: base R$ 43.700 com margem máxima do porte grande (20%) = R$ 52.440 e aviso de [aberto]", "R$ 52.440" in pc.stdout and "[aberto]" in pc.stdout, pc.stdout + pc.stderr)
+confere("precificação: parcelas além do prazo do projeto geram aviso", "passam do prazo do projeto" in pc.stdout)
 confere("precificação: sem impacto em reais, não calcula payback", "Payback: não calculado" in pc.stdout)
 cond2 = os.path.join(tmp20, "cond.json"); json.dump({"condicoes": [{"id": "x", "nome": "Teste", "entrada_pct": 0.5, "parcelas": 2, "desconto_pct": 0.1, "taxa_pct": 0.05}]}, open(cond2, "w"))
 com_valor = copy.deepcopy(json.load(open(rota_json, encoding="utf8"))); com_valor["qualificacao"]["impacto"].update({"valor_mensal_reais": 4000, "origem": "diagnóstico · Leandro"})
 cv = os.path.join(tmp20, "cv.json"); json.dump(com_valor, open(cv, "w", encoding="utf8"), ensure_ascii=False)
 pc2 = subprocess.run([sys.executable, "-I", os.path.join(RAIZ, "precificacao", "condicoes_pagamento.py"), cv, "--condicoes", cond2], capture_output=True, text=True)
-# 19.880 × 0,9 = 17.892 bruto; × 0,95 = 16.997,4 líquido; payback 19.880/4.000 = 5,0 meses
-confere("precificação: desconto e taxa vêm só do JSON e o payback usa o valor do cliente", "R$ 16.997" in pc2.stdout and "5.0 meses" in pc2.stdout, pc2.stdout + pc2.stderr)
+# porte pequeno, ponto médio: 43.700 × 1,075 = 46.977,5; × 0,9 = 42.280 bruto; × 0,95 = 40.166 líquido; payback 46.977,5 / 4.000 = 11,7 meses
+confere("precificação: desconto e taxa vêm só do JSON e o payback usa o valor do cliente", "R$ 40.166" in pc2.stdout and "11.7 meses" in pc2.stdout, pc2.stdout + pc2.stderr)
+confere("precificação: desconto sem gatilho gera aviso", "sem gatilho" in pc2.stdout)
+
+print("\n" + ("Tudo certo." if not falhas else f"{len(falhas)} falha(s): {falhas}"))
+sys.exit(1 if falhas else 0)

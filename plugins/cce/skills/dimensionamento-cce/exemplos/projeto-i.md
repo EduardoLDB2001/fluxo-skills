@@ -9,7 +9,7 @@ Guia de eventos, turismo e gastronomia de uma região, centrado num mapa de loca
 Em 17/11/2026 a área de projetos criticou a skill ao dimensionar um projeto parecido, um pouco maior: a régua deu um preço cerca de 60% acima do esperado e, comparada com este projeto, a skill concluiu que ele "estava escopado errado". A crítica tinha três partes:
 1. **Jornadas pequenas superestimadas.** Roteiros e favoritos levaram no máximo 2 dias neste projeto; a régua dava 1,375 semana para cada (0,69 sprint).
 2. **Contagem inconsistente com o precedente.** O mesmo mapa com pinos, filtros e "perto de mim" contou 1 fluxo aqui e 2 no projeto novo.
-3. **Jornadas que ninguém confirmou** entraram na conta do projeto novo, que ainda não tinha apresentação do protótipo.
+3. **Jornadas que ninguém confirmou** entraram na conta do projeto novo, que ainda não tinha aprofundamento.
 
 O que mudou na régua por causa disso está no *Registro das fontes* de `regua-dimensionamento.md` (23/11/2026). Uma regra nova também: a skill nunca conclui que um projeto vendido ou terminado "estava escopado errado" (`SKILL.md`, passo 5).
 

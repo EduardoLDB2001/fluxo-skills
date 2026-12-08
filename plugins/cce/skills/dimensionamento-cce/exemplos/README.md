@@ -12,7 +12,7 @@ Cada projeto tem uma ficha `.md`: o que era, como a régua classificou, compara�
 | [Projeto D](projeto-d.md) | App + painel web | 2–3, poucas diferenças | 5 + 0 + 0 | 13 / 18 / 23 | 18 | Em execução, sem atraso |
 | [Projeto I](projeto-i.md) | PWA | 3, poucas diferenças | 5 + 4 + 0 | 11 / 15 / 20 | ~14 (estimado) | Em execução. Mesmo tipo de produto do Projeto A. Base da revisão de 23/11/2026 (fluxo simples); realizado ainda não medido |
 | [Projetos E e F](projetos-e-f-pendente.md) | ? | ? | ? | não calibrado | 34 / 38 | Em execução |
-| [Projeto H](projeto-h.md) | App nativo, offline | 1 (login em aberto) | 0 + 0 + 1 | 10 / 13 / 20 | — | Em negociação. **Primeiro dimensionado pelas transcrições** do diagnóstico e da apresentação do protótipo: exemplo completo de `leitura-transcricoes.md`, com a proposta em [projeto-h-proposta.md](projeto-h-proposta.md) |
+| [Projeto H](projeto-h.md) | App nativo, offline | 1 (login em aberto) | 0 + 0 + 1 | 10 / 13 / 20 | — | Em negociação. **Primeiro dimensionado pelas transcrições** do diagnóstico e do aprofundamento: exemplo completo de `leitura-transcricoes.md`, com a proposta em [projeto-h-proposta.md](projeto-h-proposta.md) |
 | [Projeto H proposta](projeto-h-proposta.md) | App nativo, offline | 1 (login em aberto) | 0 + 0 + 1 | 10 / 13 / 20 | — | JSON da Proposta Técnica do Projeto H (`scripts/gerar_proposta.py`) |
 | [PetAgenda (fictício)](ficticio-petagenda.md) | App + painel web | 4 | 4 + 0 + 0 | 14 / 18 / 24 | — | Resposta completa de exemplo (sem transcrição) |
 | [PetAgenda proposta (fictício)](ficticio-petagenda-proposta.md) | App + painel web | 4 | 3 + 0 + 1 | 14 / 19 / 26 | — | JSON modelo da Proposta Técnica (`scripts/gerar_proposta.py`) |

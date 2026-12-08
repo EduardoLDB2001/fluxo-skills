@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Simula condições de pagamento e payback sobre o preço do dimensionamento. PRÉVIA, a validar.
 
-Uso:  python3 condicoes_pagamento.py proposta.json [--condicoes condicoes.json] [--margem 0.2]
+Uso:  python3 condicoes_pagamento.py proposta.json [--condicoes condicoes.json] [--porte pequeno|medio|grande] [--ponto min|medio|max]
 
-- Preço: o mesmo de gerar_md.py (fases × custo semanal × markup). Com --margem aplica a margem de preço sugerida pelo score.
+- Preço: o mesmo de gerar_md.py (semanas × valor da semana cheia ou tranquila + margem pelo porte do cliente; o porte vem de
+  cabecalho.porte_cliente ou de --porte). Sem porte, usa só o preço-base e avisa. --ponto escolhe min, médio (padrão) ou máx da faixa.
+- Regras do playbook comercial: parcelas dentro do prazo do projeto; desconto só com gatilho (à vista, assinatura até data, escopo reduzido);
+  nunca desconto no Aprofundamento. O script avisa quando uma condição fere uma regra.
 - Condições: lidas de condicoes.json (exemplos, [aberto]); o script não tem número próprio.
 - Payback: só se a ficha tiver `impacto.valor_mensal_reais` com origem; senão diz que não calcula (não inventa).
 Mostra o que a Fluxo recebe líquido (desconto e taxa) e quando; não decide política comercial.
@@ -38,25 +41,40 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("proposta")
     ap.add_argument("--condicoes", default=os.path.join(AQUI, "condicoes.json"))
-    ap.add_argument("--margem", type=float, default=0.0, help="margem de preço (ex.: 0.2 = +20%%)")
+    ap.add_argument("--porte", choices=["pequeno", "medio", "grande"], help="porte do cliente (padrão: cabecalho.porte_cliente)")
+    ap.add_argument("--ponto", choices=["min", "medio", "max"], default="medio", help="ponto da faixa de margem do porte")
     a = ap.parse_args()
     d = json.load(open(a.proposta, encoding="utf8"))
     cfg = json.load(open(os.path.join(AQUI, "..", "scripts", "precificacao.json"), encoding="utf8"))
     ent = d["dimensionamento"]["entrada"]
     r = c.calcular(ent)
     venda = c.sprints(r["provavel"]) * c.SEMANAS_POR_SPRINT
-    preco = g.precificar(r, venda, cfg)["total"] * (1 + a.margem)
+    porte = a.porte or (d.get("cabecalho") or {}).get("porte_cliente")
+    pr = g.precificar(r, venda, cfg, porte)
+    preco = {"min": pr["total_min"], "medio": pr["total"], "max": pr["total_max"]}[a.ponto] if pr["margem"] else pr["subtotal"]
+    meses = venda / 4.345  # semanas -> meses, para checar o prazo das parcelas
     cj = json.load(open(a.condicoes, encoding="utf8"))
     q = (d.get("qualificacao") or {}).get("impacto") or {}
     vm = q.get("valor_mensal_reais") if q.get("origem") else None
     print(f"# Condições de pagamento — {d['projeto']} (prévia, a validar)\n")
-    print(f"Preço provisório: {reais(preco)}" + (f" (com margem de +{a.margem:.0%})" if a.margem else "") + f" · semanas a vender: {venda}")
-    print("Condições: exemplos de condicoes.json, [aberto]; não são política da Fluxo.\n")
+    print(f"Preço-base: {reais(pr['subtotal'])} · semanas a vender: {venda} (≈ {meses:.1f} meses)")
+    if pr["margem"]:
+        print(f"Margem do porte {pr['porte']} ({pr['margem'][0]:.0%} a {pr['margem'][1]:.0%}): {reais(pr['total_min'])} a {reais(pr['total_max'])}. Simulado no ponto **{a.ponto}**: {reais(preco)}.")
+    else:
+        print("**Porte do cliente não informado: simulando só com o preço-base, sem margem.** Informar o porte (pequeno, médio ou grande).")
+    print("Condições: exemplos de condicoes.json, [aberto]; não são política da Fluxo. Valores de margem e preço por semana: decisão de Eduardo em 08/12/2026, a validar com Augusto.\n")
     print("| Condição | Entrada | Parcelas | Líquido para a Fluxo | Custo da condição |\n|---|---|---|---|---|")
+    avisos = []
     for cond in cj["condicoes"]:
         s = simular(preco, cond)
         par = f"{s['parcelas']}× {reais(s['parcela'])}" if s["parcelas"] else "—"
         print(f"| {cond['nome']} | {reais(s['entrada'])} | {par} | {reais(s['liquido'])} | {reais(s['custo_condicao'])} |")
+        if cond["parcelas"] > meses:
+            avisos.append(f"{cond['nome']}: {cond['parcelas']} parcelas passam do prazo do projeto (≈ {meses:.1f} meses); o playbook pede parcelas dentro do prazo.")
+        if cond["desconto_pct"] and not cond.get("gatilho"):
+            avisos.append(f"{cond['nome']}: desconto de {cond['desconto_pct']:.0%} sem gatilho (à vista, assinatura até uma data ou escopo reduzido); o playbook não prevê desconto sem gatilho, e nunca no Aprofundamento.")
+    for av in avisos:
+        print(f"\n⚠️ {av}")
     pb = payback(preco, vm)
     print()
     if pb is None:

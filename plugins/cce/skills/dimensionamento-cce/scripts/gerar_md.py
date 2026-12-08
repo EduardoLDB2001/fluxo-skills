@@ -26,7 +26,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import proximos_passos  # noqa: E402
 import qualificacao  # noqa: E402
-import seguranca  # noqa: E402
+import avanco  # noqa: E402
 from calcular_faixa import EntradaInvalida, F0_REJEICOES, LACUNAS_TRANSCRICAO, SEMANAS_POR_SPRINT, calcular, fmt, ler_entrada, parte_lacunas, semanas, sprints  # noqa: E402
 
 ORDEM = {"pronto": 0, "atencao": 1, "preliminar": 1, "parado": 2}
@@ -149,31 +149,33 @@ def equipe(cfg, tipo):
     return " + ".join(f"{q} {p}" for p, q in cfg["composicao_por_fase"][tipo].items())
 
 
-def precificar(r, venda, cfg):
-    """Preço pelas fases (semanas centrais) e pela composição de equipe. Sem rótulo de sprint."""
-    sem = cfg["dias_uteis_por_semana"]
-    custo = {}
-    for tipo, comp in cfg["composicao_por_fase"].items():
-        custo[tipo] = sum(q * cfg["papeis"][p]["valor_hora"] * cfg["papeis"][p]["horas_dia"] * sem
-                          for p, q in comp.items())
-    linhas, total_sem, total = [], 0.0, 0.0
+def precificar(r, venda, cfg, porte=None):
+    """Preço por semana: semanas centrais de cada fase × valor da semana (cheia ou tranquila) + margem por porte do cliente.
+    `subtotal` é o preço-base; `total` é o preço sugerido (base + ponto médio da margem do porte; sem porte, igual à base)."""
+    linhas, total_sem, base = [], 0.0, 0.0
+
+    def valor_semana(tipo):
+        return cfg["valor_semana"][cfg["tipo_semana_por_fase"][tipo]]
+
     for nome, (_, central, _) in r["fases"].items():
         tipo = FASE_TIPO[nome.split()[0]]
         if nome.startswith("F5") and r["deploy_pelo_cliente"]:
             central = 0
         if not central:
             continue
-        valor = central * custo[tipo] * (1 + cfg["markup"])
-        linhas.append((nome, tipo, central, custo[tipo], valor))
+        valor = central * valor_semana(tipo)
+        linhas.append((nome, tipo, central, valor_semana(tipo), valor))
         total_sem += central
-        total += valor
+        base += valor
     resto = venda - total_sem
     if resto > 1e-9:  # arredondamento do provável para sprints inteiras
-        valor = resto * custo["desenvolvimento"] * (1 + cfg["markup"])
-        linhas.append(("Arredondamento para sprint inteira", "desenvolvimento", resto, custo["desenvolvimento"], valor))
-        total += valor
-    buffer = total * cfg["buffer_percentual"]
-    return {"linhas": linhas, "subtotal": total, "buffer": buffer, "total": total + buffer}
+        linhas.append(("Arredondamento para sprint inteira", "desenvolvimento", resto, valor_semana("desenvolvimento"), resto * valor_semana("desenvolvimento")))
+        base += resto * valor_semana("desenvolvimento")
+    faixa = cfg["margem_por_porte"].get(porte) if porte else None
+    mn, mx = (faixa if faixa else (0.0, 0.0))
+    meio = (mn + mx) / 2
+    return {"linhas": linhas, "subtotal": base, "porte": porte if faixa else None, "margem": (mn, mx) if faixa else None,
+            "total_min": base * (1 + mn), "total_max": base * (1 + mx), "total": base * (1 + meio), "valor_semana": cfg["valor_semana"]}
 
 
 def conferencia_preco(total, semanas_venda, cfg):
@@ -197,67 +199,78 @@ def conferencia_preco(total, semanas_venda, cfg):
     if por_dia < lo:
         linha += (" O preço calculado não inclui design e usa uma equipe menor do que a dos projetos anteriores; "
                   "antes de enviar ao cliente, conferir com o revisor se a diferença é intencional.")
-    elif total > chi:
+    elif por_dia > hi:
+        linha += (" A referência vem de uma amostra anterior de contratos; o preço por semana definido em 08/12/2026 pode estar acima dela de propósito. "
+                  "Confirmar com o revisor.")
+    if total > chi:
         linha += " O total passa do maior contrato da amostra; vale confirmar o escopo com o revisor."
     return linha
 
 
-CONTRATO = "1"  # versão do contrato do markdown (contrato-md.md). Mudou título de seção ou significado de campo: subir.
+CONTRATO = "2"  # versão do contrato do markdown (contrato-md.md). Mudou título de seção ou significado de campo: subir.
 DECISAO = {
-    "avancar_prototipo": "Avançar para o protótipo: o problema e a prioridade ficaram claros nas reuniões e o score não pede reunião extra.",
-    "nova_reuniao": "Fazer mais uma reunião de diagnóstico antes do protótipo, para fechar as pontas soltas acima.",
+    "avancar_prototipo": "Avançar para o protótipo: quatro ou cinco verdes e nenhum vermelho. Marcar o Aprofundamento em 2 a 3 dias úteis, com os decisores.",
+    "conversa_decisor": "Fazer mais uma conversa curta com o decisor antes de prototipar (vermelho em Decisão).",
+    "conversa_orcamento": "Fazer mais uma conversa curta para alinhar orçamento antes de prototipar (vermelho em Investimento).",
+    "nova_conversa": "Fazer mais uma conversa para fechar os critérios que não estão verdes, antes de investir no protótipo.",
+    "encerrar_porta_aberta": "Encerrar de forma consultiva, com a porta aberta, e registrar o motivo (dois ou mais vermelhos).",
     "completar_ficha": "Antes de decidir, preencher a ficha de qualificação com o que o cliente disse (problema, impacto, prioridade, decisores e orçamento).",
     "consultar_revisor": "Levar ao revisor de CCE antes de qualquer protótipo ou preço: o projeto está parado em critério de parada.",
     "encerrar": "Encerrar a oportunidade de forma amigável, deixando a porta aberta (ver o documento de rejeição).",
 }
 
 
-def linha_seguranca(seg, venda):
-    t = f"**Segurança do dimensionamento:** {seg['pontos']}/100 ({seg['rotulo']})."
-    if seg["semanas_extra"] or seg["margem_preco"]:
-        t += (f" Margem sugerida: +{seg['semanas_extra']} semana{'s' if seg['semanas_extra'] != 1 else ''}"
-              f" e +{seg['margem_preco']:.0%} no preço (provisória).")
-    if seg["reuniao_extra"] == "recomendada":
-        t += " **Reunião extra de diagnóstico: recomendada.**"
+def linha_avanco(av):
+    t = f"**Scorecard de qualificação:** {av['verdes']} verde(s), {av['amarelos']} amarelo(s), {len(av['vermelhos'])} vermelho(s)."
+    if av["reuniao_extra"]:
+        t += " **Mais uma conversa antes do protótipo: recomendada.**"
+    t += f" **Rota sugerida: {av['rota']['codigo']} ({av['rota']['nome']}), provisória.**"
     return t
 
 
-def bloco_ficha(d, seg):
+def bloco_ficha(d, av):
     if not qualificacao.preenchida(d):
         return ""
-    linhas = [[c["rotulo"], qualificacao.ICONE[c["status"]], c["evidencia"] or "—"] for c in (seg["criterios"] if seg else qualificacao.avaliar(d))]
-    partes = [tabela(["O que precisamos saber", "Situação", "O que o cliente disse"], linhas)]
+    linhas = [[c["rotulo"], qualificacao.ICONE_COR[c["cor"]], c["evidencia"] or "não discutido (conta como amarelo)"] for c in (av["criterios"] if av else qualificacao.avaliar(d))]
+    partes = [tabela(["O que precisamos saber", "Semáforo", "O que o cliente disse"], linhas)]
     falas = qualificacao.falas_cliente(d)
     if falas:
-        partes.append("**Falas do cliente** (para recapitular com as palavras dele na apresentação do protótipo):\n" +
+        partes.append("**Falas do cliente** (para recapitular com as palavras dele no Aprofundamento):\n" +
                       lista(f"“{f['fala']}” — {f.get('quem') or 'cliente'}" + (f" ({f['origem']})" if f.get("origem") else "") for f in falas))
     return "\n\n".join(partes)
 
 
-def bloco_seguranca(seg, venda, preco):
-    partes = [f"**Score: {seg['pontos']}/100 ({seg['rotulo']}).** Mede quanto do dimensionamento se apoia no que o cliente disse. "
-              "Pesos, faixas e margens são **provisórios** (a validar pelo revisor de CCE) e não mudam a faixa da régua."]
-    if seg["semanas_extra"] or seg["margem_preco"]:
-        m = f"**Margem sugerida:** prazo +{seg['semanas_extra']} semana{'s' if seg['semanas_extra'] != 1 else ''} ({venda} → {seg['venda_com_margem']} semanas)"
-        if seg["preco_com_margem"] and preco:
-            m += f" e preço +{seg['margem_preco']:.0%} ({reais(preco['total'])} → {reais(seg['preco_com_margem'])})"
-        partes.append(m + ". A margem sai quando as pontas soltas forem fechadas.")
-    if seg["pontas_soltas"]:
-        partes.append("**Pontas soltas que tiram segurança:**\n" + lista(seg["pontas_soltas"]))
+def bloco_avanco(av):
+    partes = [f"**Semáforo:** {av['verdes']} verde(s), {av['amarelos']} amarelo(s), {len(av['vermelhos'])} vermelho(s). "
+              "Regra do playbook comercial de CCE: quatro ou cinco verdes e nenhum vermelho avança; vermelho em Decisão ou Investimento pede mais uma "
+              "conversa curta; dois ou mais vermelhos encerram com a porta aberta. Critério não discutido conta como amarelo. O semáforo não muda a faixa de semanas nem o preço."]
+    if av["pontas_soltas"]:
+        partes.append("**Pontas soltas que tiram segurança:**\n" + lista(av["pontas_soltas"]))
     else:
         partes.append("**Pontas soltas:** nenhuma.")
-    if seg["reuniao_extra"] != "nao":
-        quando = "recomendada" if seg["reuniao_extra"] == "recomendada" else "opcional"
-        partes.append(f"**Reunião extra de diagnóstico: {quando}.** Perguntas para fechar as pontas soltas:\n" +
-                      lista(seg["perguntas_reuniao"] or ["Rever com o cliente os pontos acima."]))
-    partes.append(f"**Decisão de avanço** (recomendação; quem decide é o gerente): {DECISAO[seg['decisao']]}")
-    if seg["sugestao_pro"]:
+    if av["reuniao_extra"]:
+        partes.append("**Perguntas para a próxima conversa:**\n" + lista(av["perguntas_reuniao"] or ["Rever com o cliente os pontos acima."]))
+    nota = " (o playbook não cobre este caso; tratado como mais uma conversa [inferido])" if av["regra_nao_coberta"] else ""
+    partes.append(f"**Decisão de avanço** (recomendação; quem decide é o gerente): {DECISAO[av['decisao']]}{nota} Motivo: {av['motivo']}")
+    ro = av["rota"]
+    partes.append(f"**Rota sugerida (provisória): {ro['codigo']} — {ro['nome']}.** {ro['descricao']} Por quê: {'; '.join(ro['motivos'])}. {ro['nota']}\n\n_{ro['aviso']}_")
+    if av["sugestao_pro"]:
         partes.append("**Sugestão (opcional, nunca imposição):** como é um produto novo para o mercado e ninguém validou ainda se o público pagaria por ele, "
                       "vale conversar com PRO (a confirmar) sobre um discovery curto de validação de demanda e disposição a pagar, antes ou junto do protótipo.")
     return "\n\n".join(partes)
 
 
-def montar(d, r, entrada, status, motivos, preco, cfg, sdim=None):
+def bloco_checklist(av):
+    from checklist import ICONE
+    linhas = [[l["tema"], ICONE[l["status"]], l["nota"] or l["confirmar"], l["por_que"]] for l in av["checklist"]]
+    partes = ["Pré-preenchido com o que as reuniões já disseram. Levar ao Aprofundamento só os itens em aberto que se aplicam ao projeto.",
+              tabela(["Tema", "Situação", "O que já sabemos ou falta confirmar", "Por que mexe em prazo e preço"], linhas)]
+    if av["premissas"]:
+        partes.append("**Premissas a escrever na proposta enquanto não houver resposta:**\n" + lista(av["premissas"]))
+    return "\n\n".join(partes)
+
+
+def montar(d, r, entrada, status, motivos, preco, cfg, sdim=None):  # sdim = resultado de avanco.calcular
     cab = d.get("cabecalho", {})
     venda = sprints(r["provavel"]) * SEMANAS_POR_SPRINT
     parte = parte_lacunas(entrada, r)
@@ -279,13 +292,13 @@ def montar(d, r, entrada, status, motivos, preco, cfg, sdim=None):
         s.append(f"**Prazo recomendado:** {venda} semanas ({venda // SEMANAS_POR_SPRINT} sprints de {SEMANAS_POR_SPRINT} semana{'s' if SEMANAS_POR_SPRINT != 1 else ''}){parte}, mais as semanas off.")
         s.append(f"**Faixa:** otimista {semanas(r['otimista'])} · provável {semanas(r['provavel'])} · "
                  f"conservador {semanas(r['conservador'])} semanas. Não vender abaixo de {semanas(r['otimista'])}.")
-        s.append(f"**Preço (provisório):** {reais(preco['total'])} — ver seção @@preco@@.")
+        s.append(f"**Preço (provisório):** {reais(preco['subtotal'])} (base)" + (f"; com a margem do porte {preco['porte']}, {reais(preco['total_min'])} a {reais(preco['total_max'])}" if preco["margem"] else "; porte do cliente não informado") + " — ver seção @@preco@@.")
     if r.get("a_confirmar"):
         ac = r["a_confirmar"]
         s.append(f"**Fora da conta:** {ac['jornadas']} {'jornada' if ac['jornadas'] == 1 else 'jornadas'} a confirmar. Se entrarem: +{fmt(ac['semanas'][1])} semanas "
                  f"no provável, vender {ac['venda_com']}.")
     if sdim:
-        s.append(linha_seguranca(sdim, venda))
+        s.append(linha_avanco(sdim))
     s += ["", f"**Cliente/projeto:** {cab.get('cliente_projeto', projeto)} · **Gerente:** {cab.get('responsavel_comercial') or '______'}"
           f" · **Data:** {cab.get('data_envio') or '______'}"]
     calls = [f"{c.get('call', '?')} ({c.get('data', 'sem data')})" for c in cab.get("transcricoes", [])]
@@ -344,7 +357,7 @@ def montar(d, r, entrada, status, motivos, preco, cfg, sdim=None):
     corpo = []
     if st.get("itens"):
         corpo.append(lista(f"**{k}:** {v}" for k, v in st["itens"]))
-    corpo.append("_Stack sempre como premissa a validar na imersão; a stack padrão de CCE ainda está em definição._")
+    corpo.append("_Stack provisória (React, Nest e PostgreSQL, decisão de 08/12/2026), sempre como premissa a validar com o tech lead de CCE na imersão._")
     sec("stack", "Stack proposta", "\n\n".join(corpo))
     cr = d.get("cronograma", {})
     if cr.get("sprints"):
@@ -358,19 +371,26 @@ def montar(d, r, entrada, status, motivos, preco, cfg, sdim=None):
     if status == "parado":
         sec("preco", "Precificação", "Não calculada: projeto parado no F0.")
     else:
-        linhas = [[n, equipe(cfg, t), fmt(w), reais(c), reais(v)] for n, t, w, c, v in preco["linhas"]]
-        linhas.append(["**Subtotal**", "", f"**{venda}**", "", f"**{reais(preco['subtotal'])}**"])
-        if cfg["buffer_percentual"]:
-            linhas.append([f"Buffer ({cfg['buffer_percentual']:.0%})", "", "", "", reais(preco["buffer"])])
-        linhas.append(["**Total**", "", "", "", f"**{reais(preco['total'])}**"])
+        linhas = [[n, equipe(cfg, t), cfg["tipo_semana_por_fase"][t], fmt(w), reais(c), reais(v)] for n, t, w, c, v in preco["linhas"]]
+        linhas.append(["**Preço-base**", "", "", f"**{venda}**", "", f"**{reais(preco['subtotal'])}**"])
+        if preco["margem"]:
+            mn, mx = preco["margem"]
+            linhas.append([f"Margem do porte {preco['porte']} ({mn:.0%} a {mx:.0%})", "", "", "", "", f"{reais(preco['subtotal'] * mn)} a {reais(preco['subtotal'] * mx)}"])
+            linhas.append(["**Preço sugerido** (ponto médio da margem)", "", "", "", "", f"**{reais(preco['total'])}**"])
         deploy = ("O deploy fica com o cliente: está fora do escopo, do prazo e do preço, e a garantia de 90 dias não se aplica."
                   if r["deploy_pelo_cliente"] else "")
+        if preco["margem"]:
+            nota_margem = (f"Margem para o porte **{preco['porte']}** do cliente: de {reais(preco['total_min'])} a {reais(preco['total_max'])}. "
+                           "Quem escolhe o ponto dentro da faixa é o gerente com o revisor de CCE.")
+        else:
+            nota_margem = ("**Porte do cliente não informado (pequeno, médio ou grande): a margem não foi aplicada.** "
+                           "Perguntar ao gerente; a margem é de 5 a 10% (pequeno), 10 a 15% (médio) e até 20% (grande) [a validar].")
         sec("preco", "Precificação (provisória)",
-            tabela(["Fase", "Equipe", "Semanas", "Custo por semana", "Preço"], linhas) +
-            f"\n\nPreço = semanas centrais de cada fase × custo semanal da equipe × (1 + markup de {cfg['markup']:.0%}). "
-            "Valores por hora e markup da planilha de precificação; **composição de equipe (por cargo) e buffer a validar** "
-            "pelo revisor de CCE. Sem design na conta. Semanas off e garantia de 90 dias não são cobradas. " + deploy +
-            conferencia_preco(preco["total"], venda, cfg))
+            tabela(["Fase", "Equipe (referência)", "Tipo de semana", "Semanas", "Valor por semana", "Preço"], linhas) +
+            f"\n\nPreço-base = semanas centrais de cada fase × valor da semana (cheia R$ {cfg['valor_semana']['cheia']:,.0f}; tranquila R$ {cfg['valor_semana']['tranquila']:,.0f}). ".replace(",", ".") +
+            "A equipe é só referência (cargo e quantidade) e não entra na conta. " + nota_margem +
+            " Sem design na conta. Semanas off e garantia de 90 dias não são cobradas. " + deploy +
+            conferencia_preco(preco["subtotal"], venda, cfg))
     pr = d.get("prototipo_briefing", {})
     if pr:
         corpo = []
@@ -405,7 +425,8 @@ def montar(d, r, entrada, status, motivos, preco, cfg, sdim=None):
             if not any(pergunta == x[2] for x in linhas_lac if len(x) > 2):
                 linhas_lac.append(["Ponto em aberto", a["texto"], pergunta, a.get("provisorio", "a confirmar")])
     if sdim:
-        sec("seguranca_dim", "Segurança do dimensionamento e decisão de avanço", bloco_seguranca(sdim, venda, preco))
+        sec("avanco", "Scorecard de qualificação e decisão de avanço", bloco_avanco(sdim))
+        sec("checklist", "Checklist técnico", bloco_checklist(sdim))
     sec("lacunas", "Perguntas para o cliente (via gerente)",
         tabela(["Assunto", "O que não ficou claro nas reuniões", "Pergunta para o cliente", "O que assumimos por enquanto"], linhas_lac)
         if linhas_lac else "Sem perguntas: tudo veio das reuniões.")
@@ -472,8 +493,8 @@ def main():
         return
     status, motivos = calcular_status(d, entrada, r)
     venda = sprints(r["provavel"]) * SEMANAS_POR_SPRINT
-    preco = precificar(r, venda, cfg) if status != "parado" else None
-    seg = seguranca.calcular(d, entrada, r, status, venda, preco["total"] if preco else None, LACUNAS_TRANSCRICAO)
+    preco = precificar(r, venda, cfg, (d.get("cabecalho") or {}).get("porte_cliente")) if status != "parado" else None
+    seg = avanco.calcular(d, entrada, r, status, venda, LACUNAS_TRANSCRICAO)
     texto = montar(d, r, entrada, status, motivos, preco, cfg, seg)
     pasta = a.saida or os.path.dirname(os.path.abspath(a.entrada))
     os.makedirs(pasta, exist_ok=True)
@@ -482,9 +503,12 @@ def main():
     print(f"MD: {destino}")
     print(f"Status: {status}" + (f" ({'; '.join(motivos)})" if motivos else ""))
     print(f"Faixa: otimista {semanas(r['otimista'])} · provável {semanas(r['provavel'])} · conservador {semanas(r['conservador'])} · vender {venda}")
-    print(f"Preço: {reais(preco['total']) if preco else 'não calculado (parado)'}")
-    print(f"Segurança: {seg['pontos']}/100 ({seg['rotulo']}); margem sugerida +{seg['semanas_extra']} sem e +{seg['margem_preco']:.0%} no preço; "
-          f"reunião extra: {seg['reuniao_extra']}; decisão de avanço: {seg['decisao']}")
+    if preco:
+        print(f"Preço-base: {reais(preco['subtotal'])}" + (f" · porte {preco['porte']}: {reais(preco['total_min'])} a {reais(preco['total_max'])} (sugerido {reais(preco['total'])})" if preco["margem"] else " · porte do cliente não informado: sem margem"))
+    else:
+        print("Preço: não calculado (parado)")
+    print(f"Scorecard: {seg['verdes']} verdes, {seg['amarelos']} amarelos, {len(seg['vermelhos'])} vermelhos; decisão de avanço: {seg['decisao']}; "
+          f"rota sugerida (provisória): {seg['rota']['codigo']}; checklist técnico: {sum(1 for l in seg['checklist'] if l['status'] == 'aberto')} tema(s) em aberto")
     if r["paradas"]:
         print("PARADO:", *r["paradas"], sep="\n  - ")
     print(proximos_passos.texto(proximos_passos.passos(d, status, bool(glob.glob(os.path.join(pasta, "[[]Protótipo[]]*.html"))), bool(d.get("dimensionamento", {}).get("cortes")), seg)))

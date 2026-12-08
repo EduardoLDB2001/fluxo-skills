@@ -1,6 +1,6 @@
 ---
 name: revisar-diagnostico
-description: Revisa como o gerente comercial de CCE (Fluxo) conduziu a reunião de Diagnóstico ou de Apresentação de Protótipo, a partir da transcrição — o que ficou claro, o que faltou perguntar, o que apertar na próxima. Uso privado do usuário. Use quando pedirem "revisa minha reunião", "como fui no diagnóstico", "revisão da apresentação do protótipo" ou colarem uma transcrição para avaliar a condução.
+description: Revisa como o gerente comercial de CCE (Fluxo) conduziu a reunião de Diagnóstico ou de Aprofundamento, a partir da transcrição — o que ficou claro, o que faltou perguntar, o que apertar na próxima. Uso privado do usuário. Use quando pedirem "revisa minha reunião", "como fui no diagnóstico", "revisão do aprofundamento" ou colarem uma transcrição para avaliar a condução.
 ---
 
 # Revisar a reunião (CCE · Fluxo)
@@ -12,7 +12,7 @@ Não é a revisão do dimensionamento (essa é do revisor de CCE) nem é um julg
 ## Dois modos
 
 - **Diagnóstico** (padrão): a primeira reunião com o lead.
-- **Apresentação de Protótipo**: a reunião em que o protótipo é mostrado tela a tela. Mesmo procedimento, com a grade extra do fim deste arquivo.
+- **Aprofundamento**: a reunião em que o protótipo é mostrado tela a tela. Mesmo procedimento, com a grade extra do fim deste arquivo.
 
 ## Procedimento
 
@@ -40,7 +40,7 @@ Não é a revisão do dimensionamento (essa é do revisor de CCE) nem é um julg
 9. **Próximos passos** com responsável e data.
 10. **Postura:** sem promessa de preço, prazo ou escopo; sem desqualificar a ferramenta atual do cliente.
 
-## Grade extra: Apresentação de Protótipo
+## Grade extra: Aprofundamento
 
 1. **Contextualização:** lembrar o problema e as palavras do cliente que o protótipo responde, antes de abrir as telas.
 2. **Fluxo tela a tela:** cada jornada mostrada na ordem de uso, com pausa para o cliente reagir.

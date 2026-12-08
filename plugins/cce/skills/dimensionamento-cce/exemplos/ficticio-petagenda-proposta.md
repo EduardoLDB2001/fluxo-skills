@@ -19,7 +19,7 @@ Gerar o PDF: `python ../scripts/gerar_proposta.py ficticio-petagenda-proposta.md
         "link": "gravação no transcrição"
       },
       {
-        "call": "apresentação do protótipo",
+        "call": "aprofundamento",
         "data": "12/03",
         "link": "gravação no transcrição"
       }
@@ -319,7 +319,7 @@ Gerar o PDF: `python ../scripts/gerar_proposta.py ficticio-petagenda-proposta.md
   "dependencia_externa_sem_confirmacao": false,
   "dimensionamento": {
     "entrada": {
-      "projeto": "PetAgenda, a partir do diagnóstico e da apresentação do protótipo (exemplo fictício)",
+      "projeto": "PetAgenda, a partir do diagnóstico e do aprofundamento (exemplo fictício)",
       "f0": {
         "stack_exigida_fora_da_lista": false,
         "sla_ou_sustentacao": false,
@@ -376,11 +376,11 @@ Gerar o PDF: `python ../scripts/gerar_proposta.py ficticio-petagenda-proposta.md
     },
     "criterios": {
       "F1": "Base. As duas calls existem; referência citada no diagnóstico (não atípico).",
-      "F2": "apresentação do protótipo: 4 perfis, Recepção e Veterinário com módulos próprios = grandes diferenças; dados separados por clínica.",
+      "F2": "aprofundamento: 4 perfis, Recepção e Veterinário com módulos próprios = grandes diferenças; dados separados por clínica.",
       "F3": "3 fluxos comuns (2.2, 2.4, 2.5) + 1 com RN específica (2.3, rotina agendada). Fator por fluxo: a rotina só no app (x1,2), dois fluxos só no painel (x1) e um nos dois códigos (x1,4). Mercado Pago bi_doc; push uni_doc.",
       "F4": "Base; cliente com validação semanal (transcrição · 12/03).",
       "F5": "Painel web + app.",
-      "F6": "App comum nas lojas (apresentação do protótipo)."
+      "F6": "App comum nas lojas (aprofundamento)."
     },
     "atencao": [
       "A regra \"rotina agendada vira RN específica\" ainda não foi calibrada; como fluxo comum, o provável cairia para 16,75 semanas (venda de 18)."

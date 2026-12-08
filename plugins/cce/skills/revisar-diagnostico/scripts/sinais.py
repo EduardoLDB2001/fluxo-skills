@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sinais objetivos de uma transcrição de reunião (Diagnóstico ou Apresentação de Protótipo).
+"""Sinais objetivos de uma transcrição de reunião (Diagnóstico ou Aprofundamento).
 
 Só conta o que dá para contar: quem falou quanto, perguntas, cobertura de critérios por léxico,
 promessa de preço ou prazo, recapitulação, próximos passos. A leitura qualitativa é da skill (SKILL.md).
