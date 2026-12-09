@@ -4,7 +4,7 @@ Vive dentro de `dimensionamento-cce` porque usa o mesmo preço e a mesma qualifi
 
 ## O que faz
 
-1. Pega o preço provisório por semana (semanas centrais de cada fase × R$ 2.300 na semana cheia ou R$ 1.150 na tranquila; `scripts/precificacao.json`), mais a margem do porte do cliente (pequeno 5 a 10%, médio 10 a 15%, grande até 20%; `--porte`, `--ponto min|medio|max`). Sem porte, só o preço-base.
+1. Pega o preço provisório por semana (semanas centrais de cada fase × R$ 2.300 na semana cheia ou R$ 1.150 na tranquila; `scripts/precificacao.json`), mais a margem do porte do cliente (pequeno 5 a 10%, médio 10 a 15%, grande até 20%; `--porte`, `--ponto min|medio|max`). Sem porte, vale o médio e o script avisa que foi assumido.
 2. Simula as condições de `precificacao/condicoes.json`: entrada, parcelas, desconto e taxa. Mostra o que a Fluxo recebe líquido e o custo de cada condição.
 3. Calcula o payback **só** se a ficha tiver o impacto mensal em reais dito pelo cliente, com origem. Sem isso, não calcula e devolve a pergunta que falta.
 

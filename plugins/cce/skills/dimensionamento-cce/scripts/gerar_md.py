@@ -171,10 +171,12 @@ def precificar(r, venda, cfg, porte=None):
     if resto > 1e-9:  # arredondamento do provável para sprints inteiras
         linhas.append(("Arredondamento para sprint inteira", "desenvolvimento", resto, valor_semana("desenvolvimento"), resto * valor_semana("desenvolvimento")))
         base += resto * valor_semana("desenvolvimento")
-    faixa = cfg["margem_por_porte"].get(porte) if porte else None
-    mn, mx = (faixa if faixa else (0.0, 0.0))
+    assumido = porte not in cfg["margem_por_porte"]
+    if assumido:
+        porte = cfg["porte_padrao"]  # sem porte claro, vale o médio
+    mn, mx = cfg["margem_por_porte"][porte]
     meio = (mn + mx) / 2
-    return {"linhas": linhas, "subtotal": base, "porte": porte if faixa else None, "margem": (mn, mx) if faixa else None,
+    return {"linhas": linhas, "subtotal": base, "porte": porte, "porte_assumido": assumido, "margem": (mn, mx),
             "total_min": base * (1 + mn), "total_max": base * (1 + mx), "total": base * (1 + meio), "valor_semana": cfg["valor_semana"]}
 
 
@@ -292,7 +294,7 @@ def montar(d, r, entrada, status, motivos, preco, cfg, sdim=None):  # sdim = res
         s.append(f"**Prazo recomendado:** {venda} semanas ({venda // SEMANAS_POR_SPRINT} sprints de {SEMANAS_POR_SPRINT} semana{'s' if SEMANAS_POR_SPRINT != 1 else ''}){parte}, mais as semanas off.")
         s.append(f"**Faixa:** otimista {semanas(r['otimista'])} · provável {semanas(r['provavel'])} · "
                  f"conservador {semanas(r['conservador'])} semanas. Não vender abaixo de {semanas(r['otimista'])}.")
-        s.append(f"**Preço (provisório):** {reais(preco['subtotal'])} (base)" + (f"; com a margem do porte {preco['porte']}, {reais(preco['total_min'])} a {reais(preco['total_max'])}" if preco["margem"] else "; porte do cliente não informado") + " — ver seção @@preco@@.")
+        s.append(f"**Preço (provisório):** {reais(preco['subtotal'])} (base)" + (f"; com a margem do porte {preco['porte']}{' (assumido, a confirmar)' if preco['porte_assumido'] else ''}, {reais(preco['total_min'])} a {reais(preco['total_max'])}") + " — ver seção @@preco@@.")
     if r.get("a_confirmar"):
         ac = r["a_confirmar"]
         s.append(f"**Fora da conta:** {ac['jornadas']} {'jornada' if ac['jornadas'] == 1 else 'jornadas'} a confirmar. Se entrarem: +{fmt(ac['semanas'][1])} semanas "
@@ -375,16 +377,15 @@ def montar(d, r, entrada, status, motivos, preco, cfg, sdim=None):  # sdim = res
         linhas.append(["**Preço-base**", "", "", f"**{venda}**", "", f"**{reais(preco['subtotal'])}**"])
         if preco["margem"]:
             mn, mx = preco["margem"]
-            linhas.append([f"Margem do porte {preco['porte']} ({mn:.0%} a {mx:.0%})", "", "", "", "", f"{reais(preco['subtotal'] * mn)} a {reais(preco['subtotal'] * mx)}"])
+            linhas.append([f"Margem do porte {preco['porte']}{' (assumido)' if preco['porte_assumido'] else ''} ({mn:.0%} a {mx:.0%})", "", "", "", "", f"{reais(preco['subtotal'] * mn)} a {reais(preco['subtotal'] * mx)}"])
             linhas.append(["**Preço sugerido** (ponto médio da margem)", "", "", "", "", f"**{reais(preco['total'])}**"])
         deploy = ("O deploy fica com o cliente: está fora do escopo, do prazo e do preço, e a garantia de 90 dias não se aplica."
                   if r["deploy_pelo_cliente"] else "")
-        if preco["margem"]:
-            nota_margem = (f"Margem para o porte **{preco['porte']}** do cliente: de {reais(preco['total_min'])} a {reais(preco['total_max'])}. "
-                           "Quem escolhe o ponto dentro da faixa é o gerente com o revisor de CCE.")
-        else:
-            nota_margem = ("**Porte do cliente não informado (pequeno, médio ou grande): a margem não foi aplicada.** "
-                           "Perguntar ao gerente; a margem é de 5 a 10% (pequeno), 10 a 15% (médio) e até 20% (grande) [a validar].")
+        nota_margem = (f"Margem para o porte **{preco['porte']}** do cliente: de {reais(preco['total_min'])} a {reais(preco['total_max'])}. "
+                       "Quem escolhe o ponto dentro da faixa é o gerente com o revisor de CCE.")
+        if preco["porte_assumido"]:
+            nota_margem = ("**Porte do cliente não informado: usei o médio (10 a 15%) por padrão.** Confirmar o porte com o gerente "
+                           "(pequeno 5 a 10%, médio 10 a 15%, grande até 20% [a validar]). " + nota_margem)
         sec("preco", "Precificação (provisória)",
             tabela(["Fase", "Equipe (referência)", "Tipo de semana", "Semanas", "Valor por semana", "Preço"], linhas) +
             f"\n\nPreço-base = semanas centrais de cada fase × valor da semana (cheia R$ {cfg['valor_semana']['cheia']:,.0f}; tranquila R$ {cfg['valor_semana']['tranquila']:,.0f}). ".replace(",", ".") +
@@ -504,7 +505,7 @@ def main():
     print(f"Status: {status}" + (f" ({'; '.join(motivos)})" if motivos else ""))
     print(f"Faixa: otimista {semanas(r['otimista'])} · provável {semanas(r['provavel'])} · conservador {semanas(r['conservador'])} · vender {venda}")
     if preco:
-        print(f"Preço-base: {reais(preco['subtotal'])}" + (f" · porte {preco['porte']}: {reais(preco['total_min'])} a {reais(preco['total_max'])} (sugerido {reais(preco['total'])})" if preco["margem"] else " · porte do cliente não informado: sem margem"))
+        print(f"Preço-base: {reais(preco['subtotal'])} · porte {preco['porte']}{' (ASSUMIDO: não informado; perguntar ao usuário)' if preco['porte_assumido'] else ''}: {reais(preco['total_min'])} a {reais(preco['total_max'])} (sugerido {reais(preco['total'])})")
     else:
         print("Preço: não calculado (parado)")
     print(f"Scorecard: {seg['verdes']} verdes, {seg['amarelos']} amarelos, {len(seg['vermelhos'])} vermelhos; decisão de avanço: {seg['decisao']}; "

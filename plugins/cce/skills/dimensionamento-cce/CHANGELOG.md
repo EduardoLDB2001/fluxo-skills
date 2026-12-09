@@ -3,7 +3,7 @@
 ## 2026-12-08.1 (semáforo de qualificação, rota A/B/C, checklist técnico, preço por semana)
 - **Semáforo de qualificação** no lugar do score 0 a 100: cada critério da ficha é verde, amarelo ou vermelho ("não discutido" é amarelo). Regra: 4 ou 5 verdes sem vermelho avançam; vermelho em Decisão ou Investimento pede mais uma conversa curta; 2 ou mais vermelhos encerram com a porta aberta. Casos não cobertos viram "mais uma conversa" com aviso.
 - **Rota A, B ou C** sugerida (provisória; decisão final do gerente com o coordenador) e **checklist técnico de 10 temas** pré-preenchido; tema em aberto vira premissa da proposta. Novos campos opcionais na ficha e `checklist_tecnico` no JSON.
-- **Preço por semana:** R$ 2.300 na semana cheia (desenvolvimento) e R$ 1.150 na tranquila (imersão, setup, teste, deploy, publicação); sem hora, markup nem buffer. **Margem por porte do cliente** (`cabecalho.porte_cliente`): pequeno 5 a 10%, médio 10 a 15%, grande até 20%. Sem porte, só o preço-base e o pedido do porte.
+- **Preço por semana:** R$ 2.300 na semana cheia (desenvolvimento) e R$ 1.150 na tranquila (imersão, setup, teste, deploy, publicação); sem hora, markup nem buffer. **Margem por porte do cliente** (`cabecalho.porte_cliente`): pequeno 5 a 10%, médio 10 a 15%, grande até 20%. Sem porte claro, vale o médio (assumido e avisado); a skill tenta extrair da transcrição e pergunta ao usuário.
 - **Condições de pagamento:** avisos do playbook (parcelas dentro do prazo, desconto só com gatilho); `--porte` e `--ponto` no lugar de `--margem`.
 - **Contrato do markdown v2** (seções novas e renomeadas); `validar_md.py` e `contrato-md.md` atualizados.
 - Segundo encontro renomeado para **Aprofundamento** em toda a skill. Stack provisória: React, Nest e PostgreSQL.

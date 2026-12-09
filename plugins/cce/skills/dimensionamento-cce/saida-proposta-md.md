@@ -32,7 +32,7 @@ Os números das seções são sequenciais e calculados pelo script (seção sem 
 | `pontos_abertos` (nunca vazio; item em texto, ou `{texto, muda_escopo, pergunta, provisorio}`) | Pontos em aberto. Item com `muda_escopo: true` vira linha na seção de perguntas automaticamente |
 | `perfil_projeto` (`gestao_interna` ou `inovacao`; opcional) | Define se a decisão de avanço traz a sugestão de discovery com PRO (só `inovacao` sem demanda validada) |
 | `qualificacao` (opcional; ver abaixo) | Ficha de qualificação com semáforo, decisão de avanço e rota |
-| `cabecalho.porte_cliente` (`pequeno`, `medio`, `grande`) | Define a margem do preço; sem ele o preço sai só como base e o script pede o porte |
+| `cabecalho.porte_cliente` (`pequeno`, `medio`, `grande`) | Define a margem do preço; extrair da transcrição ou perguntar ao usuário; sem ele vale o médio e o markdown avisa que foi assumido |
 | `checklist_tecnico` (opcional) | Por tema: `{status: confirmado\|citado\|aberto\|nao_se_aplica, nota, lacuna_pontual}`; sobrescreve o que o script deduz |
 | `dimensionamento.lacunas` (`[assunto, o que não ficou claro, pergunta, o que assumimos por enquanto]`) | Perguntas para o cliente (via gerente) |
 | `duvidas_revisor` (lista), `dimensionamento.atencao` | 15: mensagem para o revisor |

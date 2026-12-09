@@ -215,7 +215,7 @@ confere("checklist técnico: 10 temas e premissas para a proposta", "## 9. Check
 confere("rota A provisória, com aviso de direção em construção", "Rota sugerida (provisória): A" in md19 and "Direção em construção" in md19)
 confere("o semáforo não muda a faixa nem o prazo recomendado", "**Prazo recomendado:** 22 semanas" in md19 and "otimista 17" in md19)
 confere("próximos passos: mais uma conversa vem primeiro e recomendada", "1. Marcar mais uma conversa antes do protótipo" in p19.stdout)
-confere("sem porte: não aplica margem e pede o porte", "Porte do cliente não informado" in md_de({**copy.deepcopy(rota), "projeto": "SemPorte", "cabecalho": {k: v for k, v in rota["cabecalho"].items() if k != "porte_cliente"}}, "SemPorte")[1])
+confere("sem porte: assume médio (R$ 48.070 a R$ 50.255 sobre a base de R$ 43.700) e avisa", "R$ 48.070 a R$ 50.255" in md_de({**copy.deepcopy(rota), "projeto": "SemPorte2", "cabecalho": {k: v for k, v in rota["cabecalho"].items() if k != "porte_cliente"}}, "SemPorte2")[1] and "usei o médio" in md_de({**copy.deepcopy(rota), "projeto": "SemPorte", "cabecalho": {k: v for k, v in rota["cabecalho"].items() if k != "porte_cliente"}}, "SemPorte")[1])
 # ficha cheia: avançar para o protótipo
 cheia = copy.deepcopy(rota); cheia["projeto"] = "Cheia"
 cheia["cabecalho"]["transcricoes"].append({"call": "aprofundamento", "data": "09/12/2026"})

@@ -1,5 +1,5 @@
 {
-  "_aviso": "PROVISÓRIO. Desde 08/12/2026 o preço é por SEMANA, não por hora (decisão de Eduardo): R$ 2.300 por semana cheia (desenvolvimento) e R$ 1.150 por semana mais tranquila (imersão, setup, teste, deploy, publicação). A margem depende do porte do cliente (compliance): pequeno 5 a 10%, médio 10 a 15%, grande até 20%. [aberto] o mínimo da faixa 'grande' (15%) é suposição; critério de porte do cliente a definir; a composição de equipe é só de referência e não entra no preço (só cargo e quantidade, sem nomes).",
+  "_aviso": "PROVISÓRIO. Desde 08/12/2026 o preço é por SEMANA, não por hora (decisão de Eduardo): R$ 2.300 por semana cheia (desenvolvimento) e R$ 1.150 por semana mais tranquila (imersão, setup, teste, deploy, publicação). A margem depende do porte do cliente (compliance): pequeno 5 a 10%, médio 10 a 15%, grande até 20%. [aberto] o mínimo da faixa 'grande' (15%) é suposição; critério de porte do cliente a definir; a composição de equipe é só de referência e não entra no preço (só cargo e quantidade, sem nomes). Sem porte claro, vale o médio (decisão de Eduardo, 08/12/2026): a skill tenta extrair o porte da transcrição e pergunta ao usuário.",
   "semanas_por_sprint": 1,
   "dias_uteis_por_semana": 5,
   "valor_semana": {
@@ -59,5 +59,6 @@
       16000,
       71000
     ]
-  }
+  },
+  "porte_padrao": "medio"
 }

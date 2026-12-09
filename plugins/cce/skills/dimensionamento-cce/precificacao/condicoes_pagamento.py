@@ -51,17 +51,14 @@ def main():
     venda = c.sprints(r["provavel"]) * c.SEMANAS_POR_SPRINT
     porte = a.porte or (d.get("cabecalho") or {}).get("porte_cliente")
     pr = g.precificar(r, venda, cfg, porte)
-    preco = {"min": pr["total_min"], "medio": pr["total"], "max": pr["total_max"]}[a.ponto] if pr["margem"] else pr["subtotal"]
+    preco = {"min": pr["total_min"], "medio": pr["total"], "max": pr["total_max"]}[a.ponto]
     meses = venda / 4.345  # semanas -> meses, para checar o prazo das parcelas
     cj = json.load(open(a.condicoes, encoding="utf8"))
     q = (d.get("qualificacao") or {}).get("impacto") or {}
     vm = q.get("valor_mensal_reais") if q.get("origem") else None
     print(f"# Condições de pagamento — {d['projeto']} (prévia, a validar)\n")
     print(f"Preço-base: {reais(pr['subtotal'])} · semanas a vender: {venda} (≈ {meses:.1f} meses)")
-    if pr["margem"]:
-        print(f"Margem do porte {pr['porte']} ({pr['margem'][0]:.0%} a {pr['margem'][1]:.0%}): {reais(pr['total_min'])} a {reais(pr['total_max'])}. Simulado no ponto **{a.ponto}**: {reais(preco)}.")
-    else:
-        print("**Porte do cliente não informado: simulando só com o preço-base, sem margem.** Informar o porte (pequeno, médio ou grande).")
+    print(f"Margem do porte {pr['porte']}{' (**ASSUMIDO: porte não informado, usei o médio; confirmar**)' if pr['porte_assumido'] else ''} ({pr['margem'][0]:.0%} a {pr['margem'][1]:.0%}): {reais(pr['total_min'])} a {reais(pr['total_max'])}. Simulado no ponto **{a.ponto}**: {reais(preco)}.")
     print("Condições: exemplos de condicoes.json, [aberto]; não são política da Fluxo. Valores de margem e preço por semana: decisão de Eduardo em 08/12/2026, a validar com Augusto.\n")
     print("| Condição | Entrada | Parcelas | Líquido para a Fluxo | Custo da condição |\n|---|---|---|---|---|")
     avisos = []
