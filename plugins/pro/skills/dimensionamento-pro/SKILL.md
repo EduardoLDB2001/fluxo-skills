@@ -48,7 +48,14 @@ Vender resultado, não ferramenta. Transformar a dor em número, com a conta abe
 5. **Premissas de ROI** (`premissas_roi`): horas, pessoas, custo da hora, erros, multas, cada uma com fonte (cliente disse, estimativa ou benchmark).
 6. **Rota Sistema:** preencher `sistema`, gerar o `Briefing para a CCE`, chamar `dimensionamento-cce`, copiar faixa e preço provisório para `cce_dimensionamento`. Prazo e preço do sistema são da CCE.
 7. **Rodar** `python3 scripts/calcular.py entrada.json --saida <pasta>` e, se houver a `proposta-pro`, o validador dela. Corrigir até não haver ERRO.
-8. **Responder no chat**, curto: status; trilha, marcha, risco de 4ª; prazo provável (e o intervalo); até 5 perguntas; o que o coordenador de negócios precisa revisar; próxima data a marcar.
+8. **Responder no chat**, curto: status; trilha, marcha, risco de 4ª; prazo provável (e o intervalo); até 5 perguntas; o que o coordenador de negócios precisa revisar; próxima data a marcar; e o **próximo passo** (seção abaixo).
 
 ## Calibração
 Registrar planejado × real após cada projeto e recalibrar a cada 5 (`regua.md`, `scripts/calibrar.py`).
+
+## Próximo passo (dizer sempre ao final da resposta)
+Ao entregar, diga sempre qual é o próximo passo, qual a próxima skill e o que precisa estar pronto antes de rodá-la. Ordem do fluxo: `dimensionamento-pro` → `calculadora-roi-pro` → reunião de Aprofundamento e ROI → `precificacao-pro` → `proposta-pro` → reunião de Proposta.
+- **Antes de seguir:** o coordenador de negócios revisa este dimensionamento e as premissas de ROI, e o gerente marca a data do aprofundamento. Rota Sistema: antes de qualquer outra skill, rodar `dimensionamento-cce` e copiar a faixa e o preço provisório para `cce_dimensionamento`; sem isso o status fica bloqueado.
+- **Opção A, preparar o aprofundamento (caminho normal):** `calculadora-roi-pro`. Precisa de: este dimensionamento revisado, premissas de ROI com fonte e o custo da dor com a conta aberta.
+- **Opção B, depois do aprofundamento (ou se o cliente já validou o dimensionamento):** `precificacao-pro`. Precisa de: perguntas respondidas, versão final aprovada e revisão do coordenador de negócios.
+- **Se faltam respostas do diagnóstico:** o gerente responde às perguntas do arquivo e esta skill roda de novo com a entrada atualizada.

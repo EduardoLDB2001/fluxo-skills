@@ -2,7 +2,7 @@
 """Gera a calculadora de ROI de PRO: uma página HTML única, com premissas editáveis, custo da dor com conta aberta, ganho e payback por opção.
 Uso: python3 gerar_roi.py entrada.json saida.html
 Entrada (JSON): cliente, titulo?, evento_critico?, premissas[{id,rotulo,valor,unidade,fonte(cliente|estimativa|benchmark),nota?}],
- linhas[{nome,fatores[ids],constante?,fonte_conta}], opcoes[{nome,reducao(0-1),preco?,indireto?,descricao?}], falas?[{texto,quem}], rodape?"""
+ linhas[{nome,fatores[ids],constante?,fonte_conta}], opcoes[{nome,reducao?(0-1; sem ela, o gerente digita o % na tela),preco?,indireto?,descricao?}], falas?[{texto,quem}], rodape?"""
 import json, sys, html
 
 def main():
@@ -63,25 +63,28 @@ button{background:var(--or);border:0;color:#111;font:inherit;font-weight:600;bor
 const D=__DADOS__;
 const fmt=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');const num=n=>(+n).toLocaleString('pt-BR',{maximumFractionDigits:2});
 const P={};D.premissas.forEach(p=>P[p.id]=p.valor);
+const R={};D.opcoes.forEach((o,i)=>R[i]=(o.reducao==null?null:o.reducao));
 const el=(s)=>document.querySelector(s);
 if(D.evento_critico)el('#evento').textContent='Por que agora: '+D.evento_critico;
 const tb=el('#prem tbody');
 D.premissas.forEach(p=>{const tr=document.createElement('tr');
  tr.innerHTML=`<td>${p.rotulo}${p.nota?`<br><small>${p.nota}</small>`:''}</td><td><input type="number" step="any" value="${p.valor}" data-id="${p.id}"> <small>${p.unidade||''}</small></td><td><span class="tag ${p.fonte}">${{cliente:'o cliente disse',estimativa:'estimativa',benchmark:'benchmark'}[p.fonte]}</span></td>`;tb.appendChild(tr)});
 tb.addEventListener('input',e=>{const i=e.target.dataset.id;if(i){P[i]=parseFloat(e.target.value)||0;calc()}});
+el('#ops tbody').addEventListener('input',e=>{const i=e.target.dataset.r;if(i!==undefined){const v=parseFloat(e.target.value);R[i]=isNaN(v)?null:Math.min(Math.max(v,0),100)/100;calc()}});
 function custoLinhas(){return D.linhas.map(l=>{const v=l.fatores.reduce((a,f)=>a*P[f],1)*(l.constante||1);return{l,v}})}
 function calc(){
  const cl=custoLinhas();const mes=cl.reduce((a,x)=>a+x.v,0);const ano=mes*12;
  el('#linhas tbody').innerHTML=cl.map(({l,v})=>`<tr><td>${l.nome}</td><td class="conta">${l.fatores.map(f=>{const p=D.premissas.find(q=>q.id===f);return num(P[f])+' '+(p.unidade||'')}).join(' × ')}${l.constante?' × '+num(l.constante):''}${l.fonte_conta?' · '+l.fonte_conta:''}</td><td class="right">${fmt(v)}</td></tr>`).join('');
  el('#linhas tfoot').innerHTML=`<tr><th>Custo da dor</th><th></th><th class="right">${fmt(mes)}/mês · ${fmt(ano)}/ano</th></tr>`;
- const ops=D.opcoes.map(o=>{const g=o.indireto?0:mes*o.reducao;const pb=(o.preco&&g>0)?o.preco/g:null;return{o,g,pb}});
- el('#ops tbody').innerHTML=ops.map(({o,g,pb})=>`<tr><td><b>${o.nome}</b><br><small>${o.descricao||''}</small></td><td>${o.indireto?'Ganho indireto: a decisão (custo indireto de decidir sem dado)':Math.round(o.reducao*100)+'% do custo'}</td><td class="right">${o.indireto?'—':fmt(g)}</td><td class="right">${o.preco?fmt(o.preco):'<small>após a validação</small>'}</td><td class="right">${pb?('~'+num(pb)+' meses'):'—'}</td></tr>`).join('');
+ const ops=D.opcoes.map((o,i)=>{const r=R[i];const g=o.indireto?0:(r==null?null:mes*r);const pb=(o.preco&&g>0)?o.preco/g:null;return{o,g,pb,i}});
+ if(!el('#ops tbody').children.length){D.opcoes.forEach((o,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td><b>${o.nome}</b><br><small>${o.descricao||''}</small></td><td>${o.indireto?'Ganho indireto: a decisão (custo indireto de decidir sem dado)':`<input type="number" min="0" max="100" step="1" data-r="${i}" value="${R[i]==null?'':Math.round(R[i]*100)}" placeholder="%"> <small>% do custo</small>`}</td><td class="right" id="g${i}"></td><td class="right">${o.preco?fmt(o.preco):'<small>após a validação</small>'}</td><td class="right" id="pb${i}"></td>`;el('#ops tbody').appendChild(tr)})}
+ ops.forEach(({o,g,pb,i})=>{el('#g'+i).textContent=o.indireto?'—':(g==null?'informe a redução':fmt(g));el('#pb'+i).textContent=pb?('~'+num(pb)+' meses'):'—'});
  el('#ops-nota').textContent='Começamos conservadores: é melhor o cliente subir o número na reunião do que a Fluxo ter de baixar. Payback = preço da opção ÷ ganho mensal.';
  const longo=ops.filter(x=>x.pb&&x.pb>12&&/constru/i.test(x.o.nome));
  el('#alerta').textContent=longo.length?'Payback acima de 12 meses em Exploração + Construção: rever o recorte ou recomendar só a Exploração. Não force a conta.':'';
  el('#resumo').innerHTML=`<div class="card"><div class="lab">Custo da dor por mês</div><div class="big">${fmt(mes)}</div></div><div class="card"><div class="lab">Custo da dor por ano</div><div class="big">${fmt(ano)}</div></div><div class="card"><div class="lab">Custo de não fazer nada em 12 meses</div><div class="big">${fmt(ano)}</div></div>`;
- const max=Math.max(...ops.map(x=>x.g),1);
- el('#nada').innerHTML=`<div class="card"><div class="lab">Sem agir, em 12 meses</div><div class="big">${fmt(ano)}</div><p class="conta">${fmt(mes)} por mês, todo mês.</p></div><div class="card"><div class="lab">Ganho mensal por opção</div>${ops.filter(x=>!x.o.indireto).map(x=>`<p style="margin:10px 0 4px">${x.o.nome} · ${fmt(x.g)}/mês</p><div class="bar"><i style="width:${Math.round(100*x.g/max)}%"></i></div>`).join('')}</div>`}
+ const max=Math.max(...ops.map(x=>x.g||0),1);
+ el('#nada').innerHTML=`<div class="card"><div class="lab">Sem agir, em 12 meses</div><div class="big">${fmt(ano)}</div><p class="conta">${fmt(mes)} por mês, todo mês.</p></div><div class="card"><div class="lab">Ganho mensal por opção</div>${ops.filter(x=>!x.o.indireto).map(x=>`<p style="margin:10px 0 4px">${x.o.nome} · ${x.g==null?'informe a redução':fmt(x.g)+'/mês'}</p><div class="bar"><i style="width:${Math.round(100*(x.g||0)/max)}%"></i></div>`).join('')}</div>`}
 (D.falas||[]).length&&(el('#falas').innerHTML='<h2>Nas palavras do cliente</h2><div class="card">'+D.falas.map(f=>`<blockquote>“${f.texto}” <small>— ${f.quem||''}</small></blockquote>`).join('')+'</div>');
 el('#rodape').textContent=D.rodape||'Estimativa para ajustar juntos, não uma promessa. O resultado será medido de verdade na Resolução.';
 calc();

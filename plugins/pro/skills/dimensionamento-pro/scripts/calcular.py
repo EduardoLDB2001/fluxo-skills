@@ -323,12 +323,15 @@ def doc_dimensionamento(e, r):
     A("")
     A("## 15. Pontos em aberto\n")
     abertos = list(e.get("pontos_abertos", [])) + AVISOS + [
-        "A régua não diz em qual ponta de uma faixa o cenário provável cai; o exemplo 8.2 usa a ponta alta do artefato.",
         "Tempo de campo entra no mapeamento (visitas, coleta, cronoanálise) e na análise crítica (+1 a 2 sem se a coleta não coube na imersão): são coisas diferentes e podem somar."]
     for a in abertos: A(f"- {a}")
     A("")
     A("## 16. Próximo passo e revisão\n")
-    A("1. O **coordenador de negócios** revisa este dimensionamento e as premissas de ROI. 2. Gerente e coordenador validam com o cliente, no aprofundamento, o recorte, a trilha, a marcha e as premissas. 3. Com a versão aprovada, rodar a skill `precificacao-pro`. 4. Ao fim de cada reunião, marcar a data da próxima.")
+    A("Ordem do fluxo: dimensionamento-pro → calculadora-roi-pro → reunião de Aprofundamento e ROI → precificacao-pro → proposta-pro → reunião de Proposta.\n")
+    A("- **Antes de seguir:** o coordenador de negócios revisa este dimensionamento e as premissas de ROI; o gerente marca a data do aprofundamento." + (" Rota Sistema: rodar antes a skill dimensionamento-cce e colar a faixa e o preço provisório em `cce_dimensionamento`." if r.get("rota") == "Sistema" else ""))
+    A("- **Opção A, preparar o aprofundamento:** skill `calculadora-roi-pro`. Precisa de: este dimensionamento revisado, premissas de ROI com fonte e o custo da dor com a conta aberta.")
+    A("- **Opção B, depois do aprofundamento (ou se o cliente já validou):** skill `precificacao-pro`. Precisa de: perguntas respondidas, versão final aprovada e revisão do coordenador de negócios.")
+    A("- Ao fim de cada reunião, marcar a data da próxima.")
     A("\n## Anexo: a conta\n")
     im = IMERSAO[r["imersao"]]
     A(f"- Mapeamento = o maior entre as semanas de trabalho divididas pelas frentes ({fmt(r['trab'])} ÷ {r['frentes']}) e as reuniões ÷ ritmo ({r['reun']} ÷ {fmt(r['r_map'])} × multiplicador do cenário), mais o campo do mapeamento ({fmt(r['campo_map'])}).")

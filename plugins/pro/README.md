@@ -2,26 +2,31 @@
 
 Skills da coordenação PRO da Fluxo. Pensadas como uma cadeia que segue o playbook comercial (três reuniões: Diagnóstico, Aprofundamento e ROI, Proposta), mas **cada skill roda sozinha** se você já tiver a entrada dela.
 
-Versão do plugin: `2026.1215.3` (régua v1.2). Alterações em [`CHANGELOG.md`](CHANGELOG.md).
+Versão do plugin: `2026.1215.5` (régua v1.2). Alterações em [`CHANGELOG.md`](CHANGELOG.md).
 
-## Cadeia
+## Ordem de uso
 
 ```
-Diagnóstico ──► dimensionamento-pro ──► [validação com o cliente e revisão do coordenador de negócios]
-                     │ resultado.json                │
-                     ├──────────────► calculadora-roi-pro ──► Aprofundamento e ROI
-                     │                                 │ premissas aceitas
-                     └─(aprovado)──► precificacao-pro ──► proposta-pro ──► Proposta
+Diagnóstico ──► 1 dimensionamento-pro ──► [revisão do coordenador de negócios]
+                     │
+                     ▼
+              2 calculadora-roi-pro ──► Aprofundamento e ROI ──► [premissas aceitas; se o recorte mudou, volta ao 1]
+                     │
+                     ▼
+              3 precificacao-pro ──► [revisão do preço] ──► (opcional) calculadora-roi-pro com preço (payback)
+                     │
+                     ▼
+              4 proposta-pro ──► [revisão do coordenador de negócios] ──► Proposta
 ```
 
-O preço só é calculado depois que o dimensionamento é apresentado, recebe feedback e a versão final é aprovada. A `precificacao-pro` se recusa a rodar sem `--dimensionamento-aprovado`.
+O preço só é calculado depois que o dimensionamento é apresentado, recebe feedback e a versão final é aprovada. A `precificacao-pro` se recusa a rodar sem `--dimensionamento-aprovado`. Toda skill termina dizendo o próximo passo, a próxima skill e o que precisa estar pronto antes dela.
 
-| Skill | Entrada | Saída | Quando usar |
-|---|---|---|---|
-| `dimensionamento-pro` | Transcrição, ficha ou anotações do diagnóstico (convertidas em JSON, ver `references/saida.md`) | `Dimensionamento PRO - <cliente>.md`, `Estrutura da proposta - <cliente>.md`, `resultado.json` e, na rota Sistema, `Briefing para a CCE` | Logo após o Diagnóstico |
-| `calculadora-roi-pro` | Premissas de ROI validadas, custo da dor, falas do cliente | `Calculadora de ROI - <cliente>.html` + roteiro e checklist de recorte do aprofundamento | Preparar a reunião de Aprofundamento e ROI |
-| `precificacao-pro` | `resultado.json` do dimensionamento aprovado | `Preço e revisão - <cliente>.md` e a seção Investimento preenchida na estrutura da proposta | Depois do dimensionamento validado |
-| `proposta-pro` | `Estrutura da proposta - <cliente>.md` | `.pptx` (até 13 slides, com notas do apresentador); PDF só sob pedido | Preparar a reunião de Proposta |
+| # | Skill | Antes de rodar | Saída | Próximo passo |
+|---|---|---|---|---|
+| 1 | `dimensionamento-pro` | Pacote do diagnóstico (transcrição, ficha ou anotações). Rota Sistema: dimensionamento da CCE | `Dimensionamento PRO - <cliente>.md`, `Estrutura da proposta - <cliente>.md`, `resultado.json` e, na rota Sistema, `Briefing para a CCE` | Revisão do coordenador de negócios; depois a opção A (`calculadora-roi-pro`) ou, com tudo validado, a B (`precificacao-pro`) |
+| 2 | `calculadora-roi-pro` | Dimensionamento revisado, premissas de ROI com fonte, custo da dor com a conta aberta | `Calculadora de ROI - <cliente>.html` + roteiro e checklist de recorte do aprofundamento | Reunião de Aprofundamento e ROI; depois a opção A (recorte mudou: `dimensionamento-pro` de novo) ou B (`precificacao-pro`) |
+| 3 | `precificacao-pro` | Dimensionamento aprovado: perguntas respondidas, versão final, revisão do coordenador de negócios | `Preço e revisão - <cliente>.md` e o Investimento preenchido na estrutura da proposta | Revisão do preço; depois a opção A (`calculadora-roi-pro` com preço, para o payback) e a B (`proposta-pro`) |
+| 4 | `proposta-pro` | Estrutura com Investimento preenchido, Problem Statement e custo da dor, decisor e data de retorno | `.pptx` (até 13 slides, com notas do apresentador); PDF só sob pedido | Revisão do coordenador de negócios; Proposta ao decisor; ajuste de escopo volta ao 1 e ao 3; handover para o CS |
 
 Fora da cadeia: `dimensionamento-pro/scripts/calibrar.py` compara planejado × real por projeto (alerta com desvio acima de 20% em dois projetos seguidos; recalibrar com 5 projetos).
 

@@ -35,3 +35,10 @@ As regras visuais e de linguagem estão em `references/visual/`. Esta skill acre
 - Cada slide de conteúdo tem visual próprio para o seu dado; nenhum tipo de visual se repete (`criatividade.md`).
 - Falas do cliente entram literais, com fonte. Sem fonte, não entram.
 - Personalização com materiais do cliente é opcional e limitada (`references/visual.md`).
+
+## Próximo passo (dizer sempre ao final da resposta)
+Ao entregar, diga sempre qual é o próximo passo, qual a próxima skill e o que precisa estar pronto antes de rodá-la. Ordem do fluxo: `dimensionamento-pro` → `calculadora-roi-pro` → reunião de Aprofundamento e ROI → `precificacao-pro` → `proposta-pro` → reunião de Proposta.
+- **Antes de apresentar:** o coordenador de negócios revisa a proposta (nenhuma proposta sai sem essa revisão), os campos PENDENTES são resolvidos e o gerente marca a reunião de Proposta. A proposta só é apresentada ao decisor.
+- **Opção A, o cliente pede ajuste de escopo ou prazo:** `dimensionamento-pro`, depois `precificacao-pro` e esta skill de novo.
+- **Opção B, o cliente pede o PDF:** rodar `gerar_pptx.py` com `--pdf`.
+- **Depois da decisão do cliente:** handover para o coordenador de CS; ao fim do projeto, registrar planejado × real com `dimensionamento-pro/scripts/calibrar.py`.
