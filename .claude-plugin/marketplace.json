@@ -1,12 +1,17 @@
 {
   "name": "fluxo-skills",
   "owner": { "name": "Eduardo Batista (Artefato)" },
-  "metadata": { "description": "Skills de Claude da Artefato para a Fluxo (CCE)" },
+  "metadata": { "description": "Skills de Claude da Artefato para a Fluxo (CCE e PRO)" },
   "plugins": [
     {
       "name": "cce",
       "source": "./plugins/cce",
       "description": "Skills da coordenação CCE (software) da Fluxo: preparar o Diagnóstico, dimensionar a partir da transcrição e revisar a condução da reunião."
+    },
+    {
+      "name": "pro",
+      "source": "./plugins/pro",
+      "description": "Skills da coordenação PRO (processos) da Fluxo: dimensionar pela régua v1.2, precificar depois da validação, gerar a calculadora de ROI e montar a proposta."
     }
   ]
 }

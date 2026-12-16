@@ -1,0 +1,8 @@
+# Alterações do plugin `pro`
+
+## 2026-12-15.1 (régua v1.2 e playbook v1.1; plugin criado no repositório)
+- **`dimensionamento-pro` v1.2:** reescrita pela régua v1.2. Não calcula mais preço. Pontuação de complexidade por fluxo (quatro fatores), três cenários (otimista, provável, conservador), prazo contratual arredondado para cima, SIPOC, artefato de uso por trilha, risco de 4ª marcha, premissas de ROI, perguntas e pedido de revisão ao coordenador de negócios. Saída `resultado.json` para as outras skills. Novo `scripts/calibrar.py`. Sem transcrição, avisa e não trava.
+- **`precificacao-pro` v1.0 (nova):** separada do dimensionamento. Só roda com o dimensionamento aprovado. Três opções, conta aberta, parcelas, Exploração avulsa +50%, Resolução 1,5 e 0,75 consultor-equivalente, checklist do coordenador de negócios e preenchimento do Investimento da proposta.
+- **`calculadora-roi-pro` v1.0 (nova):** HTML único com premissas editáveis e fonte obrigatória, custo da dor com conta aberta, payback por opção e custo de não fazer nada em 12 meses. Inclui a preparação do aprofundamento e o checklist de recorte e dados (dez temas).
+- **`proposta-pro` v0.8:** slides de Voz do cliente e Custo da dor, notas do apresentador padrão do playbook em todos os slides, PDF só sob pedido (`--pdf`), avisos de decisor e data de retorno ausentes, limite de 13 slides.
+- Caso de regressão do dimensionamento passou de 7 + 6 para **8 + 6 semanas**, pela mudança da régua (Média 1,25 sem; análise crítica 1,75).

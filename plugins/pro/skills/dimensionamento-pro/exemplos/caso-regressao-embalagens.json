@@ -1,0 +1,48 @@
+{
+ "projeto": "Caso de regressão: fábrica de embalagens (fictício)",
+ "cliente": "Fábrica de embalagens (fictício)",
+ "problem_statement": {
+  "statement": "A jornada cai para 40 horas e o volume atual depende de hora extra.",
+  "quem_sofre": {
+   "texto": "Operadores e supervisão das duas linhas",
+   "status": "declarado"
+  },
+  "o_que_acontece_e_onde": {
+   "texto": "Volume atual depende de hora extra",
+   "status": "declarado"
+  },
+  "quanto_custa_hoje": {
+   "texto": "~R$ 38 mil por mês de hora extra, se nada mudar",
+   "status": "inferido"
+  },
+  "como_saber_que_resolveu": {
+   "texto": "Horas extras por mês",
+   "status": "declarado"
+  }
+ },
+ "trilha": "Enxuto",
+ "imersao": "industrial",
+ "fluxos": [
+  {
+   "nome": "Linha 1",
+   "complexidade": "media"
+  },
+  {
+   "nome": "Linha 2",
+   "complexidade": "media"
+  }
+ ],
+ "dado_medido": true,
+ "marcha": {
+  "valor": 2,
+  "processo_padronizado": true
+ },
+ "consultores": {
+  "valor": 2,
+  "justificativa": "teste"
+ },
+ "resolucao": {
+  "meses": 4,
+  "extensao_meses": 0
+ }
+}
