@@ -16,7 +16,7 @@ Dois plugins, um por coordenação: `cce` (software) e `pro` (processos). Cada s
 | `pro` | `calculadora-roi-pro` | Gera a calculadora de ROI (HTML único, design system da Fluxo): custo da dor, ganho por opção, payback e custo de não fazer nada em 12 meses, com premissas editáveis e fonte em cada uma. Inclui a preparação do aprofundamento. |
 | `pro` | `proposta-pro` | Monta a proposta de PRO em PPTX editável (PDF só sob pedido), até 13 slides, com Voz do cliente, Custo da dor e notas do apresentador. Não calcula prazo nem preço. |
 
-Detalhes da cadeia de PRO, entradas e saídas de cada skill e pontos em aberto: [`plugins/pro/README.md`](plugins/pro/README.md).
+Detalhes da cadeia de PRO, entradas e saídas de cada skill: [`plugins/pro/README.md`](plugins/pro/README.md).
 
 Estado: `cce` v0, com pesos da régua de partida, **não calibrados para a CCE** (ver `plugins/cce/skills/dimensionamento-cce/README.md` e `CHANGELOG.md`). `pro` na régua v1.2.
 
