@@ -1,5 +1,8 @@
 # Alterações do plugin `pro`
 
+## 2026-12-16.1 (documentos no chat)
+- Cada skill mostra no chat o conteúdo dos documentos que gera (dimensionamento e estrutura da proposta; preço e revisão; conta aberta da calculadora; texto dos slides da proposta), além de entregar o arquivo. `dimensionamento-pro` e `calculadora-roi-pro` v1.2.1; `precificacao-pro` e `proposta-pro` sem mudança de versão funcional.
+
 ## 2026-12-15.6 (calculadora de ROI: ganho por efeitos sobre as premissas do cliente)
 - **`calculadora-roi-pro` v1.2:** o ganho de cada opção deixa de ser um percentual de redução e passa a vir dos **efeitos** da opção sobre as premissas do cliente (de X para Y, com fonte e motivo). O ganho é o custo de hoje menos o custo com os números "depois"; o percentual aparece só como resultado. O "depois" sai da meta do indicador sempre que possível. Linhas de custo aceitam fatores, complemento (1 − taxa) e diferença (por exemplo, conversão rápida − conversão de hoje). `reducao` solta, opção sem efeitos e efeito sem fonte ou motivo são recusados. Novo `scripts/esqueleto_roi.py`, que monta o esqueleto a partir da entrada do dimensionamento (premissas, falas, evento crítico, opções, entregáveis) para a peça nascer do contexto do cliente. Novo exemplo comercial (volume, conversão, ticket, margem).
 - **`dimensionamento-pro`:** o exemplo fictício ganhou `premissas_roi`, que o esqueleto da calculadora lê.

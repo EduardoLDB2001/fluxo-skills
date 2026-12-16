@@ -35,7 +35,7 @@ Premissas, linhas e efeitos **nascem do caso, não de modelo**. Os exemplos em `
 1. Ler o dimensionamento validado e o pacote. Gerar o esqueleto com `python3 scripts/esqueleto_roi.py entrada_do_dimensionamento.json roi.json` (traz premissas, falas, evento crítico, nomes das opções e entregáveis do caso) e completar com o cliente: `linhas` (a conta aberta do custo da dor), `efeitos` de cada opção e o linguajar. O formato está em `exemplos/` (`comercial-orcamento-ficticio.json` com conversão, ticket e volume; `compras-pme-ficticio.json` com retrabalho).
 2. `python3 scripts/gerar_roi.py roi.json "Calculadora de ROI - <cliente>.html"`. Corrigir os ERRO (premissa sem fonte, fator inexistente, efeito sem fonte ou motivo, `reducao` solta) e ler os AVISO (premissa que não entra em nenhuma linha).
 3. Abrir a página, mudar uma premissa e um valor "depois" e conferir que o ganho muda; conferir a conta de cabeça uma vez.
-4. Entregar o HTML e listar as premissas marcadas como estimativa, para o gerente confirmar com o cliente na reunião.
+4. Entregar o HTML e mostrar no chat a conta aberta (premissas com fonte, linha do custo de hoje, efeitos de cada opção e ganho mensal), porque a página não abre no chat; listar as premissas marcadas como estimativa, para o gerente confirmar com o cliente na reunião.
 5. Depois da reunião: atualizar as premissas aceitas e gerar a versão final, que alimenta o slide de custo da dor e payback da proposta.
 
 ## Preparação do aprofundamento

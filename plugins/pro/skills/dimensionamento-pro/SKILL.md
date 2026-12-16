@@ -48,7 +48,7 @@ Vender resultado, não ferramenta. Transformar a dor em número, com a conta abe
 5. **Premissas de ROI** (`premissas_roi`): horas, pessoas, custo da hora, erros, multas, cada uma com fonte (cliente disse, estimativa ou benchmark).
 6. **Rota Sistema:** preencher `sistema`, gerar o `Briefing para a CCE`, chamar `dimensionamento-cce`, copiar faixa e preço provisório para `cce_dimensionamento`. Prazo e preço do sistema são da CCE.
 7. **Rodar** `python3 scripts/calcular.py entrada.json --saida <pasta>` e, se houver a `proposta-pro`, o validador dela. Corrigir até não haver ERRO.
-8. **Responder no chat**, curto: status; trilha, marcha, risco de 4ª; prazo provável (e o intervalo); até 5 perguntas; o que o coordenador de negócios precisa revisar; próxima data a marcar; e o **próximo passo** (seção abaixo).
+8. **Mostrar os documentos no chat:** colar o conteúdo completo do `Dimensionamento PRO - <cliente>.md` e da `Estrutura da proposta - <cliente>.md` (e do `Briefing para a CCE`, se houver) na resposta, em markdown, para o usuário ler sem abrir arquivo; os arquivos seguem como anexo. Depois, **responder no chat**, curto: status; trilha, marcha, risco de 4ª; prazo provável (e o intervalo); até 5 perguntas; o que o coordenador de negócios precisa revisar; próxima data a marcar; e o **próximo passo** (seção abaixo).
 
 ## Calibração
 Registrar planejado × real após cada projeto e recalibrar a cada 5 (`regua.md`, `scripts/calibrar.py`).

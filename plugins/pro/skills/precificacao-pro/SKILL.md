@@ -12,7 +12,7 @@ Segunda etapa depois do dimensionamento. **O preço só vem depois da validaçã
 ## Procedimento
 1. Confirmar com o usuário que o dimensionamento foi validado (perguntas respondidas, versão aprovada, revisão do coordenador de negócios). Sem isso, não calcular e dizer o que falta.
 2. Perguntar ao coordenador de negócios se vai somar margem sobre o piso (recomendado 10%; a decisão é dele e do gerente). Rodar `python3 scripts/precificar.py resultado.json --dimensionamento-aprovado --saida <pasta> --estrutura "Estrutura da proposta - <cliente>.md" [--margem 0.10]`. O script escreve `Preço e revisão - <cliente>.md` e preenche o Investimento da estrutura da proposta. Nunca somar de cabeça.
-3. Entregar o arquivo e dizer, em poucas linhas: as três opções e o prazo, o que está fora da faixa de R$ 25 a 45 mil (se estiver) e o que o coordenador de negócios precisa revisar (checklist do arquivo).
+3. Mostrar no chat o conteúdo completo de `Preço e revisão - <cliente>.md` (o arquivo segue como anexo) e dizer, em poucas linhas: as três opções e o prazo, o que está fora da faixa de R$ 25 a 45 mil (se estiver) e o que o coordenador de negócios precisa revisar (checklist do arquivo).
 4. Ao fim, lembrar de marcar a data da próxima reunião (a proposta) e de que a proposta só é apresentada ao decisor.
 
 ## Regras (régua v1.2, `references/regua-preco.md`)

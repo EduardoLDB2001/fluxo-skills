@@ -19,7 +19,7 @@ As regras visuais e de linguagem estão em `references/visual/`. Esta skill acre
 4. **Escolher a variação de roteiro** (A a D, `references/variacoes.md`) pelo campo `variacao`. Os slides são os mesmos; muda o destaque e o conteúdo (`references/slides.md`).
 5. **Gerar:** `python3 scripts/gerar_pptx.py estrutura.md proposta.pptx` (acrescente `--pdf` só se o usuário pedir o PDF). O PPT leva **notas do apresentador** em cada slide (padrão do playbook, reunião 3), que o md pode substituir. Só o que está no md entra nos slides. Marque o trecho-chave de cada título com `**negrito**`.
 6. **Revisão final (obrigatória):** validador de novo; checklist de `requisitos.md` em cada slide; checklist anti-cara-de-IA de `estilo.md`; revisão de `linguagem.md` seção 5 em todo texto. Rode `python3 scripts/qa_pptx.py proposta.pptx` (texto fora do canvas, sobreposição, texto que não cabe; a lista deve sair vazia). Renderize (`soffice --headless --convert-to pdf`), abra as imagens e procure o que o script não pega: rótulo cruzando linha, quebra de linha a mais, desenho sobre legenda. Corrija só o que falhou, até duas rodadas.
-7. **Entregar** o .pptx e a lista curta dos campos PENDENTES.
+7. **Entregar** o .pptx; mostrar no chat o texto de cada slide (título e corpo, em ordem) e a lista curta dos campos PENDENTES.
 
 ## Regras
 
