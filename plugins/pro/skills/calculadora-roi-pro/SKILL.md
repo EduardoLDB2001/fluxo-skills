@@ -15,7 +15,7 @@ Gera uma página HTML única (`scripts/gerar_roi.py`) que o gerente apresenta na
 - **Premissas** com a fonte de cada uma: *cliente disse*, *estimativa* ou *benchmark*. Só números do cliente ou estimativas marcadas; premissa sem fonte não entra (o script recusa).
 - **Custo da dor** com a conta aberta (horas × custo da hora × 4,33; erros × custo do erro; multas, vendas perdidas). Nunca um número solto. Explorar também desgaste da equipe e risco, quando houver número.
 - **Ganho por opção:** redução esperada do custo em cada opção, **começando conservador**. A Exploração avulsa não tem ganho monetizado direto: o ganho é indireto, a decisão (`indireto: true`).
-- **Percentuais de redução:** use a faixa combinada com a coordenação para a trilha; não invente na hora. A faixa por trilha ainda não está nos documentos [aberto]: se o usuário não informar, pergunte e deixe a opção sem percentual até ter a resposta.
+- **Percentuais de redução:** use a faixa combinada com a coordenação para a trilha; não invente na hora. Se o usuário não informar a faixa, pergunte e deixe a opção sem percentual até ter a resposta.
 - **Payback** = preço da opção ÷ ganho mensal. Mostrar também quanto custa não fazer nada em 12 meses.
 - Payback acima de 12 meses em Exploração + Construção: rever o recorte ou recomendar só a Exploração; não forçar a conta (a página avisa).
 - Visual, não planilha: números grandes, o custo de não fazer nada em 12 meses e o payback; premissas em campos que o gerente ajusta na tela. Design: Montserrat, fundo #0E0E0E, laranja #F47B28 e #E8650A, sem enfeite.

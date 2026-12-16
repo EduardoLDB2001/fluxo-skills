@@ -150,7 +150,6 @@ def calcular(e):
     for nome, r_, lim in (("Exploração", exp, (4, 10)), ("Construção", con, (4, 9 if rota == "Sistema" else 8))):
         if exp_raw and (r_[1] < lim[0] or r_[1] > lim[1]):
             AVISOS.append(f"{nome} provável fora da faixa típica da régua ({lim[0]} a {lim[1]} semanas): {r_[1]}. Conferir os fluxos e a marcha.")
-    AVISOS.append("Régua 4.2: a faixa de imersão (3 a 4) e a do artefato (por marcha) entram pela ponta baixa no otimista e pela ponta alta no provável e no conservador, como no exemplo 8.2 da régua. [aberto: confirmar]")
 
     res = e.get("resolucao") or {}
     res_m = int(res.get("meses", 3))
