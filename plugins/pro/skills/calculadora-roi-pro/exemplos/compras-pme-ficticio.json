@@ -1,0 +1,13 @@
+{"cliente": "PME de compras (exemplo fictício)", "evento_critico": "CBS entra em 1º de janeiro e o faturamento precisa estar revisto",
+ "premissas": [
+  {"id": "h", "rotulo": "Horas por semana em retrabalho de pedidos", "valor": 25, "unidade": "h/semana", "fonte": "cliente"},
+  {"id": "c", "rotulo": "Custo da hora das pessoas envolvidas", "valor": 55, "unidade": "R$/h", "fonte": "estimativa", "nota": "estimado; confirmar com o financeiro"},
+  {"id": "m", "rotulo": "Multas e atrasos de fornecedor", "valor": 3000, "unidade": "R$/mês", "fonte": "cliente"}],
+ "linhas": [
+  {"nome": "Retrabalho de pedidos", "fatores": ["h", "c"], "constante": 4.33, "fonte_conta": "horas × custo da hora × 4,33"},
+  {"nome": "Multas e atrasos de fornecedor", "fatores": ["m"], "fonte_conta": "informado pelo cliente"}],
+ "opcoes": [
+  {"nome": "Exploração", "indireto": true, "descricao": "Mapa de Decisão"},
+  {"nome": "Exploração + Construção", "reducao": 0.4, "descricao": "Artefato de uso rodando"},
+  {"nome": "Exploração + Construção + Resolução", "reducao": 0.6, "descricao": "Indicador medido"}],
+ "falas": [{"texto": "Todo pedido é refeito pelo menos uma vez.", "quem": "Gerente de compras (exemplo)"}]}

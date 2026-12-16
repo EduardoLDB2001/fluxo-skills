@@ -1,0 +1,70 @@
+{
+ "projeto": "Caso rota Sistema (fictício)",
+ "cliente": "Distribuidora fictícia",
+ "problem_statement": {
+  "statement": "A jornada cai para 40 horas e o volume atual depende de hora extra.",
+  "quem_sofre": {
+   "texto": "Operadores e supervisão das duas linhas",
+   "status": "declarado"
+  },
+  "o_que_acontece_e_onde": {
+   "texto": "Volume atual depende de hora extra",
+   "status": "declarado"
+  },
+  "quanto_custa_hoje": {
+   "texto": "~R$ 38 mil por mês de hora extra, se nada mudar",
+   "status": "inferido"
+  },
+  "como_saber_que_resolveu": {
+   "texto": "Horas extras por mês",
+   "status": "declarado"
+  }
+ },
+ "trilha": {
+  "valor": "Sistema",
+  "justificativa": "teste"
+ },
+ "imersao": "industrial",
+ "fluxos": [
+  {
+   "nome": "Pedido até expedição",
+   "complexidade": "alta",
+   "justificativa": "teste"
+  },
+  {
+   "nome": "Recebimento",
+   "complexidade": "baixa"
+  },
+  {
+   "nome": "Inventário",
+   "complexidade": "levantamento"
+  }
+ ],
+ "dado_medido": true,
+ "marcha": {
+  "valor": 4,
+  "processo_padronizado": true,
+  "justificativa": "teste"
+ },
+ "consultores": {
+  "valor": 2,
+  "justificativa": "teste"
+ },
+ "resolucao": {
+  "meses": 4,
+  "extensao_meses": 0
+ },
+ "frentes": {
+  "valor": 2,
+  "justificativa": "dois consultores mapeiam em paralelo"
+ },
+ "sistema": {
+  "integracoes": [
+   "ERP atual sem API"
+  ],
+  "jornadas": [
+   "Separar pedido",
+   "Conferir expedição"
+  ]
+ }
+}
