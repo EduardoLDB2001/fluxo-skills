@@ -81,6 +81,12 @@ def doc(d, c):
               f"Preço pela régua: consultores ativos ({cons}), piso ({brl(V)}), três opções (feito por esta skill, conferir)", "Fora de escopo e Conta Fluxo escritos",
               "Dono da mudança e Retorno de 60 dias definidos"): A(f"- [ ] {x}")
     A("\nNenhuma proposta sai sem esta revisão. O preço final só vale depois dela.")
+    A("\n## 6. Próximo passo\n")
+    A("Ordem do fluxo: dimensionamento-pro → calculadora-roi-pro → reunião de Aprofundamento e ROI → precificacao-pro → proposta-pro → reunião de Proposta.\n")
+    A("- **Antes de seguir:** o coordenador de negócios revisa o preço pelo checklist acima.")
+    A("- **Opção A (primeiro):** skill `calculadora-roi-pro` de novo, com o `preco` de cada opção, para o payback. Precisa de: preços calculados e premissas aceitas no aprofundamento.")
+    A("- **Opção B:** skill `proposta-pro`. Precisa de: estrutura da proposta com o Investimento preenchido, revisão do coordenador de negócios feita, Problem Statement e custo da dor preenchidos, decisor e data de retorno definidos.")
+    A("- Se o cliente pedir mudança de escopo: dimensionamento-pro e depois esta skill de novo.")
     return "\n".join(L) + "\n"
 
 def patch_estrutura(path, c):

@@ -1,5 +1,8 @@
 # Alterações do plugin `pro`
 
+## 2026-12-15.5 (próximo passo em toda skill)
+- Cada skill termina dizendo o próximo passo, a próxima skill e o que precisa estar pronto antes dela, com as opções (seção "Próximo passo" no `SKILL.md`; os documentos do dimensionamento e da precificação também trazem a seção). README do plugin com a ordem de uso e o que fazer antes de cada skill. Removida uma linha interna que ainda aparecia na seção de pontos em aberto do dimensionamento.
+
 ## 2026-12-15.4 (calculadora de ROI: redução editável)
 - **`calculadora-roi-pro` v1.1:** o percentual de redução de cada opção passa a ser um campo editável na tela. Antes, uma opção sem `reducao` no JSON mostrava ganho sem valor. Agora aparece "informe a redução" e o ganho mensal, as barras e o payback se atualizam ao digitar o percentual. Opção com `reducao` no JSON continua igual.
 
