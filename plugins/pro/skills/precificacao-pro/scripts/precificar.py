@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """Precifica as três opções de PRO pela régua v1.2 e escreve 'Preço e revisão - <cliente>.md'.
 Só roda com o dimensionamento validado (--dimensionamento-aprovado). Entrada: resultado.json da skill dimensionamento-pro.
-Uso: python3 precificar.py resultado.json --dimensionamento-aprovado --saida <pasta> [--estrutura "Estrutura da proposta - X.md"] [--valor 1500]"""
+Uso: python3 precificar.py resultado.json --dimensionamento-aprovado --saida <pasta> [--estrutura "Estrutura da proposta - X.md"] [--valor 900] [--margem 0.10]
+Piso: R$ 900 por consultor ativo por semana (piso real: nenhum desconto leva o valor efetivo abaixo dele). Margem opcional do coordenador de negócios e do gerente (recomendado 10%), somada sobre o valor por semana."""
 import json, math, os, re, sys
 
 SEM_MES = 4.33
 EXPLORACAO_AVULSA = 1.5       # régua 7.3: valor semana +50%
 RES_MES1, RES_DEMAIS = 1.5, 0.75   # régua 4.5: consultores-equivalentes
 FAIXA = (25000, 45000)        # régua 7.3: faixa pré-alinhada de Exploração + Construção
+PISO = 900.0                  # piso real por consultor ativo por semana (coordenação, 15/12/2026)
+MARGEM_RECOMENDADA = 0.10
 
 def cem(v): return int(math.ceil(v / 100.0 - 1e-9) * 100)
 def dez(v): return int(math.ceil(v / 10.0 - 1e-9) * 10)
 def brl(v): return "R$ " + f"{int(v):,}".replace(",", ".")
 def meses(sem): return int(math.ceil(sem / SEM_MES - 1e-9))
 
-def calcular(d, V):
+def calcular(d, V, margem=0.0):
+    base = V
+    V = V * (1 + margem)
     cons, ep, cp, rm = d["consultores"], d["exploracao_semanas"][1], d["construcao_semanas"][1], d["resolucao_meses"]
     p_exp = cem(cons * ep * V * EXPLORACAO_AVULSA)
     p_ec = cem(cons * (ep + cp) * V)
@@ -32,14 +37,17 @@ def calcular(d, V):
         n, v = parc(total, mes)
         ops.append(dict(opcao=nome, inclui=inclui, total=total, meses=mes, n=n, parcela=v, rec=rec, prazo=prazo))
     adic = [dict(nome=a["nome"], semanas=a["semanas"], valor=cem(cons * a["semanas"] * V)) for a in d.get("opcionais", [])]
-    return dict(ops=ops, m1=m1, mn=mn, res=res, adic=adic, cons=cons, ep=ep, cp=cp, rm=rm, V=V)
+    return dict(ops=ops, m1=m1, mn=mn, res=res, adic=adic, cons=cons, ep=ep, cp=cp, rm=rm, V=V, base=base, margem=margem)
 
 def doc(d, c):
     L = []; A = L.append
     V = c["V"]; cons = c["cons"]
     A(f"# [Preço e revisão] {d['projeto']}\n")
     A(f"**Cliente:** {d['cliente']} · **Dimensionamento:** validado (versão aprovada) · **Revisão:** **coordenador de negócios** (responsável por revisar o preço e a proposta antes de qualquer envio)\n")
-    A(f"> Régua v1.2. Valor por consultor ativo por semana: **{brl(V)}** [aberto: a régua e o playbook trazem R$ 900; a Fluxo confirma o valor]. Preço de tabela; todo desconto passa pelo coordenador de negócios.\n")
+    mg = c["margem"]
+    if mg > 0: val = f"base {brl(c['base'])} + margem de {mg*100:.0f}% = **{brl(V)}**"
+    else: val = f"**{brl(V)}** (piso), sem margem adicional [aberto: o coordenador de negócios e o gerente podem somar uma margem; recomendado {MARGEM_RECOMENDADA*100:.0f}%]"
+    A(f"> Régua v1.2. Valor por consultor ativo por semana: {val}. O piso de {brl(PISO)} é real: nem o desconto aprovado pelo coordenador de negócios leva o valor efetivo abaixo dele. Todo desconto passa pelo coordenador de negócios.\n")
     A("## 1. Três opções\n")
     A("| Opção | Inclui | Prazo | Preço | Parcelamento (meses de execução + 1) |\n|---|---|---|---|---|")
     for o in c["ops"]:
@@ -59,6 +67,7 @@ def doc(d, c):
     A("## 4. Alertas\n")
     ec = c["ops"][1]["total"]
     A(f"- Faixa pré-alinhada para Exploração + Construção: R$ 25 a 45 mil. Esta proposta: {brl(ec)}" + (" (dentro da faixa)." if FAIXA[0] <= ec <= FAIXA[1] else " (**fora da faixa**; conferir recorte, equipe e valor por semana com a coordenação)."))
+    A(f"- Piso: valor efetivo por consultor por semana {brl(V)} (mínimo {brl(PISO)}). Qualquer desconto negociado precisa manter o valor efetivo em {brl(PISO)} ou mais.")
     A("- Acima do piso quando a dor anual passar de 10 vezes o preço da opção, houver data marcada (CBS, fim da 6x1) ou o cliente for grande (régua 7.1).")
     if d["rota"] == "Sistema":
         cc = d.get("cce") or {}; sem = cc.get("semanas") or {}
@@ -91,8 +100,12 @@ def main():
     if "--dimensionamento-aprovado" not in a:
         sys.exit("PARADO: o preço só é calculado depois que o dimensionamento for validado (perguntas respondidas e versão aprovada, com revisão do coordenador de negócios). Confirme e rode de novo com --dimensionamento-aprovado.")
     d = json.load(open(a[1], encoding="utf-8"))
-    V = float(a[a.index("--valor") + 1]) if "--valor" in a else float((d.get("parametros") or {}).get("valor_consultor_semana", 1500))
-    c = calcular(d, V)
+    V = float(a[a.index("--valor") + 1]) if "--valor" in a else float((d.get("parametros") or {}).get("valor_consultor_semana", PISO))
+    margem = float(a[a.index("--margem") + 1]) if "--margem" in a else 0.0
+    if margem < 0: sys.exit("PARADO: margem negativa seria desconto; o piso é real. Use --valor com o valor desejado (mínimo R$ 900).")
+    if V * (1 + margem) < PISO - 1e-9:
+        sys.exit(f"PARADO: o valor efetivo ({brl(V * (1 + margem))}) fica abaixo do piso real de {brl(PISO)} por consultor por semana. Nenhum desconto leva o preço abaixo do piso.")
+    c = calcular(d, V, margem)
     for o in c["ops"]: print(f"{o['opcao']}: {brl(o['total'])} · {o['n']} × {brl(o['parcela'])}")
     if "--saida" in a:
         pasta = a[a.index("--saida") + 1]; os.makedirs(pasta, exist_ok=True)

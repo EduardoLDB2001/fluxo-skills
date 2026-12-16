@@ -1,6 +1,6 @@
 # Problem Statement: as quatro perguntas
 
-A Construção começa por elas, mas o dimensionamento já as preenche com o que o diagnóstico trouxe. São o insumo mais valioso da skill: decidem a proposta e a calculadora de ROI.
+O dimensionamento gera um **rascunho** do Problem Statement logo depois do diagnóstico, preenchido com o que a reunião trouxe, para ser validado com o cliente no aprofundamento. A Construção começa por ele. São o insumo mais valioso da skill: decidem a proposta e a calculadora de ROI.
 
 | Pergunta | Chave no JSON | Exemplo de boa resposta | Se estiver em aberto |
 |---|---|---|---|

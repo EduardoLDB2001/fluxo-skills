@@ -4,7 +4,7 @@ Fonte de verdade: Régua de dimensionamento, preço e proposta (PRO · Fluxo Con
 
 - Equipe: 2 consultores ativos como padrão; 3 com artefato na 2ª ou 3ª marcha ou mais de duas frentes. O terceiro entra no projeto todo. Dedicação de 20 h por semana por consultor.
 - Fórmulas: preço da fase = consultores ativos × semanas contratuais × R$/consultor/semana; mensalidade da Resolução = consultores-equivalentes × 4,33 × R$/consultor/semana.
-- Piso de R$ 900 por consultor ativo por semana, faixa-alvo R$ 900 a 1.200 (régua); a Fluxo ainda decide entre isso e R$ 1.500 (deck final). Exploração avulsa +50%.
+- Piso de R$ 900 por consultor ativo por semana, faixa-alvo R$ 900 a 1.200 (régua). Decisão da coordenação (15/12/2026): começar com R$ 900; o R$ 1.500 do deck foi descartado. O piso é real: o desconto aprovado pelo coordenador de negócios não leva o valor efetivo abaixo dele. O coordenador de negócios e o gerente podem somar uma margem a gosto (recomendado 10%). Exploração avulsa +50%.
 - Acima do piso: dor anual maior que 10 vezes o preço da opção, data marcada (CBS, fim da 6x1) ou cliente grande.
 - Faixa pré-alinhada para o diagnóstico: Exploração + Construção entre R$ 25 e 45 mil.
 - Parcelamento: parcelas = meses de execução + 1; meses de execução = semanas contratuais ÷ 4,33 para cima + meses de Resolução.
