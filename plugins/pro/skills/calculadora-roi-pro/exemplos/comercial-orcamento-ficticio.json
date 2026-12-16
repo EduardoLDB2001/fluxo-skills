@@ -1,0 +1,98 @@
+{
+ "cliente": "Metalúrgica Horizonte (exemplo fictício)",
+ "evento_critico": "O planejamento de 2027 fecha em fevereiro",
+ "premissas": [
+  {
+   "id": "orc",
+   "rotulo": "Orçamentos enviados por mês",
+   "valor": 100,
+   "unidade": "orçamentos/mês",
+   "fonte": "cliente"
+  },
+  {
+   "id": "conv_ref",
+   "rotulo": "Conversão dos orçamentos respondidos em até 2 dias úteis",
+   "valor": 31,
+   "unidade": "%",
+   "fonte": "cliente",
+   "nota": "o que o comercial já vê quando o orçamento sai rápido"
+  },
+  {
+   "id": "conv",
+   "rotulo": "Conversão média de hoje",
+   "valor": 22,
+   "unidade": "%",
+   "fonte": "cliente"
+  },
+  {
+   "id": "ticket",
+   "rotulo": "Ticket médio do pedido",
+   "valor": 38000,
+   "unidade": "R$",
+   "fonte": "cliente"
+  },
+  {
+   "id": "margem",
+   "rotulo": "Margem do pedido",
+   "valor": 24,
+   "unidade": "%",
+   "fonte": "cliente"
+  }
+ ],
+ "linhas": [
+  {
+   "nome": "Margem não capturada por orçamento lento",
+   "fatores": [
+    "orc",
+    "ticket",
+    "margem"
+   ],
+   "diferenca": [
+    [
+     "conv_ref",
+     "conv"
+    ]
+   ],
+   "fonte_conta": "orçamentos × ticket × margem × (conversão rápida − conversão de hoje)"
+  }
+ ],
+ "opcoes": [
+  {
+   "nome": "Exploração",
+   "indireto": true,
+   "descricao": "Mapa de decisão do orçamento e linha de base do tempo de resposta"
+  },
+  {
+   "nome": "Exploração + Construção",
+   "descricao": "Checklist de desenho completo e modelo de orçamento com histórico",
+   "efeitos": [
+    {
+     "premissa": "conv",
+     "para": 26,
+     "fonte": "estimativa",
+     "porque": "o orçamento sai em até 3 dias úteis, dentro do que os grandes clientes esperam",
+     "indicador": "tempo de resposta do orçamento: 6 para 3 dias úteis"
+    }
+   ]
+  },
+  {
+   "nome": "Exploração + Construção + Resolução",
+   "herda": "Exploração + Construção",
+   "descricao": "Indicador medido por 60 dias",
+   "efeitos": [
+    {
+     "premissa": "conv",
+     "para": 28,
+     "fonte": "estimativa",
+     "porque": "a medição mensal do prazo mantém o ganho e corrige a volta ao hábito antigo"
+    }
+   ]
+  }
+ ],
+ "falas": [
+  {
+   "texto": "Os grandes esperam dois, três dias. Passou disso, ele já pediu pro concorrente.",
+   "quem": "Marcos Tavares (exemplo)"
+  }
+ ]
+}

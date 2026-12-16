@@ -2,7 +2,7 @@
 
 Skills da coordenação PRO da Fluxo. Pensadas como uma cadeia que segue o playbook comercial (três reuniões: Diagnóstico, Aprofundamento e ROI, Proposta), mas **cada skill roda sozinha** se você já tiver a entrada dela.
 
-Versão do plugin: `2026.1215.5` (régua v1.2). Alterações em [`CHANGELOG.md`](CHANGELOG.md).
+Versão do plugin: `2026.1215.6` (régua v1.2). Alterações em [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Ordem de uso
 
