@@ -30,7 +30,7 @@ O modelo lê a transcrição e escreve o JSON; o script calcula e escreve os tr�
 | `fluxos[].fatores` (`{atividades, sistemas, passagens, dado}`) | pontuação da régua 3.1; `dado` = disponivel, parcial ou inexistente. Sem fatores, usar `complexidade` direto (baixa, media, alta) com aviso. `tipo: "levantamento"` para fluxo só de levantamento | recomendado |
 | `fluxos[].inicio`, `fim`, `dono`, `areas`, `sistemas`, `dado_faltante`, `sipoc` (`{fornecedores, entradas, caixas[5 a 8], saidas, clientes}`) | SIPOC e fluxo macro para validar o recorte | recomendado |
 | `risco_4a_marcha` (`{sim, motivo, status}`) | sim se o diagnóstico cita integração entre sistemas, migração de dados ou desenvolvimento | sim |
-| `premissas_roi` (`[{premissa, valor, fonte}]`) | fonte = cliente disse, estimativa ou benchmark; sem fonte fica marcada | sim |
+| `premissas_roi` (`[{premissa, valor, unidade?, fonte}]`) | os fatores do custo da dor nos termos do cliente (por exemplo, orçamentos por mês, conversão, ticket, margem; ou horas e custo da hora), com valor numérico; fonte = cliente disse, estimativa ou benchmark; sem fonte fica marcada. A `calculadora-roi-pro` parte daqui (`scripts/esqueleto_roi.py`) | sim |
 | `campo_mapeamento_semanas`, `ferramentas_trilha_semanas` | campo do mapeamento (régua 4.1) e ferramentas da trilha fora do paralelo (régua 5) | não |
 | `linguajar` (`[termos]`) | jargões e termos do cliente, tirados da transcrição, para todo material voltado a ele | recomendado |
 | `transcricao_disponivel` (`false` se não houve transcrição) | alerta no documento, sem travar | não |

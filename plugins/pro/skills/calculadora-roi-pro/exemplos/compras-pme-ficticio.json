@@ -1,13 +1,91 @@
-{"cliente": "PME de compras (exemplo fictício)", "evento_critico": "CBS entra em 1º de janeiro e o faturamento precisa estar revisto",
+{
+ "cliente": "PME de compras (exemplo fictício)",
+ "evento_critico": "CBS entra em 1º de janeiro e o faturamento precisa estar revisto",
  "premissas": [
-  {"id": "h", "rotulo": "Horas por semana em retrabalho de pedidos", "valor": 25, "unidade": "h/semana", "fonte": "cliente"},
-  {"id": "c", "rotulo": "Custo da hora das pessoas envolvidas", "valor": 55, "unidade": "R$/h", "fonte": "estimativa", "nota": "estimado; confirmar com o financeiro"},
-  {"id": "m", "rotulo": "Multas e atrasos de fornecedor", "valor": 3000, "unidade": "R$/mês", "fonte": "cliente"}],
+  {
+   "id": "h",
+   "rotulo": "Horas por semana em retrabalho de pedidos",
+   "valor": 25,
+   "unidade": "h/semana",
+   "fonte": "cliente"
+  },
+  {
+   "id": "c",
+   "rotulo": "Custo da hora das pessoas envolvidas",
+   "valor": 55,
+   "unidade": "R$/h",
+   "fonte": "estimativa",
+   "nota": "estimado; confirmar com o financeiro"
+  },
+  {
+   "id": "m",
+   "rotulo": "Multas e atrasos de fornecedor",
+   "valor": 3000,
+   "unidade": "R$/mês",
+   "fonte": "cliente"
+  }
+ ],
  "linhas": [
-  {"nome": "Retrabalho de pedidos", "fatores": ["h", "c"], "constante": 4.33, "fonte_conta": "horas × custo da hora × 4,33"},
-  {"nome": "Multas e atrasos de fornecedor", "fatores": ["m"], "fonte_conta": "informado pelo cliente"}],
+  {
+   "nome": "Retrabalho de pedidos",
+   "fatores": [
+    "h",
+    "c"
+   ],
+   "constante": 4.33,
+   "fonte_conta": "horas × custo da hora × 4,33"
+  },
+  {
+   "nome": "Multas e atrasos de fornecedor",
+   "fatores": [
+    "m"
+   ],
+   "fonte_conta": "informado pelo cliente"
+  }
+ ],
  "opcoes": [
-  {"nome": "Exploração", "indireto": true, "descricao": "Mapa de Decisão"},
-  {"nome": "Exploração + Construção", "reducao": 0.4, "descricao": "Artefato de uso rodando"},
-  {"nome": "Exploração + Construção + Resolução", "reducao": 0.6, "descricao": "Indicador medido"}],
- "falas": [{"texto": "Todo pedido é refeito pelo menos uma vez.", "quem": "Gerente de compras (exemplo)"}]}
+  {
+   "nome": "Exploração",
+   "indireto": true,
+   "descricao": "Mapa de Decisão"
+  },
+  {
+   "nome": "Exploração + Construção",
+   "descricao": "Artefato de uso rodando",
+   "efeitos": [
+    {
+     "premissa": "h",
+     "para": 15,
+     "fonte": "estimativa",
+     "porque": "o pedido padronizado elimina o ciclo de correção com o fornecedor",
+     "indicador": "horas de retrabalho por semana, medidas na linha de base"
+    },
+    {
+     "premissa": "m",
+     "para": 2000,
+     "fonte": "estimativa",
+     "porque": "prazos e preços visíveis no mesmo lugar evitam o pedido atrasado"
+    }
+   ]
+  },
+  {
+   "nome": "Exploração + Construção + Resolução",
+   "herda": "Exploração + Construção",
+   "descricao": "Indicador medido",
+   "efeitos": [
+    {
+     "premissa": "h",
+     "para": 10,
+     "fonte": "estimativa",
+     "porque": "a rotina semanal de revisão mantém o ganho e fecha os casos que o artefato não cobria"
+    }
+   ]
+  }
+ ],
+ "falas": [
+  {
+   "texto": "Todo pedido é refeito pelo menos uma vez.",
+   "quem": "Gerente de compras (exemplo)"
+  }
+ ]
+}
