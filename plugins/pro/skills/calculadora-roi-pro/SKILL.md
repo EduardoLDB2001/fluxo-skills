@@ -3,7 +3,7 @@ name: "calculadora-roi-pro"
 description: "Gera a calculadora de ROI de PRO (Fluxo): uma página HTML visual, no design system da Fluxo, que mostra quanto a dor custa e quanto cada opção devolve, com premissas à vista e editáveis na tela, payback e o custo de não fazer nada em 12 meses. É a peça do aprofundamento e depois vira o slide de impacto da proposta. Use quando pedirem a calculadora de ROI, o artefato de ROI, a conta do retorno ou a peça para a reunião de aprofundamento."
 ---
 
-# calculadora-roi-pro (v1.0, 2026-12-15)
+# calculadora-roi-pro (v1.1, 2026-12-15)
 
 Gera uma página HTML única (`scripts/gerar_roi.py`) que o gerente apresenta na tela no aprofundamento. O coordenador de negócios monta a peça; o gerente conduz. Depois da reunião, o cliente recebe o link com os números ajustados.
 
@@ -15,7 +15,7 @@ Gera uma página HTML única (`scripts/gerar_roi.py`) que o gerente apresenta na
 - **Premissas** com a fonte de cada uma: *cliente disse*, *estimativa* ou *benchmark*. Só números do cliente ou estimativas marcadas; premissa sem fonte não entra (o script recusa).
 - **Custo da dor** com a conta aberta (horas × custo da hora × 4,33; erros × custo do erro; multas, vendas perdidas). Nunca um número solto. Explorar também desgaste da equipe e risco, quando houver número.
 - **Ganho por opção:** redução esperada do custo em cada opção, **começando conservador**. A Exploração avulsa não tem ganho monetizado direto: o ganho é indireto, a decisão (`indireto: true`).
-- **Percentuais de redução:** use a faixa combinada com a coordenação para a trilha; não invente na hora. Se o usuário não informar a faixa, pergunte e deixe a opção sem percentual até ter a resposta.
+- **Percentuais de redução:** use a faixa combinada com a coordenação para a trilha; não invente na hora. Se o usuário não informar a faixa, pergunte e deixe a opção sem `reducao` no JSON: a página mostra o campo de percentual vazio ("informe a redução") e o gerente digita o valor na tela, na reunião; o ganho mensal e o payback aparecem quando houver percentual (e preço, no payback). A Exploração (`indireto: true`) nunca tem ganho em reais.
 - **Payback** = preço da opção ÷ ganho mensal. Mostrar também quanto custa não fazer nada em 12 meses.
 - Payback acima de 12 meses em Exploração + Construção: rever o recorte ou recomendar só a Exploração; não forçar a conta (a página avisa).
 - Visual, não planilha: números grandes, o custo de não fazer nada em 12 meses e o payback; premissas em campos que o gerente ajusta na tela. Design: Montserrat, fundo #0E0E0E, laranja #F47B28 e #E8650A, sem enfeite.
