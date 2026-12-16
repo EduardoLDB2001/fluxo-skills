@@ -47,19 +47,6 @@ Caso de regressão do dimensionamento (régua v1.2, 2 consultores): **8 semanas 
 - Nenhuma skill cita cliente de outros projetos, origem da régua ou nomes de pessoas da Artefato nas saídas para o cliente.
 - Linguajar do cliente: as skills aprendem os termos da transcrição e os usam em todas as saídas voltadas a ele.
 
-## Pontos em aberto
-
-Estão marcados como **[aberto]** nas saídas e a validar com a Fluxo:
-
-1. **Piso por consultor-semana:** R$ 900 (régua e playbook) × R$ 1.500 (deck final de 11/12). O parâmetro `valor_consultor_semana` vale R$ 1.500 por padrão; `--valor` troca.
-2. **Desconto abaixo do piso:** a régua e o playbook não dizem como tratar.
-3. **Problem Statement no diagnóstico:** o diagnóstico já deveria gerar o enunciado do problema?
-4. **Faixas de redução esperada por trilha** (percentuais do ROI): não existem nos documentos. A calculadora recusa montar a conta sem eles.
-5. **Repositório de cases** para alimentar as skills (premissas e benchmarks com fonte).
-6. **Arredondamento do exemplo 8.2 da régua:** o exemplo imprime R$ 28.350 (sem arredondar) para 3 consultores; a regra pede arredondar para cima em R$ 100 (R$ 28.400). A skill segue a regra.
-7. **Cenário provável:** a régua não diz em qual ponta de uma faixa ele cai; as skills usam a ponta alta de imersão, artefato e campo, como no exemplo 8.2.
-8. Com R$ 1.500 por consultor, o exemplo de 3 consultores passa da faixa pré-alinhada de R$ 25 a 45 mil (Exploração e Construção). A `precificacao-pro` avisa.
-
 ## Ainda não construído
 
 Pré-diagnóstico (playbook, slide 8) e scorecard de qualificação (slides 15 e 16).

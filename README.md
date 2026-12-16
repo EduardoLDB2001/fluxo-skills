@@ -18,7 +18,7 @@ Dois plugins, um por coordenação: `cce` (software) e `pro` (processos). Cada s
 
 Detalhes da cadeia de PRO, entradas e saídas de cada skill e pontos em aberto: [`plugins/pro/README.md`](plugins/pro/README.md).
 
-Estado: `cce` v0, com pesos da régua de partida, **não calibrados para a CCE** (ver `plugins/cce/skills/dimensionamento-cce/README.md` e `CHANGELOG.md`). `pro` v1.2 da régua, com pontos **[aberto]** listados no README do plugin.
+Estado: `cce` v0, com pesos da régua de partida, **não calibrados para a CCE** (ver `plugins/cce/skills/dimensionamento-cce/README.md` e `CHANGELOG.md`). `pro` na régua v1.2.
 
 ## Estrutura
 
