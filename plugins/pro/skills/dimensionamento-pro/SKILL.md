@@ -34,14 +34,14 @@ Vender resultado, não ferramenta. Transformar a dor em número, com a conta abe
 | `references/leitura.md` | **Sempre, primeiro.** Como ler o pacote e o que inferir sem perguntar |
 | `references/problem-statement.md` | Sempre. As 4 perguntas, com status |
 | `references/criterios.md` | Sempre. Imersão, trilha e lente, câmbio, rota, consultores |
-| `references/regua.md` | Régua v1.2: fórmulas, tabelas, calibração, pontos em aberto |
+| `references/regua.md` | Régua v1.2: fórmulas, tabelas, calibração |
 | `references/saida.md` | Contrato do JSON de entrada |
 | `scripts/calcular.py` | Sempre (nunca somar de cabeça) |
 | `scripts/calibrar.py` | Quando houver planejado × real de projetos concluídos |
 | `exemplos/*.json` | Modelos e testes (baseline v1.2: regressão 8 + 6 semanas provável) |
 
 ## Procedimento
-1. **Ler o pacote** (`leitura.md`): separar [confirmado], [declarado], [inferido], [aberto].
+1. **Ler o pacote** (`leitura.md`): separar [confirmado], [declarado], [inferido] e o que não foi informado (status `aberto`).
 2. **Problem Statement** (`problem-statement.md`): em aberto não trava; vira pergunta. "Quanto custa hoje" em aberto deixa o status 🚩 e a proposta não sai.
 3. **Fluxos:** início, fim, dono, atividades, áreas, sistemas, dado faltante; pontuar pelos quatro fatores; "só levantamento" à parte. Sem dado para pontuar, usar "média" e marcar como premissa. Citados e despriorizados viram `fluxos_opcionais`.
 4. **Trilha** (uma principal; lentes adicionais +0,5 semana cada) e **marcha** do Câmbio; **risco de 4ª marcha** (integração, migração de dados ou desenvolvimento citados).

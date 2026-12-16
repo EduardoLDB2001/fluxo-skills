@@ -46,7 +46,7 @@ def doc(d, c):
     A(f"**Cliente:** {d['cliente']} · **Dimensionamento:** validado (versão aprovada) · **Revisão:** **coordenador de negócios** (responsável por revisar o preço e a proposta antes de qualquer envio)\n")
     mg = c["margem"]
     if mg > 0: val = f"base {brl(c['base'])} + margem de {mg*100:.0f}% = **{brl(V)}**"
-    else: val = f"**{brl(V)}** (piso), sem margem adicional [aberto: o coordenador de negócios e o gerente podem somar uma margem; recomendado {MARGEM_RECOMENDADA*100:.0f}%]"
+    else: val = f"**{brl(V)}** (piso), sem margem adicional (o coordenador de negócios e o gerente podem somar uma margem; recomendado {MARGEM_RECOMENDADA*100:.0f}%)"
     A(f"> Régua v1.2. Valor por consultor ativo por semana: {val}. O piso de {brl(PISO)} é real: nem o desconto aprovado pelo coordenador de negócios leva o valor efetivo abaixo dele. Todo desconto passa pelo coordenador de negócios.\n")
     A("## 1. Três opções\n")
     A("| Opção | Inclui | Prazo | Preço | Parcelamento (meses de execução + 1) |\n|---|---|---|---|---|")
@@ -74,7 +74,6 @@ def doc(d, c):
         A("- **Rota Sistema:** o preço da construção do sistema vem da CCE e é tratado pela Conta Fluxo; não entra nesta conta. " + (f"Dimensionamento da CCE: {sem.get('provavel','PENDENTE')} semanas, preço provisório {cc.get('preco_provisorio','PENDENTE')}." if sem else "Dimensionamento da CCE PENDENTE."))
     else:
         A("- Se a Construção chegar à 4ª marcha sem previsão, parte do budget de PRO é remanejada internamente para a CCE; o cliente não vê a divisão e não paga a mais.")
-    A("- Arredondamento: a régua manda arredondar cada preço para cima em R$ 100, mas o exemplo dela mostra R$ 28.350 (3 consultores, Exploração avulsa) sem arredondar. A skill segue o texto (28.400 nesse caso) [aberto: validar com a coordenação].")
     A("- Condição financeira do cliente: primeiro trocar o escopo (tirar a Resolução ou reduzir fluxos); depois balancear parcelas e desconto. Não usar a régua de R$ 5 mil por mês.\n")
     A("## 5. Checklist de revisão do coordenador de negócios\n")
     for x in ("Custo da dor com a conta aberta e premissas aceitas pelo cliente", "Problem Statement com indicador e meta", "Recorte: fluxos listados com complexidade",

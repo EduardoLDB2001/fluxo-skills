@@ -38,8 +38,3 @@ Previsível: histórico de defeitos; PFMEA, Plano de Controle, 8D. Enxuto: tempo
 
 ## Calibração (9)
 Registrar após cada projeto: semanas planejadas e reais por fase, reuniões, tipo de cada fluxo, aditivos e motivo (`scripts/calibrar.py`). Recalibrar a cada 5 projetos a tabela 3.2, a folga e o ritmo. Divergência acima de 20% em dois projetos seguidos: revisar a pontuação antes dos prazos.
-
-## Pontos em aberto (para a Fluxo validar)
-- Em qual ponta de uma faixa o provável cai (o exemplo 8.2 usa a ponta alta do artefato).
-- Prólotes: 4 consultores no exemplo 8.1, mas a régua prevê 2 ou 3.
-- Ritmo para comitê quinzenal (0,5 por semana) não tem linha na régua.

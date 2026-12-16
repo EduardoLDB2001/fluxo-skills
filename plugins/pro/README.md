@@ -2,7 +2,7 @@
 
 Skills da coordenação PRO da Fluxo. Pensadas como uma cadeia que segue o playbook comercial (três reuniões: Diagnóstico, Aprofundamento e ROI, Proposta), mas **cada skill roda sozinha** se você já tiver a entrada dela.
 
-Versão do plugin: `2026.1215.2` (régua v1.2). Alterações em [`CHANGELOG.md`](CHANGELOG.md).
+Versão do plugin: `2026.1215.3` (régua v1.2). Alterações em [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Cadeia
 
@@ -41,7 +41,7 @@ Caso de regressão do dimensionamento (régua v1.2, 2 consultores): **8 semanas 
 
 ## Regras que valem para todas as skills
 
-- A régua v1.2 e o playbook são a fonte de verdade. As skills não criam regra própria: o que não está nos documentos fica marcado como **[aberto]** na saída.
+- A régua v1.2 e o playbook são a fonte de verdade. As skills não criam regra própria: o que a régua não diz é perguntado ao usuário, não inventado.
 - Piso de R$ 900 por consultor por semana, piso real (desconto não leva abaixo). Margem opcional somada sobre o piso, recomendada em 10%.
 - Resolução entra com 1,5 consultor-equivalente no mês 1 e 0,75 nos demais, como na régua.
 - Arredondamentos: prazo contratual para cima em semanas inteiras; cada mensalidade e cada preço para cima em R$ 100; parcela para cima em R$ 10.

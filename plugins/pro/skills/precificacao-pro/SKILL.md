@@ -20,7 +20,7 @@ Segunda etapa depois do dimensionamento. **O preço só vem depois da validaçã
 - Exploração avulsa: valor semana **+50%**. Exploração + Construção: valor da semana, sem acréscimo. Resolução: 1,5 consultor-equivalente no mês 1 e 0,75 nos demais, igual para 2 ou 3 consultores.
 - Cada preço sobe para cima em múltiplos de R$ 100. Parcelas iguais = meses de execução + 1.
 - **Piso: R$ 900 por consultor ativo por semana, e é piso real.** Decisão da coordenação de 15/12/2026: começa com R$ 900; o valor de R$ 1.500 do deck foi descartado. O parâmetro `valor_consultor_semana` (ou `--valor`) pode subir o valor; o script para se o valor efetivo ficar abaixo de R$ 900.
-- **Margem:** o coordenador de negócios e o gerente podem somar uma margem a gosto (recomendado 10%) com `--margem`. A margem entra sobre o valor por semana, antes dos arredondamentos [aberto: a coordenação não disse se a margem entra sobre o valor por semana ou sobre o total; o resultado difere só pelos arredondamentos].
+- **Margem:** o coordenador de negócios e o gerente podem somar uma margem a gosto (recomendado 10%) com `--margem`. A margem entra sobre o valor por semana, antes dos arredondamentos.
 - Desconto: primeiro trocar o escopo; depois balancear parcelas e desconto. Todo desconto passa pelo coordenador de negócios e **não leva o valor efetivo abaixo do piso**. Não usar a régua de R$ 5 mil por mês.
 - Rota Sistema: o preço do sistema é da CCE (Conta Fluxo) e não entra na conta de PRO.
-- Não inventar regra: o que a régua não diz fica [aberto] no arquivo.
+- Não inventar regra: o que a régua não diz, perguntar ao usuário.

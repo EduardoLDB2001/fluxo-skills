@@ -1,5 +1,8 @@
 # Alterações do plugin `pro`
 
+## 2026-12-15.3 (pontos em aberto saem das skills)
+- Removidos das skills, das saídas e dos documentos do plugin os marcadores de decisão em aberto e os textos sobre decisões ainda em validação (régua, margem, arredondamento, ponta da faixa, fonte dos cards). Essas decisões ficam com a coordenação. Permanece só o status `aberto` das informações do cliente (por exemplo, Problem Statement sem resposta), que bloqueia a proposta quando falta o custo da dor.
+
 ## 2026-12-15.2 (decisões da coordenação: piso, desconto e margem)
 - **`precificacao-pro` v1.1:** valor padrão por consultor por semana passa de R$ 1.500 para **R$ 900** (piso). O piso é real: o script para se o valor efetivo ficar abaixo de R$ 900, e a revisão lembra que nenhum desconto leva o valor abaixo dele. Novo `--margem` (recomendado 10%), somado sobre o valor por semana pelo coordenador de negócios e pelo gerente.
 - **`dimensionamento-pro`:** o Problem Statement é descrito como rascunho gerado após o diagnóstico e validado no aprofundamento (o fluxo já fazia isso; agora está escrito).

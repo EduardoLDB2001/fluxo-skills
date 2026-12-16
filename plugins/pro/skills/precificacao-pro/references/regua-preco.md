@@ -9,4 +9,3 @@ Fonte de verdade: Régua de dimensionamento, preço e proposta (PRO · Fluxo Con
 - Faixa pré-alinhada para o diagnóstico: Exploração + Construção entre R$ 25 e 45 mil.
 - Parcelamento: parcelas = meses de execução + 1; meses de execução = semanas contratuais ÷ 4,33 para cima + meses de Resolução.
 - Exemplo da régua (2 consultores, 7 + 7 semanas, Resolução de 3 meses, R$ 900): R$ 18.900; R$ 25.200; R$ 37.100 (mês 1 R$ 5.900, meses 2 e 3 R$ 3.000). Parcelas 3 × 6.300; 5 × 5.040; 8 × 4.640.
-- Em aberto: o exemplo da régua não arredonda R$ 28.350 (3 consultores), embora a regra diga para cima em R$ 100.
